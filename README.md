@@ -2,7 +2,19 @@
 
 K1–K5 và K7 dùng mạng 5 switch `b0`–`b4`. K6 thêm vòng `b4–b5–b6–b7–b4`, nâng mạng lên 8 switch. Các kịch bản dùng chung mô-đun `StpBridge`. Mỗi bridge lưu BPDU theo cổng, bầu root và tính vai trò cổng từ BPDU còn hiệu lực. Cấu hình `General` giữ mạng tam giác 10 s để kiểm thử nhanh. Xem [PLAN.md](PLAN.md) và [PARAMETERS.md](PARAMETERS.md).
 
-## Chuẩn bị môi trường
+## Cài và chạy bằng một lệnh
+
+Mở Bash trên Ubuntu hoặc Ubuntu WSL2 và vào thư mục dự án vừa giải nén. Trên máy mới, cần Python 3 có `venv`, Nix và kết nối mạng. Nếu workspace `opp_env` hiện có chạy ở chế độ nixless, script dùng môi trường đó. [Hướng dẫn chuẩn bị Nix và WSL2](https://github.com/omnetpp/opp_env/blob/main/INSTALL.md)
+
+```bash
+bash setup.sh
+```
+
+[setup.sh](setup.sh) dùng lại `opp_env` và OMNeT++ 6.5.0 nếu đã cài. Nếu chưa có, script tạo môi trường cần thiết trong `~/.local/share/et4230-stp/`. Script build bản debug, chạy tám lượt Cmdenv của K1–K7 và kiểm tra log. Kết quả nằm trong `out/check-stp/summary.txt`.
+
+Để mở trực quan, chạy `bash setup.sh K1` hoặc thay `K1` bằng `K2`, `K3`, `K4`, `K5`, `K6`, `K7_STP` hay `K7_RSTP`. Qtenv cần phiên đồ họa Linux hoặc WSLg.
+
+## Cài môi trường thủ công
 
 Cài `opp_env` trên Linux hoặc Ubuntu WSL2. [Hướng dẫn cài opp_env](https://github.com/omnetpp/opp_env/blob/main/INSTALL.md)
 
@@ -104,23 +116,7 @@ opp_env run omnetpp-6.5.0 -c 'cd simulations && ../src/stp_dbg -u Cmdenv -n .:..
 opp_env run omnetpp-6.5.0 -c 'cd simulations && ../src/stp_dbg -u Cmdenv -n .:../src -c K7_RSTP --cmdenv-express-mode=false'
 ```
 
-Để chạy đủ tám lượt và lưu log vào `out/check-stp/<cấu hình>/`, dùng lệnh sau. [Script kiểm tra kết quả](simulations/check_stp.py) đối chiếu cây chuyển tiếp và probe trong các cửa sổ ổn định. K1–K7 phát probe cho mọi cặp switch có hướng mỗi 0,1 s từ 8 s đến trước 23 s.
-
-```bash
-opp_env run omnetpp-6.5.0 -c '
-set -eu
-cd simulations
-for config in K1 K2 K3 K4 K5 K6 K7_STP K7_RSTP; do
-    log_dir=../out/check-stp/$config
-    mkdir -p "$log_dir"
-    ../src/stp_dbg -u Cmdenv -n .:../src -c "$config" \
-        --cmdenv-express-mode=false --result-dir="$log_dir" \
-        > "$log_dir/cmdenv.log" 2>&1
-done
-python3 check_stp.py ../out/check-stp > ../out/check-stp/summary.txt
-cat ../out/check-stp/summary.txt
-'
-```
+Dùng `bash setup.sh` để chạy đủ tám lượt và kiểm tra kết quả. K1–K7 phát probe cho mọi cặp switch có hướng mỗi 0,1 s từ 8 s đến trước 23 s. [Script kiểm tra kết quả](simulations/check_stp.py)
 
 ## Kết quả đã kiểm tra
 
