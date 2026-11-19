@@ -1,0 +1,19 @@
+OMNeT++ Discrete Event Simulation  (C) 1992-2026 Andras Varga, OpenSim Ltd.
+Version: 6.5.0, build: 261029-ccd51e11a4, edition: Academic Public License -- NOT FOR COMMERCIAL USE
+See the license for distribution terms and warranty disclaimer
+
+Setting up Qtenv...
+
+Loading NED files from .:  1
+Loading NED files from ../src:  2
+
+Loading images from 'images': *: 0 
+Loading images from '/home/duongldm/omnet-ws/omnetpp-6.5.0/images': *: 0  abstract/*: 90  background/*: 4  block/*: 325  device/*: 195  logo/*: 3  maps/*: 9  misc/*: 70  msg/*: 55  old/*: 111  status/*: 28 
+
+Recording eventlog to file `/home/duongldm/omnet-ws/stp/out/review-visual/qtenv-waiting/K7-STP-before.elog'...
+
+End.
+QTENV Snapshot: event=50 t=6.01
+QTENV Window: OMNeT++/Qtenv (debug) - K7_STP #0 - omnetpp.ini - /home/duongldm/omnet-ws/stp/out/review-visual/simulations
+QTENV View 0: omnetpp::qtenv::ModuleCanvasViewer 978x489 items=143
+QTENV View 1: omnetpp::qtenv::TimeLineGraphicsView 1308x28 items=48

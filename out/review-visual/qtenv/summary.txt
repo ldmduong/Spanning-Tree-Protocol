@@ -1,0 +1,17 @@
+Activating python virtual environment in '/home/duongldm/omnet-ws/omnetpp-6.5.0/.venv'
+Environment for 'omnetpp-6.5.0' in directory '/home/duongldm/omnet-ws/omnetpp-6.5.0' is ready.
+K1 t<=6: 12 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate); down=[]
+K2 t<=6: 12 directions checked; blocking=b1:p0->b0(alternate), b1:p2->b4(alternate); down=[]
+K4 t<=6: 12 directions checked; blocking=b1:p0->b0(alternate), b2:p1->b3(alternate); down=[]
+K5 t<=6: 10 directions checked; blocking=b3:p0->b2(alternate); down=[]
+K6 t<=6: 20 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate), b6:p1->b7(alternate); down=[]
+K3-before t<=6: 12 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate); down=[]
+K3-down t<=10.6: 12 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate); down=[('b0', 'b1')]
+K3-after t<=14.1: 12 directions checked; blocking=b2:p1->b3(alternate); down=[('b0', 'b1')]
+K7-STP-before t<=6: 12 directions checked; blocking=b3:p1->b4(alternate); down=[('b0', 'b4')]
+K7-STP-open t<=12: 12 directions checked; blocking=b0:p1->b4(designated), b3:p1->b4(alternate), b4:p1->b0(designated); down=[]
+K7-STP-usable t<=12.1: 12 directions checked; blocking=b3:p1->b4(alternate), b4:p2->b1(alternate); down=[]
+K7-STP-after t<=14.1: 12 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate); down=[]
+K7-RSTP-before t<=6: 12 directions checked; blocking=b3:p1->b4(alternate); down=[('b0', 'b4')]
+K7-RSTP-open t<=12: 12 directions checked; blocking=b0:p1->b4(designated), b3:p1->b4(alternate), b4:p1->b0(designated); down=[]
+K7-RSTP-after t<=12.1: 12 directions checked; blocking=b3:p0->b2(alternate), b4:p2->b1(alternate); down=[]

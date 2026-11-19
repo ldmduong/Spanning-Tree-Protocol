@@ -1,0 +1,1234 @@
+SB ov 1541 ev 2 rid K6-0-20261114-05:52:17-9171
+
+E # 0 t 0 m 1 ce -1 msg -1
+MC id 1 c omnetpp::cModule t stp.StpEight n StpEight cm 1
+MDC id 1 d bgb=550,330,#f6f8fc
+MC id 2 c StpBridge t stp.StpBridge pid 1 n b0
+MDC id 2 d p=350,55;i=device/switch
+MC id 3 c StpBridge t stp.StpBridge pid 1 n b1
+MDC id 3 d p=480,150;i=device/switch
+MC id 4 c StpBridge t stp.StpBridge pid 1 n b2
+MDC id 4 d p=430,270;i=device/switch
+MC id 5 c StpBridge t stp.StpBridge pid 1 n b3
+MDC id 5 d p=270,270;i=device/switch
+MC id 6 c StpBridge t stp.StpBridge pid 1 n b4
+MDC id 6 d p=220,150;i=device/switch
+GC m 2 g 1048576 n ethg$i i 0 o 0
+GC m 2 g 1572864 n ethg$o i 0 o 1
+GC m 3 g 1048576 n ethg$i i 0 o 0
+GC m 3 g 1572864 n ethg$o i 0 o 1
+CC sm 2 sg 1572864 dm 3 dg 1048576
+CDC sm 2 sg 1572864 d ""
+CC sm 3 sg 1572864 dm 2 dg 1048576
+CDC sm 3 sg 1572864 d ""
+GC m 3 g 1048577 n ethg$i i 1 o 0
+GC m 3 g 1572865 n ethg$o i 1 o 1
+GC m 4 g 1048576 n ethg$i i 0 o 0
+GC m 4 g 1572864 n ethg$o i 0 o 1
+CC sm 3 sg 1572865 dm 4 dg 1048576
+CDC sm 3 sg 1572865 d ""
+CC sm 4 sg 1572864 dm 3 dg 1048577
+CDC sm 4 sg 1572864 d ""
+GC m 4 g 1048577 n ethg$i i 1 o 0
+GC m 4 g 1572865 n ethg$o i 1 o 1
+GC m 5 g 1048576 n ethg$i i 0 o 0
+GC m 5 g 1572864 n ethg$o i 0 o 1
+CC sm 4 sg 1572865 dm 5 dg 1048576
+CDC sm 4 sg 1572865 d ""
+CC sm 5 sg 1572864 dm 4 dg 1048577
+CDC sm 5 sg 1572864 d ""
+GC m 5 g 1048577 n ethg$i i 1 o 0
+GC m 5 g 1572865 n ethg$o i 1 o 1
+GC m 6 g 1048576 n ethg$i i 0 o 0
+GC m 6 g 1572864 n ethg$o i 0 o 1
+CC sm 5 sg 1572865 dm 6 dg 1048576
+CDC sm 5 sg 1572865 d ""
+CC sm 6 sg 1572864 dm 5 dg 1048577
+CDC sm 6 sg 1572864 d ""
+GC m 6 g 1048577 n ethg$i i 1 o 0
+GC m 6 g 1572865 n ethg$o i 1 o 1
+GC m 2 g 1048577 n ethg$i i 1 o 0
+GC m 2 g 1572865 n ethg$o i 1 o 1
+CC sm 6 sg 1572865 dm 2 dg 1048577
+CDC sm 6 sg 1572865 d ""
+CC sm 2 sg 1572865 dm 6 dg 1048577
+CDC sm 2 sg 1572865 d ""
+GC m 3 g 1048578 n ethg$i i 2 o 0
+GC m 3 g 1572866 n ethg$o i 2 o 1
+GC m 6 g 1048578 n ethg$i i 2 o 0
+GC m 6 g 1572866 n ethg$o i 2 o 1
+CC sm 3 sg 1572866 dm 6 dg 1048578
+CDC sm 3 sg 1572866 d ""
+CC sm 6 sg 1572866 dm 3 dg 1048578
+CDC sm 6 sg 1572866 d ""
+MC id 19 c StpBridge t stp.StpBridge pid 1 n b5
+MDC id 19 d p=120,65;i=device/switch
+MC id 20 c StpBridge t stp.StpBridge pid 1 n b6
+MDC id 20 d p=55,150;i=device/switch
+MC id 21 c StpBridge t stp.StpBridge pid 1 n b7
+MDC id 21 d p=120,235;i=device/switch
+GC m 6 g 1048579 n ethg$i i 3 o 0
+GC m 6 g 1572867 n ethg$o i 3 o 1
+GC m 19 g 1048576 n ethg$i i 0 o 0
+GC m 19 g 1572864 n ethg$o i 0 o 1
+CC sm 6 sg 1572867 dm 19 dg 1048576
+CDC sm 6 sg 1572867 d ""
+CC sm 19 sg 1572864 dm 6 dg 1048579
+CDC sm 19 sg 1572864 d ""
+GC m 19 g 1048577 n ethg$i i 1 o 0
+GC m 19 g 1572865 n ethg$o i 1 o 1
+GC m 20 g 1048576 n ethg$i i 0 o 0
+GC m 20 g 1572864 n ethg$o i 0 o 1
+CC sm 19 sg 1572865 dm 20 dg 1048576
+CDC sm 19 sg 1572865 d ""
+CC sm 20 sg 1572864 dm 19 dg 1048577
+CDC sm 20 sg 1572864 d ""
+GC m 20 g 1048577 n ethg$i i 1 o 0
+GC m 20 g 1572865 n ethg$o i 1 o 1
+GC m 21 g 1048576 n ethg$i i 0 o 0
+GC m 21 g 1572864 n ethg$o i 0 o 1
+CC sm 20 sg 1572865 dm 21 dg 1048576
+CDC sm 20 sg 1572865 d ""
+CC sm 21 sg 1572864 dm 20 dg 1048577
+CDC sm 21 sg 1572864 d ""
+GC m 21 g 1048577 n ethg$i i 1 o 0
+GC m 21 g 1572865 n ethg$o i 1 o 1
+GC m 6 g 1048580 n ethg$i i 4 o 0
+GC m 6 g 1572868 n ethg$o i 4 o 1
+CC sm 21 sg 1572865 dm 6 dg 1048580
+CDC sm 21 sg 1572865 d ""
+CC sm 6 sg 1572868 dm 21 dg 1048577
+CDC sm 6 sg 1572868 d ""
+CMB sm 1 tm 2 m initialize(0)
+CM id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello pe -1
+CM id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b0 root=0 priority=32768 cost=0 rootPort=-1 port=0:b1:designated:forwarding port=1:b4:designated:forwarding
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 0 am 2 at 0 pe 0
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 0 am 2 at 0 pe 0
+CM id 2 tid 2 eid 2 etid 2 c omnetpp::cMessage n probeRound pe -1
+BS id 2 tid 2 eid 2 etid 2 c omnetpp::cMessage n probeRound sm 2 st 0 am 2 at 8 pe 0
+ES id 2 tid 2 eid 2 etid 2 c omnetpp::cMessage n probeRound sm 2 st 0 am 2 at 8 pe 0
+CME
+CMB sm 1 tm 3 m initialize(0)
+CM id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello pe -1
+CM id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b1 root=1 priority=32768 cost=0 rootPort=-1 port=0:b0:designated:forwarding port=1:b2:designated:forwarding port=2:b4:designated:forwarding
+BS id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 0 am 3 at 0 pe 0
+ES id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 0 am 3 at 0 pe 0
+CM id 5 tid 5 eid 5 etid 5 c omnetpp::cMessage n probeRound pe -1
+BS id 5 tid 5 eid 5 etid 5 c omnetpp::cMessage n probeRound sm 3 st 0 am 3 at 8 pe 0
+ES id 5 tid 5 eid 5 etid 5 c omnetpp::cMessage n probeRound sm 3 st 0 am 3 at 8 pe 0
+CME
+CMB sm 1 tm 4 m initialize(0)
+CM id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello pe -1
+CM id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b2 root=2 priority=32768 cost=0 rootPort=-1 port=0:b1:designated:forwarding port=1:b3:designated:forwarding
+BS id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 0 am 4 at 0 pe 0
+ES id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 0 am 4 at 0 pe 0
+CM id 8 tid 8 eid 8 etid 8 c omnetpp::cMessage n probeRound pe -1
+BS id 8 tid 8 eid 8 etid 8 c omnetpp::cMessage n probeRound sm 4 st 0 am 4 at 8 pe 0
+ES id 8 tid 8 eid 8 etid 8 c omnetpp::cMessage n probeRound sm 4 st 0 am 4 at 8 pe 0
+CME
+CMB sm 1 tm 5 m initialize(0)
+CM id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello pe -1
+CM id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b3 root=3 priority=32768 cost=0 rootPort=-1 port=0:b2:designated:forwarding port=1:b4:designated:forwarding
+BS id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 0 am 5 at 0 pe 0
+ES id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 0 am 5 at 0 pe 0
+CM id 11 tid 11 eid 11 etid 11 c omnetpp::cMessage n probeRound pe -1
+BS id 11 tid 11 eid 11 etid 11 c omnetpp::cMessage n probeRound sm 5 st 0 am 5 at 8 pe 0
+ES id 11 tid 11 eid 11 etid 11 c omnetpp::cMessage n probeRound sm 5 st 0 am 5 at 8 pe 0
+CME
+CMB sm 1 tm 6 m initialize(0)
+CM id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello pe -1
+CM id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b4 root=4 priority=32768 cost=0 rootPort=-1 port=0:b3:designated:forwarding port=1:b0:designated:forwarding port=2:b1:designated:forwarding port=3:b5:designated:forwarding port=4:b7:designated:forwarding
+BS id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 0 am 6 at 0 pe 0
+ES id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 0 am 6 at 0 pe 0
+CM id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n probeRound pe -1
+BS id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n probeRound sm 6 st 0 am 6 at 8 pe 0
+ES id 14 tid 14 eid 14 etid 14 c omnetpp::cMessage n probeRound sm 6 st 0 am 6 at 8 pe 0
+CME
+CMB sm 1 tm 19 m initialize(0)
+CM id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello pe -1
+CM id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b5 root=5 priority=32768 cost=0 rootPort=-1 port=0:b4:designated:forwarding port=1:b6:designated:forwarding
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 0 am 19 at 0 pe 0
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 0 am 19 at 0 pe 0
+CM id 17 tid 17 eid 17 etid 17 c omnetpp::cMessage n probeRound pe -1
+BS id 17 tid 17 eid 17 etid 17 c omnetpp::cMessage n probeRound sm 19 st 0 am 19 at 8 pe 0
+ES id 17 tid 17 eid 17 etid 17 c omnetpp::cMessage n probeRound sm 19 st 0 am 19 at 8 pe 0
+CME
+CMB sm 1 tm 20 m initialize(0)
+CM id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello pe -1
+CM id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b6 root=6 priority=32768 cost=0 rootPort=-1 port=0:b5:designated:forwarding port=1:b7:designated:forwarding
+BS id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 0 am 20 at 0 pe 0
+ES id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 0 am 20 at 0 pe 0
+CM id 20 tid 20 eid 20 etid 20 c omnetpp::cMessage n probeRound pe -1
+BS id 20 tid 20 eid 20 etid 20 c omnetpp::cMessage n probeRound sm 20 st 0 am 20 at 8 pe 0
+ES id 20 tid 20 eid 20 etid 20 c omnetpp::cMessage n probeRound sm 20 st 0 am 20 at 8 pe 0
+CME
+CMB sm 1 tm 21 m initialize(0)
+CM id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello pe -1
+CM id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange pe -1
+- INFO: STP_STATE t=0 bridge=b7 root=7 priority=32768 cost=0 rootPort=-1 port=0:b6:designated:forwarding port=1:b4:designated:forwarding
+BS id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 0 am 21 at 0 pe 0
+ES id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 0 am 21 at 0 pe 0
+CM id 23 tid 23 eid 23 etid 23 c omnetpp::cMessage n probeRound pe -1
+BS id 23 tid 23 eid 23 etid 23 c omnetpp::cMessage n probeRound sm 21 st 0 am 21 at 8 pe 0
+ES id 23 tid 23 eid 23 etid 23 c omnetpp::cMessage n probeRound sm 21 st 0 am 21 at 8 pe 0
+CME
+CDC sm 2 sg 1572864 d ls=#15803d
+CDC sm 2 sg 1572864 d ls=#15803d,4
+CDC sm 2 sg 1572864 d ls=#15803d,4,solid
+CDC sm 2 sg 1572865 d ls=#15803d
+CDC sm 2 sg 1572865 d ls=#15803d,4
+CDC sm 2 sg 1572865 d ls=#15803d,4,solid
+MDC id 2 d t=ROOT;p=350,55;i=device/switch
+CDC sm 3 sg 1572864 d ls=#15803d
+CDC sm 3 sg 1572864 d ls=#15803d,4
+CDC sm 3 sg 1572864 d ls=#15803d,4,solid
+CDC sm 3 sg 1572865 d ls=#15803d
+CDC sm 3 sg 1572865 d ls=#15803d,4
+CDC sm 3 sg 1572865 d ls=#15803d,4,solid
+CDC sm 3 sg 1572866 d ls=#15803d
+CDC sm 3 sg 1572866 d ls=#15803d,4
+CDC sm 3 sg 1572866 d ls=#15803d,4,solid
+MDC id 3 d t=ROOT;p=480,150;i=device/switch
+CDC sm 4 sg 1572864 d ls=#15803d
+CDC sm 4 sg 1572864 d ls=#15803d,4
+CDC sm 4 sg 1572864 d ls=#15803d,4,solid
+CDC sm 4 sg 1572865 d ls=#15803d
+CDC sm 4 sg 1572865 d ls=#15803d,4
+CDC sm 4 sg 1572865 d ls=#15803d,4,solid
+MDC id 4 d t=ROOT;p=430,270;i=device/switch
+CDC sm 5 sg 1572864 d ls=#15803d
+CDC sm 5 sg 1572864 d ls=#15803d,4
+CDC sm 5 sg 1572864 d ls=#15803d,4,solid
+CDC sm 5 sg 1572865 d ls=#15803d
+CDC sm 5 sg 1572865 d ls=#15803d,4
+CDC sm 5 sg 1572865 d ls=#15803d,4,solid
+MDC id 5 d t=ROOT;p=270,270;i=device/switch
+CDC sm 6 sg 1572864 d ls=#15803d
+CDC sm 6 sg 1572864 d ls=#15803d,4
+CDC sm 6 sg 1572864 d ls=#15803d,4,solid
+CDC sm 6 sg 1572865 d ls=#15803d
+CDC sm 6 sg 1572865 d ls=#15803d,4
+CDC sm 6 sg 1572865 d ls=#15803d,4,solid
+CDC sm 6 sg 1572866 d ls=#15803d
+CDC sm 6 sg 1572866 d ls=#15803d,4
+CDC sm 6 sg 1572866 d ls=#15803d,4,solid
+CDC sm 6 sg 1572867 d ls=#15803d
+CDC sm 6 sg 1572867 d ls=#15803d,4
+CDC sm 6 sg 1572867 d ls=#15803d,4,solid
+CDC sm 6 sg 1572868 d ls=#15803d
+CDC sm 6 sg 1572868 d ls=#15803d,4
+CDC sm 6 sg 1572868 d ls=#15803d,4,solid
+MDC id 6 d t=ROOT;p=220,150;i=device/switch
+CDC sm 19 sg 1572864 d ls=#15803d
+CDC sm 19 sg 1572864 d ls=#15803d,4
+CDC sm 19 sg 1572864 d ls=#15803d,4,solid
+CDC sm 19 sg 1572865 d ls=#15803d
+CDC sm 19 sg 1572865 d ls=#15803d,4
+CDC sm 19 sg 1572865 d ls=#15803d,4,solid
+MDC id 19 d t=ROOT;p=120,65;i=device/switch
+CDC sm 20 sg 1572864 d ls=#15803d
+CDC sm 20 sg 1572864 d ls=#15803d,4
+CDC sm 20 sg 1572864 d ls=#15803d,4,solid
+CDC sm 20 sg 1572865 d ls=#15803d
+CDC sm 20 sg 1572865 d ls=#15803d,4
+CDC sm 20 sg 1572865 d ls=#15803d,4,solid
+MDC id 20 d t=ROOT;p=55,150;i=device/switch
+CDC sm 21 sg 1572864 d ls=#15803d
+CDC sm 21 sg 1572864 d ls=#15803d,4
+CDC sm 21 sg 1572864 d ls=#15803d,4,solid
+CDC sm 21 sg 1572865 d ls=#15803d
+CDC sm 21 sg 1572865 d ls=#15803d,4
+CDC sm 21 sg 1572865 d ls=#15803d,4,solid
+MDC id 21 d t=ROOT;p=120,235;i=device/switch
+
+E # 1 t 0 m 2 ce 0 msg 0
+CM id 24 tid 24 eid 24 etid 24 c omnetpp::cMessage n BPDU pe -1
+BS id 24 tid 24 eid 24 etid 24 c Bpdu n BPDU m 2 pe 1
+SH sm 2 sg 1572864 pd 0.01
+ES id 24 tid 24 eid 24 etid 24 c Bpdu n BPDU sm 2 sg 1572864 st 0 am 3 ag 1048576 at 0.01 pe 1
+CL id 25 tid 24 eid 25 etid 24 c omnetpp::cMessage n BPDU m 2 pe -1 cid 24
+CM id 25 tid 25 eid 25 etid 25 c omnetpp::cMessage n BPDU pe -1
+BS id 25 tid 25 eid 25 etid 25 c Bpdu n BPDU m 2 pe 1
+SH sm 2 sg 1572865 pd 0.01
+ES id 25 tid 25 eid 25 etid 25 c Bpdu n BPDU sm 2 sg 1572865 st 0 am 6 ag 1048577 at 0.01 pe 1
+CL id 26 tid 25 eid 26 etid 25 c omnetpp::cMessage n BPDU m 2 pe -1 cid 25
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 0 am 2 at 2 pe 1
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 0 am 2 at 2 pe 1
+
+E # 2 t 0 m 3 ce 0 msg 3
+CM id 26 tid 26 eid 26 etid 26 c omnetpp::cMessage n BPDU pe -1
+BS id 26 tid 26 eid 26 etid 26 c Bpdu n BPDU m 3 pe 2
+SH sm 3 sg 1572864 pd 0.01
+ES id 26 tid 26 eid 26 etid 26 c Bpdu n BPDU sm 3 sg 1572864 st 0 am 2 ag 1048576 at 0.01 pe 2
+CL id 27 tid 26 eid 27 etid 26 c omnetpp::cMessage n BPDU m 3 pe -1 cid 26
+CM id 27 tid 27 eid 27 etid 27 c omnetpp::cMessage n BPDU pe -1
+BS id 27 tid 27 eid 27 etid 27 c Bpdu n BPDU m 3 pe 2
+SH sm 3 sg 1572865 pd 0.01
+ES id 27 tid 27 eid 27 etid 27 c Bpdu n BPDU sm 3 sg 1572865 st 0 am 4 ag 1048576 at 0.01 pe 2
+CL id 28 tid 27 eid 28 etid 27 c omnetpp::cMessage n BPDU m 3 pe -1 cid 27
+CM id 28 tid 28 eid 28 etid 28 c omnetpp::cMessage n BPDU pe -1
+BS id 28 tid 28 eid 28 etid 28 c Bpdu n BPDU m 3 pe 2
+SH sm 3 sg 1572866 pd 0.01
+ES id 28 tid 28 eid 28 etid 28 c Bpdu n BPDU sm 3 sg 1572866 st 0 am 6 ag 1048578 at 0.01 pe 2
+CL id 29 tid 28 eid 29 etid 28 c omnetpp::cMessage n BPDU m 3 pe -1 cid 28
+BS id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 0 am 3 at 2 pe 2
+ES id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 0 am 3 at 2 pe 2
+
+E # 3 t 0 m 4 ce 0 msg 6
+CM id 29 tid 29 eid 29 etid 29 c omnetpp::cMessage n BPDU pe -1
+BS id 29 tid 29 eid 29 etid 29 c Bpdu n BPDU m 4 pe 3
+SH sm 4 sg 1572864 pd 0.01
+ES id 29 tid 29 eid 29 etid 29 c Bpdu n BPDU sm 4 sg 1572864 st 0 am 3 ag 1048577 at 0.01 pe 3
+CL id 30 tid 29 eid 30 etid 29 c omnetpp::cMessage n BPDU m 4 pe -1 cid 29
+CM id 30 tid 30 eid 30 etid 30 c omnetpp::cMessage n BPDU pe -1
+BS id 30 tid 30 eid 30 etid 30 c Bpdu n BPDU m 4 pe 3
+SH sm 4 sg 1572865 pd 0.01
+ES id 30 tid 30 eid 30 etid 30 c Bpdu n BPDU sm 4 sg 1572865 st 0 am 5 ag 1048576 at 0.01 pe 3
+CL id 31 tid 30 eid 31 etid 30 c omnetpp::cMessage n BPDU m 4 pe -1 cid 30
+BS id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 0 am 4 at 2 pe 3
+ES id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 0 am 4 at 2 pe 3
+
+E # 4 t 0 m 5 ce 0 msg 9
+CM id 31 tid 31 eid 31 etid 31 c omnetpp::cMessage n BPDU pe -1
+BS id 31 tid 31 eid 31 etid 31 c Bpdu n BPDU m 5 pe 4
+SH sm 5 sg 1572864 pd 0.01
+ES id 31 tid 31 eid 31 etid 31 c Bpdu n BPDU sm 5 sg 1572864 st 0 am 4 ag 1048577 at 0.01 pe 4
+CL id 32 tid 31 eid 32 etid 31 c omnetpp::cMessage n BPDU m 5 pe -1 cid 31
+CM id 32 tid 32 eid 32 etid 32 c omnetpp::cMessage n BPDU pe -1
+BS id 32 tid 32 eid 32 etid 32 c Bpdu n BPDU m 5 pe 4
+SH sm 5 sg 1572865 pd 0.01
+ES id 32 tid 32 eid 32 etid 32 c Bpdu n BPDU sm 5 sg 1572865 st 0 am 6 ag 1048576 at 0.01 pe 4
+CL id 33 tid 32 eid 33 etid 32 c omnetpp::cMessage n BPDU m 5 pe -1 cid 32
+BS id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 0 am 5 at 2 pe 4
+ES id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 0 am 5 at 2 pe 4
+
+E # 5 t 0 m 6 ce 0 msg 12
+CM id 33 tid 33 eid 33 etid 33 c omnetpp::cMessage n BPDU pe -1
+BS id 33 tid 33 eid 33 etid 33 c Bpdu n BPDU m 6 pe 5
+SH sm 6 sg 1572864 pd 0.01
+ES id 33 tid 33 eid 33 etid 33 c Bpdu n BPDU sm 6 sg 1572864 st 0 am 5 ag 1048577 at 0.01 pe 5
+CL id 34 tid 33 eid 34 etid 33 c omnetpp::cMessage n BPDU m 6 pe -1 cid 33
+CM id 34 tid 34 eid 34 etid 34 c omnetpp::cMessage n BPDU pe -1
+BS id 34 tid 34 eid 34 etid 34 c Bpdu n BPDU m 6 pe 5
+SH sm 6 sg 1572865 pd 0.01
+ES id 34 tid 34 eid 34 etid 34 c Bpdu n BPDU sm 6 sg 1572865 st 0 am 2 ag 1048577 at 0.01 pe 5
+CL id 35 tid 34 eid 35 etid 34 c omnetpp::cMessage n BPDU m 6 pe -1 cid 34
+CM id 35 tid 35 eid 35 etid 35 c omnetpp::cMessage n BPDU pe -1
+BS id 35 tid 35 eid 35 etid 35 c Bpdu n BPDU m 6 pe 5
+SH sm 6 sg 1572866 pd 0.01
+ES id 35 tid 35 eid 35 etid 35 c Bpdu n BPDU sm 6 sg 1572866 st 0 am 3 ag 1048578 at 0.01 pe 5
+CL id 36 tid 35 eid 36 etid 35 c omnetpp::cMessage n BPDU m 6 pe -1 cid 35
+CM id 36 tid 36 eid 36 etid 36 c omnetpp::cMessage n BPDU pe -1
+BS id 36 tid 36 eid 36 etid 36 c Bpdu n BPDU m 6 pe 5
+SH sm 6 sg 1572867 pd 0.01
+ES id 36 tid 36 eid 36 etid 36 c Bpdu n BPDU sm 6 sg 1572867 st 0 am 19 ag 1048576 at 0.01 pe 5
+CL id 37 tid 36 eid 37 etid 36 c omnetpp::cMessage n BPDU m 6 pe -1 cid 36
+CM id 37 tid 37 eid 37 etid 37 c omnetpp::cMessage n BPDU pe -1
+BS id 37 tid 37 eid 37 etid 37 c Bpdu n BPDU m 6 pe 5
+SH sm 6 sg 1572868 pd 0.01
+ES id 37 tid 37 eid 37 etid 37 c Bpdu n BPDU sm 6 sg 1572868 st 0 am 21 ag 1048577 at 0.01 pe 5
+CL id 38 tid 37 eid 38 etid 37 c omnetpp::cMessage n BPDU m 6 pe -1 cid 37
+BS id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 0 am 6 at 2 pe 5
+ES id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 0 am 6 at 2 pe 5
+
+E # 6 t 0 m 19 ce 0 msg 15
+CM id 38 tid 38 eid 38 etid 38 c omnetpp::cMessage n BPDU pe -1
+BS id 38 tid 38 eid 38 etid 38 c Bpdu n BPDU m 19 pe 6
+SH sm 19 sg 1572864 pd 0.01
+ES id 38 tid 38 eid 38 etid 38 c Bpdu n BPDU sm 19 sg 1572864 st 0 am 6 ag 1048579 at 0.01 pe 6
+CL id 39 tid 38 eid 39 etid 38 c omnetpp::cMessage n BPDU m 19 pe -1 cid 38
+CM id 39 tid 39 eid 39 etid 39 c omnetpp::cMessage n BPDU pe -1
+BS id 39 tid 39 eid 39 etid 39 c Bpdu n BPDU m 19 pe 6
+SH sm 19 sg 1572865 pd 0.01
+ES id 39 tid 39 eid 39 etid 39 c Bpdu n BPDU sm 19 sg 1572865 st 0 am 20 ag 1048576 at 0.01 pe 6
+CL id 40 tid 39 eid 40 etid 39 c omnetpp::cMessage n BPDU m 19 pe -1 cid 39
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 0 am 19 at 2 pe 6
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 0 am 19 at 2 pe 6
+
+E # 7 t 0 m 20 ce 0 msg 18
+CM id 40 tid 40 eid 40 etid 40 c omnetpp::cMessage n BPDU pe -1
+BS id 40 tid 40 eid 40 etid 40 c Bpdu n BPDU m 20 pe 7
+SH sm 20 sg 1572864 pd 0.01
+ES id 40 tid 40 eid 40 etid 40 c Bpdu n BPDU sm 20 sg 1572864 st 0 am 19 ag 1048577 at 0.01 pe 7
+CL id 41 tid 40 eid 41 etid 40 c omnetpp::cMessage n BPDU m 20 pe -1 cid 40
+CM id 41 tid 41 eid 41 etid 41 c omnetpp::cMessage n BPDU pe -1
+BS id 41 tid 41 eid 41 etid 41 c Bpdu n BPDU m 20 pe 7
+SH sm 20 sg 1572865 pd 0.01
+ES id 41 tid 41 eid 41 etid 41 c Bpdu n BPDU sm 20 sg 1572865 st 0 am 21 ag 1048576 at 0.01 pe 7
+CL id 42 tid 41 eid 42 etid 41 c omnetpp::cMessage n BPDU m 20 pe -1 cid 41
+BS id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 0 am 20 at 2 pe 7
+ES id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 0 am 20 at 2 pe 7
+
+E # 8 t 0 m 21 ce 0 msg 21
+CM id 42 tid 42 eid 42 etid 42 c omnetpp::cMessage n BPDU pe -1
+BS id 42 tid 42 eid 42 etid 42 c Bpdu n BPDU m 21 pe 8
+SH sm 21 sg 1572864 pd 0.01
+ES id 42 tid 42 eid 42 etid 42 c Bpdu n BPDU sm 21 sg 1572864 st 0 am 20 ag 1048577 at 0.01 pe 8
+CL id 43 tid 42 eid 43 etid 42 c omnetpp::cMessage n BPDU m 21 pe -1 cid 42
+CM id 43 tid 43 eid 43 etid 43 c omnetpp::cMessage n BPDU pe -1
+BS id 43 tid 43 eid 43 etid 43 c Bpdu n BPDU m 21 pe 8
+SH sm 21 sg 1572865 pd 0.01
+ES id 43 tid 43 eid 43 etid 43 c Bpdu n BPDU sm 21 sg 1572865 st 0 am 6 ag 1048580 at 0.01 pe 8
+CL id 44 tid 43 eid 44 etid 43 c omnetpp::cMessage n BPDU m 21 pe -1 cid 43
+BS id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 0 am 21 at 2 pe 8
+ES id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 0 am 21 at 2 pe 8
+
+E # 9 t 0.01 m 3 ce 1 msg 24
+- DETAIL: STP_BPDU t=0.01 bridge=b1 port=0 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=0 expires=20
+- INFO: STP_STATE t=0.01 bridge=b1 root=0 priority=32768 cost=1 rootPort=0 port=0:b0:root:forwarding port=1:b2:designated:forwarding port=2:b4:designated:forwarding
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 9
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 9
+DM id 24 tid 24 eid 24 etid 24 c omnetpp::cMessage n BPDU m 3 pe 9
+
+E # 10 t 0.01 m 6 ce 1 msg 25
+- DETAIL: STP_BPDU t=0.01 bridge=b4 port=1 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=0.01 bridge=b4 root=0 priority=32768 cost=1 rootPort=1 port=0:b3:designated:forwarding port=1:b0:root:forwarding port=2:b1:designated:forwarding port=3:b5:designated:forwarding port=4:b7:designated:forwarding
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 10
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 10
+DM id 25 tid 25 eid 25 etid 25 c omnetpp::cMessage n BPDU m 6 pe 10
+
+E # 11 t 0.01 m 2 ce 2 msg 26
+- DETAIL: STP_BPDU t=0.01 bridge=b0 port=0 root=1 priority=32768 cost=0 sender=1 senderPriority=32768 senderPort=0 expires=20
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 0.01 am 2 at 20 pe 11
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 0.01 am 2 at 20 pe 11
+DM id 26 tid 26 eid 26 etid 26 c omnetpp::cMessage n BPDU m 2 pe 11
+
+E # 12 t 0.01 m 4 ce 2 msg 27
+- DETAIL: STP_BPDU t=0.01 bridge=b2 port=0 root=1 priority=32768 cost=0 sender=1 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=0.01 bridge=b2 root=1 priority=32768 cost=1 rootPort=0 port=0:b1:root:forwarding port=1:b3:designated:forwarding
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 0.01 am 4 at 20 pe 12
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 0.01 am 4 at 20 pe 12
+DM id 27 tid 27 eid 27 etid 27 c omnetpp::cMessage n BPDU m 4 pe 12
+
+E # 13 t 0.01 m 6 ce 2 msg 28
+- DETAIL: STP_BPDU t=0.01 bridge=b4 port=2 root=1 priority=32768 cost=0 sender=1 senderPriority=32768 senderPort=2 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 10
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 13
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 13
+DM id 28 tid 28 eid 28 etid 28 c omnetpp::cMessage n BPDU m 6 pe 13
+
+E # 14 t 0.01 m 3 ce 3 msg 29
+- DETAIL: STP_BPDU t=0.01 bridge=b1 port=1 root=2 priority=32768 cost=0 sender=2 senderPriority=32768 senderPort=0 expires=20
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 9
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 14
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 14
+DM id 29 tid 29 eid 29 etid 29 c omnetpp::cMessage n BPDU m 3 pe 14
+
+E # 15 t 0.01 m 5 ce 3 msg 30
+- DETAIL: STP_BPDU t=0.01 bridge=b3 port=0 root=2 priority=32768 cost=0 sender=2 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=0.01 bridge=b3 root=2 priority=32768 cost=1 rootPort=0 port=0:b2:root:forwarding port=1:b4:designated:forwarding
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 0.01 am 5 at 20 pe 15
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 0.01 am 5 at 20 pe 15
+DM id 30 tid 30 eid 30 etid 30 c omnetpp::cMessage n BPDU m 5 pe 15
+
+E # 16 t 0.01 m 4 ce 4 msg 31
+- DETAIL: STP_BPDU t=0.01 bridge=b2 port=1 root=3 priority=32768 cost=0 sender=3 senderPriority=32768 senderPort=0 expires=20
+CE id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 m 4 pe 12
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 0.01 am 4 at 20 pe 16
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 0.01 am 4 at 20 pe 16
+DM id 31 tid 31 eid 31 etid 31 c omnetpp::cMessage n BPDU m 4 pe 16
+
+E # 17 t 0.01 m 6 ce 4 msg 32
+- DETAIL: STP_BPDU t=0.01 bridge=b4 port=0 root=3 priority=32768 cost=0 sender=3 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 13
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 17
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 17
+DM id 32 tid 32 eid 32 etid 32 c omnetpp::cMessage n BPDU m 6 pe 17
+
+E # 18 t 0.01 m 5 ce 5 msg 33
+- DETAIL: STP_BPDU t=0.01 bridge=b3 port=1 root=4 priority=32768 cost=0 sender=4 senderPriority=32768 senderPort=0 expires=20
+CE id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 m 5 pe 15
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 0.01 am 5 at 20 pe 18
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 0.01 am 5 at 20 pe 18
+DM id 33 tid 33 eid 33 etid 33 c omnetpp::cMessage n BPDU m 5 pe 18
+
+E # 19 t 0.01 m 2 ce 5 msg 34
+- DETAIL: STP_BPDU t=0.01 bridge=b0 port=1 root=4 priority=32768 cost=0 sender=4 senderPriority=32768 senderPort=1 expires=20
+CE id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 m 2 pe 11
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 0.01 am 2 at 20 pe 19
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 0.01 am 2 at 20 pe 19
+DM id 34 tid 34 eid 34 etid 34 c omnetpp::cMessage n BPDU m 2 pe 19
+
+E # 20 t 0.01 m 3 ce 5 msg 35
+- DETAIL: STP_BPDU t=0.01 bridge=b1 port=2 root=4 priority=32768 cost=0 sender=4 senderPriority=32768 senderPort=2 expires=20
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 14
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 20
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 0.01 am 3 at 20 pe 20
+DM id 35 tid 35 eid 35 etid 35 c omnetpp::cMessage n BPDU m 3 pe 20
+
+E # 21 t 0.01 m 19 ce 5 msg 36
+- DETAIL: STP_BPDU t=0.01 bridge=b5 port=0 root=4 priority=32768 cost=0 sender=4 senderPriority=32768 senderPort=3 expires=20
+- INFO: STP_STATE t=0.01 bridge=b5 root=4 priority=32768 cost=1 rootPort=0 port=0:b4:root:forwarding port=1:b6:designated:forwarding
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 0.01 am 19 at 20 pe 21
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 0.01 am 19 at 20 pe 21
+DM id 36 tid 36 eid 36 etid 36 c omnetpp::cMessage n BPDU m 19 pe 21
+
+E # 22 t 0.01 m 21 ce 5 msg 37
+- DETAIL: STP_BPDU t=0.01 bridge=b7 port=1 root=4 priority=32768 cost=0 sender=4 senderPriority=32768 senderPort=4 expires=20
+- INFO: STP_STATE t=0.01 bridge=b7 root=4 priority=32768 cost=1 rootPort=1 port=0:b6:designated:forwarding port=1:b4:root:forwarding
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 0.01 am 21 at 20 pe 22
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 0.01 am 21 at 20 pe 22
+DM id 37 tid 37 eid 37 etid 37 c omnetpp::cMessage n BPDU m 21 pe 22
+
+E # 23 t 0.01 m 6 ce 6 msg 38
+- DETAIL: STP_BPDU t=0.01 bridge=b4 port=3 root=5 priority=32768 cost=0 sender=5 senderPriority=32768 senderPort=0 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 17
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 23
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 23
+DM id 38 tid 38 eid 38 etid 38 c omnetpp::cMessage n BPDU m 6 pe 23
+
+E # 24 t 0.01 m 20 ce 6 msg 39
+- DETAIL: STP_BPDU t=0.01 bridge=b6 port=0 root=5 priority=32768 cost=0 sender=5 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=0.01 bridge=b6 root=5 priority=32768 cost=1 rootPort=0 port=0:b5:root:forwarding port=1:b7:designated:forwarding
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 0.01 am 20 at 20 pe 24
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 0.01 am 20 at 20 pe 24
+DM id 39 tid 39 eid 39 etid 39 c omnetpp::cMessage n BPDU m 20 pe 24
+
+E # 25 t 0.01 m 19 ce 7 msg 40
+- DETAIL: STP_BPDU t=0.01 bridge=b5 port=1 root=6 priority=32768 cost=0 sender=6 senderPriority=32768 senderPort=0 expires=20
+CE id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 m 19 pe 21
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 0.01 am 19 at 20 pe 25
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 0.01 am 19 at 20 pe 25
+DM id 40 tid 40 eid 40 etid 40 c omnetpp::cMessage n BPDU m 19 pe 25
+
+E # 26 t 0.01 m 21 ce 7 msg 41
+- DETAIL: STP_BPDU t=0.01 bridge=b7 port=0 root=6 priority=32768 cost=0 sender=6 senderPriority=32768 senderPort=1 expires=20
+CE id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 m 21 pe 22
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 0.01 am 21 at 20 pe 26
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 0.01 am 21 at 20 pe 26
+DM id 41 tid 41 eid 41 etid 41 c omnetpp::cMessage n BPDU m 21 pe 26
+
+E # 27 t 0.01 m 20 ce 8 msg 42
+- DETAIL: STP_BPDU t=0.01 bridge=b6 port=1 root=7 priority=32768 cost=0 sender=7 senderPriority=32768 senderPort=0 expires=20
+CE id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 m 20 pe 24
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 0.01 am 20 at 20 pe 27
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 0.01 am 20 at 20 pe 27
+DM id 42 tid 42 eid 42 etid 42 c omnetpp::cMessage n BPDU m 20 pe 27
+
+E # 28 t 0.01 m 6 ce 8 msg 43
+- DETAIL: STP_BPDU t=0.01 bridge=b4 port=4 root=7 priority=32768 cost=0 sender=7 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 23
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 28
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 0.01 am 6 at 20 pe 28
+DM id 43 tid 43 eid 43 etid 43 c omnetpp::cMessage n BPDU m 6 pe 28
+
+E # 29 t 2 m 2 ce 1 msg 0
+CM id 44 tid 44 eid 44 etid 44 c omnetpp::cMessage n BPDU pe -1
+BS id 44 tid 44 eid 44 etid 44 c Bpdu n BPDU m 2 pe 29
+SH sm 2 sg 1572864 pd 0.01
+ES id 44 tid 44 eid 44 etid 44 c Bpdu n BPDU sm 2 sg 1572864 st 2 am 3 ag 1048576 at 2.01 pe 29
+CL id 45 tid 44 eid 45 etid 44 c omnetpp::cMessage n BPDU m 2 pe -1 cid 44
+CM id 45 tid 45 eid 45 etid 45 c omnetpp::cMessage n BPDU pe -1
+BS id 45 tid 45 eid 45 etid 45 c Bpdu n BPDU m 2 pe 29
+SH sm 2 sg 1572865 pd 0.01
+ES id 45 tid 45 eid 45 etid 45 c Bpdu n BPDU sm 2 sg 1572865 st 2 am 6 ag 1048577 at 2.01 pe 29
+CL id 46 tid 45 eid 46 etid 45 c omnetpp::cMessage n BPDU m 2 pe -1 cid 45
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 2 am 2 at 4 pe 29
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 2 am 2 at 4 pe 29
+
+E # 30 t 2 m 3 ce 2 msg 3
+CM id 46 tid 46 eid 46 etid 46 c omnetpp::cMessage n BPDU pe -1
+BS id 46 tid 46 eid 46 etid 46 c Bpdu n BPDU m 3 pe 30
+SH sm 3 sg 1572864 pd 0.01
+ES id 46 tid 46 eid 46 etid 46 c Bpdu n BPDU sm 3 sg 1572864 st 2 am 2 ag 1048576 at 2.01 pe 30
+CL id 47 tid 46 eid 47 etid 46 c omnetpp::cMessage n BPDU m 3 pe -1 cid 46
+CM id 47 tid 47 eid 47 etid 47 c omnetpp::cMessage n BPDU pe -1
+BS id 47 tid 47 eid 47 etid 47 c Bpdu n BPDU m 3 pe 30
+SH sm 3 sg 1572865 pd 0.01
+ES id 47 tid 47 eid 47 etid 47 c Bpdu n BPDU sm 3 sg 1572865 st 2 am 4 ag 1048576 at 2.01 pe 30
+CL id 48 tid 47 eid 48 etid 47 c omnetpp::cMessage n BPDU m 3 pe -1 cid 47
+CM id 48 tid 48 eid 48 etid 48 c omnetpp::cMessage n BPDU pe -1
+BS id 48 tid 48 eid 48 etid 48 c Bpdu n BPDU m 3 pe 30
+SH sm 3 sg 1572866 pd 0.01
+ES id 48 tid 48 eid 48 etid 48 c Bpdu n BPDU sm 3 sg 1572866 st 2 am 6 ag 1048578 at 2.01 pe 30
+CL id 49 tid 48 eid 49 etid 48 c omnetpp::cMessage n BPDU m 3 pe -1 cid 48
+BS id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 2 am 3 at 4 pe 30
+ES id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 2 am 3 at 4 pe 30
+
+E # 31 t 2 m 4 ce 3 msg 6
+CM id 49 tid 49 eid 49 etid 49 c omnetpp::cMessage n BPDU pe -1
+BS id 49 tid 49 eid 49 etid 49 c Bpdu n BPDU m 4 pe 31
+SH sm 4 sg 1572864 pd 0.01
+ES id 49 tid 49 eid 49 etid 49 c Bpdu n BPDU sm 4 sg 1572864 st 2 am 3 ag 1048577 at 2.01 pe 31
+CL id 50 tid 49 eid 50 etid 49 c omnetpp::cMessage n BPDU m 4 pe -1 cid 49
+CM id 50 tid 50 eid 50 etid 50 c omnetpp::cMessage n BPDU pe -1
+BS id 50 tid 50 eid 50 etid 50 c Bpdu n BPDU m 4 pe 31
+SH sm 4 sg 1572865 pd 0.01
+ES id 50 tid 50 eid 50 etid 50 c Bpdu n BPDU sm 4 sg 1572865 st 2 am 5 ag 1048576 at 2.01 pe 31
+CL id 51 tid 50 eid 51 etid 50 c omnetpp::cMessage n BPDU m 4 pe -1 cid 50
+BS id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 2 am 4 at 4 pe 31
+ES id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 2 am 4 at 4 pe 31
+
+E # 32 t 2 m 5 ce 4 msg 9
+CM id 51 tid 51 eid 51 etid 51 c omnetpp::cMessage n BPDU pe -1
+BS id 51 tid 51 eid 51 etid 51 c Bpdu n BPDU m 5 pe 32
+SH sm 5 sg 1572864 pd 0.01
+ES id 51 tid 51 eid 51 etid 51 c Bpdu n BPDU sm 5 sg 1572864 st 2 am 4 ag 1048577 at 2.01 pe 32
+CL id 52 tid 51 eid 52 etid 51 c omnetpp::cMessage n BPDU m 5 pe -1 cid 51
+CM id 52 tid 52 eid 52 etid 52 c omnetpp::cMessage n BPDU pe -1
+BS id 52 tid 52 eid 52 etid 52 c Bpdu n BPDU m 5 pe 32
+SH sm 5 sg 1572865 pd 0.01
+ES id 52 tid 52 eid 52 etid 52 c Bpdu n BPDU sm 5 sg 1572865 st 2 am 6 ag 1048576 at 2.01 pe 32
+CL id 53 tid 52 eid 53 etid 52 c omnetpp::cMessage n BPDU m 5 pe -1 cid 52
+BS id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 2 am 5 at 4 pe 32
+ES id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 2 am 5 at 4 pe 32
+
+E # 33 t 2 m 6 ce 5 msg 12
+CM id 53 tid 53 eid 53 etid 53 c omnetpp::cMessage n BPDU pe -1
+BS id 53 tid 53 eid 53 etid 53 c Bpdu n BPDU m 6 pe 33
+SH sm 6 sg 1572864 pd 0.01
+ES id 53 tid 53 eid 53 etid 53 c Bpdu n BPDU sm 6 sg 1572864 st 2 am 5 ag 1048577 at 2.01 pe 33
+CL id 54 tid 53 eid 54 etid 53 c omnetpp::cMessage n BPDU m 6 pe -1 cid 53
+CM id 54 tid 54 eid 54 etid 54 c omnetpp::cMessage n BPDU pe -1
+BS id 54 tid 54 eid 54 etid 54 c Bpdu n BPDU m 6 pe 33
+SH sm 6 sg 1572865 pd 0.01
+ES id 54 tid 54 eid 54 etid 54 c Bpdu n BPDU sm 6 sg 1572865 st 2 am 2 ag 1048577 at 2.01 pe 33
+CL id 55 tid 54 eid 55 etid 54 c omnetpp::cMessage n BPDU m 6 pe -1 cid 54
+CM id 55 tid 55 eid 55 etid 55 c omnetpp::cMessage n BPDU pe -1
+BS id 55 tid 55 eid 55 etid 55 c Bpdu n BPDU m 6 pe 33
+SH sm 6 sg 1572866 pd 0.01
+ES id 55 tid 55 eid 55 etid 55 c Bpdu n BPDU sm 6 sg 1572866 st 2 am 3 ag 1048578 at 2.01 pe 33
+CL id 56 tid 55 eid 56 etid 55 c omnetpp::cMessage n BPDU m 6 pe -1 cid 55
+CM id 56 tid 56 eid 56 etid 56 c omnetpp::cMessage n BPDU pe -1
+BS id 56 tid 56 eid 56 etid 56 c Bpdu n BPDU m 6 pe 33
+SH sm 6 sg 1572867 pd 0.01
+ES id 56 tid 56 eid 56 etid 56 c Bpdu n BPDU sm 6 sg 1572867 st 2 am 19 ag 1048576 at 2.01 pe 33
+CL id 57 tid 56 eid 57 etid 56 c omnetpp::cMessage n BPDU m 6 pe -1 cid 56
+CM id 57 tid 57 eid 57 etid 57 c omnetpp::cMessage n BPDU pe -1
+BS id 57 tid 57 eid 57 etid 57 c Bpdu n BPDU m 6 pe 33
+SH sm 6 sg 1572868 pd 0.01
+ES id 57 tid 57 eid 57 etid 57 c Bpdu n BPDU sm 6 sg 1572868 st 2 am 21 ag 1048577 at 2.01 pe 33
+CL id 58 tid 57 eid 58 etid 57 c omnetpp::cMessage n BPDU m 6 pe -1 cid 57
+BS id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 2 am 6 at 4 pe 33
+ES id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 2 am 6 at 4 pe 33
+
+E # 34 t 2 m 19 ce 6 msg 15
+CM id 58 tid 58 eid 58 etid 58 c omnetpp::cMessage n BPDU pe -1
+BS id 58 tid 58 eid 58 etid 58 c Bpdu n BPDU m 19 pe 34
+SH sm 19 sg 1572864 pd 0.01
+ES id 58 tid 58 eid 58 etid 58 c Bpdu n BPDU sm 19 sg 1572864 st 2 am 6 ag 1048579 at 2.01 pe 34
+CL id 59 tid 58 eid 59 etid 58 c omnetpp::cMessage n BPDU m 19 pe -1 cid 58
+CM id 59 tid 59 eid 59 etid 59 c omnetpp::cMessage n BPDU pe -1
+BS id 59 tid 59 eid 59 etid 59 c Bpdu n BPDU m 19 pe 34
+SH sm 19 sg 1572865 pd 0.01
+ES id 59 tid 59 eid 59 etid 59 c Bpdu n BPDU sm 19 sg 1572865 st 2 am 20 ag 1048576 at 2.01 pe 34
+CL id 60 tid 59 eid 60 etid 59 c omnetpp::cMessage n BPDU m 19 pe -1 cid 59
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 2 am 19 at 4 pe 34
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 2 am 19 at 4 pe 34
+
+E # 35 t 2 m 20 ce 7 msg 18
+CM id 60 tid 60 eid 60 etid 60 c omnetpp::cMessage n BPDU pe -1
+BS id 60 tid 60 eid 60 etid 60 c Bpdu n BPDU m 20 pe 35
+SH sm 20 sg 1572864 pd 0.01
+ES id 60 tid 60 eid 60 etid 60 c Bpdu n BPDU sm 20 sg 1572864 st 2 am 19 ag 1048577 at 2.01 pe 35
+CL id 61 tid 60 eid 61 etid 60 c omnetpp::cMessage n BPDU m 20 pe -1 cid 60
+CM id 61 tid 61 eid 61 etid 61 c omnetpp::cMessage n BPDU pe -1
+BS id 61 tid 61 eid 61 etid 61 c Bpdu n BPDU m 20 pe 35
+SH sm 20 sg 1572865 pd 0.01
+ES id 61 tid 61 eid 61 etid 61 c Bpdu n BPDU sm 20 sg 1572865 st 2 am 21 ag 1048576 at 2.01 pe 35
+CL id 62 tid 61 eid 62 etid 61 c omnetpp::cMessage n BPDU m 20 pe -1 cid 61
+BS id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 2 am 20 at 4 pe 35
+ES id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 2 am 20 at 4 pe 35
+
+E # 36 t 2 m 21 ce 8 msg 21
+CM id 62 tid 62 eid 62 etid 62 c omnetpp::cMessage n BPDU pe -1
+BS id 62 tid 62 eid 62 etid 62 c Bpdu n BPDU m 21 pe 36
+SH sm 21 sg 1572864 pd 0.01
+ES id 62 tid 62 eid 62 etid 62 c Bpdu n BPDU sm 21 sg 1572864 st 2 am 20 ag 1048577 at 2.01 pe 36
+CL id 63 tid 62 eid 63 etid 62 c omnetpp::cMessage n BPDU m 21 pe -1 cid 62
+CM id 63 tid 63 eid 63 etid 63 c omnetpp::cMessage n BPDU pe -1
+BS id 63 tid 63 eid 63 etid 63 c Bpdu n BPDU m 21 pe 36
+SH sm 21 sg 1572865 pd 0.01
+ES id 63 tid 63 eid 63 etid 63 c Bpdu n BPDU sm 21 sg 1572865 st 2 am 6 ag 1048580 at 2.01 pe 36
+CL id 64 tid 63 eid 64 etid 63 c omnetpp::cMessage n BPDU m 21 pe -1 cid 63
+BS id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 2 am 21 at 4 pe 36
+ES id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 2 am 21 at 4 pe 36
+
+E # 37 t 2.01 m 3 ce 29 msg 44
+- DETAIL: STP_BPDU t=2.01 bridge=b1 port=0 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=0 expires=22
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 20
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 37
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 37
+DM id 44 tid 44 eid 44 etid 44 c omnetpp::cMessage n BPDU m 3 pe 37
+
+E # 38 t 2.01 m 6 ce 29 msg 45
+- DETAIL: STP_BPDU t=2.01 bridge=b4 port=1 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=1 expires=22
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 28
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 38
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 38
+DM id 45 tid 45 eid 45 etid 45 c omnetpp::cMessage n BPDU m 6 pe 38
+
+E # 39 t 2.01 m 2 ce 30 msg 46
+- DETAIL: STP_BPDU t=2.01 bridge=b0 port=0 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=0 expires=20
+CE id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 m 2 pe 19
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 2.01 am 2 at 20 pe 39
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 2.01 am 2 at 20 pe 39
+DM id 46 tid 46 eid 46 etid 46 c omnetpp::cMessage n BPDU m 2 pe 39
+
+E # 40 t 2.01 m 4 ce 30 msg 47
+- DETAIL: STP_BPDU t=2.01 bridge=b2 port=0 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=2.01 bridge=b2 root=0 priority=32768 cost=2 rootPort=0 port=0:b1:root:forwarding port=1:b3:designated:forwarding
+CE id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 m 4 pe 16
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 2.01 am 4 at 20 pe 40
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 2.01 am 4 at 20 pe 40
+DM id 47 tid 47 eid 47 etid 47 c omnetpp::cMessage n BPDU m 4 pe 40
+
+E # 41 t 2.01 m 6 ce 30 msg 48
+- DETAIL: STP_BPDU t=2.01 bridge=b4 port=2 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=2 expires=20
+- INFO: STP_STATE t=2.01 bridge=b4 root=0 priority=32768 cost=1 rootPort=1 port=0:b3:designated:forwarding port=1:b0:root:forwarding port=2:b1:alternate:blocking port=3:b5:designated:forwarding port=4:b7:designated:forwarding
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 38
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 41
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 41
+DM id 48 tid 48 eid 48 etid 48 c omnetpp::cMessage n BPDU m 6 pe 41
+
+E # 42 t 2.01 m 3 ce 31 msg 49
+- DETAIL: STP_BPDU t=2.01 bridge=b1 port=1 root=1 priority=32768 cost=1 sender=2 senderPriority=32768 senderPort=0 expires=20
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 37
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 42
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 42
+DM id 49 tid 49 eid 49 etid 49 c omnetpp::cMessage n BPDU m 3 pe 42
+
+E # 43 t 2.01 m 5 ce 31 msg 50
+- DETAIL: STP_BPDU t=2.01 bridge=b3 port=0 root=1 priority=32768 cost=1 sender=2 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=2.01 bridge=b3 root=1 priority=32768 cost=2 rootPort=0 port=0:b2:root:forwarding port=1:b4:designated:forwarding
+CE id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 m 5 pe 18
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 2.01 am 5 at 20 pe 43
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 2.01 am 5 at 20 pe 43
+DM id 50 tid 50 eid 50 etid 50 c omnetpp::cMessage n BPDU m 5 pe 43
+
+E # 44 t 2.01 m 4 ce 32 msg 51
+- DETAIL: STP_BPDU t=2.01 bridge=b2 port=1 root=2 priority=32768 cost=1 sender=3 senderPriority=32768 senderPort=0 expires=20
+CE id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 m 4 pe 40
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 2.01 am 4 at 20 pe 44
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 2.01 am 4 at 20 pe 44
+DM id 51 tid 51 eid 51 etid 51 c omnetpp::cMessage n BPDU m 4 pe 44
+
+E # 45 t 2.01 m 6 ce 32 msg 52
+- DETAIL: STP_BPDU t=2.01 bridge=b4 port=0 root=2 priority=32768 cost=1 sender=3 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 41
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 45
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 45
+DM id 52 tid 52 eid 52 etid 52 c omnetpp::cMessage n BPDU m 6 pe 45
+
+E # 46 t 2.01 m 5 ce 33 msg 53
+- DETAIL: STP_BPDU t=2.01 bridge=b3 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=0 expires=20
+- INFO: STP_STATE t=2.01 bridge=b3 root=0 priority=32768 cost=2 rootPort=1 port=0:b2:designated:forwarding port=1:b4:root:forwarding
+CE id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 m 5 pe 43
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 2.01 am 5 at 20 pe 46
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 2.01 am 5 at 20 pe 46
+DM id 53 tid 53 eid 53 etid 53 c omnetpp::cMessage n BPDU m 5 pe 46
+
+E # 47 t 2.01 m 2 ce 33 msg 54
+- DETAIL: STP_BPDU t=2.01 bridge=b0 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=1 expires=20
+CE id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 m 2 pe 39
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 2.01 am 2 at 20 pe 47
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 2.01 am 2 at 20 pe 47
+DM id 54 tid 54 eid 54 etid 54 c omnetpp::cMessage n BPDU m 2 pe 47
+
+E # 48 t 2.01 m 3 ce 33 msg 55
+- DETAIL: STP_BPDU t=2.01 bridge=b1 port=2 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=2 expires=20
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 42
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 48
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 2.01 am 3 at 20 pe 48
+DM id 55 tid 55 eid 55 etid 55 c omnetpp::cMessage n BPDU m 3 pe 48
+
+E # 49 t 2.01 m 19 ce 33 msg 56
+- DETAIL: STP_BPDU t=2.01 bridge=b5 port=0 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=3 expires=20
+- INFO: STP_STATE t=2.01 bridge=b5 root=0 priority=32768 cost=2 rootPort=0 port=0:b4:root:forwarding port=1:b6:designated:forwarding
+CE id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 m 19 pe 25
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 2.01 am 19 at 20 pe 49
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 2.01 am 19 at 20 pe 49
+DM id 56 tid 56 eid 56 etid 56 c omnetpp::cMessage n BPDU m 19 pe 49
+
+E # 50 t 2.01 m 21 ce 33 msg 57
+- DETAIL: STP_BPDU t=2.01 bridge=b7 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=4 expires=20
+- INFO: STP_STATE t=2.01 bridge=b7 root=0 priority=32768 cost=2 rootPort=1 port=0:b6:designated:forwarding port=1:b4:root:forwarding
+CE id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 m 21 pe 26
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 2.01 am 21 at 20 pe 50
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 2.01 am 21 at 20 pe 50
+DM id 57 tid 57 eid 57 etid 57 c omnetpp::cMessage n BPDU m 21 pe 50
+
+E # 51 t 2.01 m 6 ce 34 msg 58
+- DETAIL: STP_BPDU t=2.01 bridge=b4 port=3 root=4 priority=32768 cost=1 sender=5 senderPriority=32768 senderPort=0 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 45
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 51
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 51
+DM id 58 tid 58 eid 58 etid 58 c omnetpp::cMessage n BPDU m 6 pe 51
+
+E # 52 t 2.01 m 20 ce 34 msg 59
+- DETAIL: STP_BPDU t=2.01 bridge=b6 port=0 root=4 priority=32768 cost=1 sender=5 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=2.01 bridge=b6 root=4 priority=32768 cost=2 rootPort=0 port=0:b5:root:forwarding port=1:b7:designated:forwarding
+CE id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 m 20 pe 27
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 2.01 am 20 at 20 pe 52
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 2.01 am 20 at 20 pe 52
+DM id 59 tid 59 eid 59 etid 59 c omnetpp::cMessage n BPDU m 20 pe 52
+
+E # 53 t 2.01 m 19 ce 35 msg 60
+- DETAIL: STP_BPDU t=2.01 bridge=b5 port=1 root=5 priority=32768 cost=1 sender=6 senderPriority=32768 senderPort=0 expires=20
+CE id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 m 19 pe 49
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 2.01 am 19 at 20 pe 53
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 2.01 am 19 at 20 pe 53
+DM id 60 tid 60 eid 60 etid 60 c omnetpp::cMessage n BPDU m 19 pe 53
+
+E # 54 t 2.01 m 21 ce 35 msg 61
+- DETAIL: STP_BPDU t=2.01 bridge=b7 port=0 root=5 priority=32768 cost=1 sender=6 senderPriority=32768 senderPort=1 expires=20
+CE id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 m 21 pe 50
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 2.01 am 21 at 20 pe 54
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 2.01 am 21 at 20 pe 54
+DM id 61 tid 61 eid 61 etid 61 c omnetpp::cMessage n BPDU m 21 pe 54
+
+E # 55 t 2.01 m 20 ce 36 msg 62
+- DETAIL: STP_BPDU t=2.01 bridge=b6 port=1 root=4 priority=32768 cost=1 sender=7 senderPriority=32768 senderPort=0 expires=20
+- INFO: STP_STATE t=2.01 bridge=b6 root=4 priority=32768 cost=2 rootPort=0 port=0:b5:root:forwarding port=1:b7:alternate:blocking
+CE id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 m 20 pe 52
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 2.01 am 20 at 20 pe 55
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 2.01 am 20 at 20 pe 55
+DM id 62 tid 62 eid 62 etid 62 c omnetpp::cMessage n BPDU m 20 pe 55
+
+E # 56 t 2.01 m 6 ce 36 msg 63
+- DETAIL: STP_BPDU t=2.01 bridge=b4 port=4 root=4 priority=32768 cost=1 sender=7 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 51
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 56
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 2.01 am 6 at 20 pe 56
+DM id 63 tid 63 eid 63 etid 63 c omnetpp::cMessage n BPDU m 6 pe 56
+
+E # 57 t 4 m 2 ce 29 msg 0
+CM id 64 tid 64 eid 64 etid 64 c omnetpp::cMessage n BPDU pe -1
+BS id 64 tid 64 eid 64 etid 64 c Bpdu n BPDU m 2 pe 57
+SH sm 2 sg 1572864 pd 0.01
+ES id 64 tid 64 eid 64 etid 64 c Bpdu n BPDU sm 2 sg 1572864 st 4 am 3 ag 1048576 at 4.01 pe 57
+CL id 65 tid 64 eid 65 etid 64 c omnetpp::cMessage n BPDU m 2 pe -1 cid 64
+CM id 65 tid 65 eid 65 etid 65 c omnetpp::cMessage n BPDU pe -1
+BS id 65 tid 65 eid 65 etid 65 c Bpdu n BPDU m 2 pe 57
+SH sm 2 sg 1572865 pd 0.01
+ES id 65 tid 65 eid 65 etid 65 c Bpdu n BPDU sm 2 sg 1572865 st 4 am 6 ag 1048577 at 4.01 pe 57
+CL id 66 tid 65 eid 66 etid 65 c omnetpp::cMessage n BPDU m 2 pe -1 cid 65
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 4 am 2 at 6 pe 57
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 4 am 2 at 6 pe 57
+
+E # 58 t 4 m 3 ce 30 msg 3
+CM id 66 tid 66 eid 66 etid 66 c omnetpp::cMessage n BPDU pe -1
+BS id 66 tid 66 eid 66 etid 66 c Bpdu n BPDU m 3 pe 58
+SH sm 3 sg 1572864 pd 0.01
+ES id 66 tid 66 eid 66 etid 66 c Bpdu n BPDU sm 3 sg 1572864 st 4 am 2 ag 1048576 at 4.01 pe 58
+CL id 67 tid 66 eid 67 etid 66 c omnetpp::cMessage n BPDU m 3 pe -1 cid 66
+CM id 67 tid 67 eid 67 etid 67 c omnetpp::cMessage n BPDU pe -1
+BS id 67 tid 67 eid 67 etid 67 c Bpdu n BPDU m 3 pe 58
+SH sm 3 sg 1572865 pd 0.01
+ES id 67 tid 67 eid 67 etid 67 c Bpdu n BPDU sm 3 sg 1572865 st 4 am 4 ag 1048576 at 4.01 pe 58
+CL id 68 tid 67 eid 68 etid 67 c omnetpp::cMessage n BPDU m 3 pe -1 cid 67
+CM id 68 tid 68 eid 68 etid 68 c omnetpp::cMessage n BPDU pe -1
+BS id 68 tid 68 eid 68 etid 68 c Bpdu n BPDU m 3 pe 58
+SH sm 3 sg 1572866 pd 0.01
+ES id 68 tid 68 eid 68 etid 68 c Bpdu n BPDU sm 3 sg 1572866 st 4 am 6 ag 1048578 at 4.01 pe 58
+CL id 69 tid 68 eid 69 etid 68 c omnetpp::cMessage n BPDU m 3 pe -1 cid 68
+BS id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 4 am 3 at 6 pe 58
+ES id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 4 am 3 at 6 pe 58
+
+E # 59 t 4 m 4 ce 31 msg 6
+CM id 69 tid 69 eid 69 etid 69 c omnetpp::cMessage n BPDU pe -1
+BS id 69 tid 69 eid 69 etid 69 c Bpdu n BPDU m 4 pe 59
+SH sm 4 sg 1572864 pd 0.01
+ES id 69 tid 69 eid 69 etid 69 c Bpdu n BPDU sm 4 sg 1572864 st 4 am 3 ag 1048577 at 4.01 pe 59
+CL id 70 tid 69 eid 70 etid 69 c omnetpp::cMessage n BPDU m 4 pe -1 cid 69
+CM id 70 tid 70 eid 70 etid 70 c omnetpp::cMessage n BPDU pe -1
+BS id 70 tid 70 eid 70 etid 70 c Bpdu n BPDU m 4 pe 59
+SH sm 4 sg 1572865 pd 0.01
+ES id 70 tid 70 eid 70 etid 70 c Bpdu n BPDU sm 4 sg 1572865 st 4 am 5 ag 1048576 at 4.01 pe 59
+CL id 71 tid 70 eid 71 etid 70 c omnetpp::cMessage n BPDU m 4 pe -1 cid 70
+BS id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 4 am 4 at 6 pe 59
+ES id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 4 am 4 at 6 pe 59
+
+E # 60 t 4 m 5 ce 32 msg 9
+CM id 71 tid 71 eid 71 etid 71 c omnetpp::cMessage n BPDU pe -1
+BS id 71 tid 71 eid 71 etid 71 c Bpdu n BPDU m 5 pe 60
+SH sm 5 sg 1572864 pd 0.01
+ES id 71 tid 71 eid 71 etid 71 c Bpdu n BPDU sm 5 sg 1572864 st 4 am 4 ag 1048577 at 4.01 pe 60
+CL id 72 tid 71 eid 72 etid 71 c omnetpp::cMessage n BPDU m 5 pe -1 cid 71
+CM id 72 tid 72 eid 72 etid 72 c omnetpp::cMessage n BPDU pe -1
+BS id 72 tid 72 eid 72 etid 72 c Bpdu n BPDU m 5 pe 60
+SH sm 5 sg 1572865 pd 0.01
+ES id 72 tid 72 eid 72 etid 72 c Bpdu n BPDU sm 5 sg 1572865 st 4 am 6 ag 1048576 at 4.01 pe 60
+CL id 73 tid 72 eid 73 etid 72 c omnetpp::cMessage n BPDU m 5 pe -1 cid 72
+BS id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 4 am 5 at 6 pe 60
+ES id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 4 am 5 at 6 pe 60
+
+E # 61 t 4 m 6 ce 33 msg 12
+CM id 73 tid 73 eid 73 etid 73 c omnetpp::cMessage n BPDU pe -1
+BS id 73 tid 73 eid 73 etid 73 c Bpdu n BPDU m 6 pe 61
+SH sm 6 sg 1572864 pd 0.01
+ES id 73 tid 73 eid 73 etid 73 c Bpdu n BPDU sm 6 sg 1572864 st 4 am 5 ag 1048577 at 4.01 pe 61
+CL id 74 tid 73 eid 74 etid 73 c omnetpp::cMessage n BPDU m 6 pe -1 cid 73
+CM id 74 tid 74 eid 74 etid 74 c omnetpp::cMessage n BPDU pe -1
+BS id 74 tid 74 eid 74 etid 74 c Bpdu n BPDU m 6 pe 61
+SH sm 6 sg 1572865 pd 0.01
+ES id 74 tid 74 eid 74 etid 74 c Bpdu n BPDU sm 6 sg 1572865 st 4 am 2 ag 1048577 at 4.01 pe 61
+CL id 75 tid 74 eid 75 etid 74 c omnetpp::cMessage n BPDU m 6 pe -1 cid 74
+CM id 75 tid 75 eid 75 etid 75 c omnetpp::cMessage n BPDU pe -1
+BS id 75 tid 75 eid 75 etid 75 c Bpdu n BPDU m 6 pe 61
+SH sm 6 sg 1572866 pd 0.01
+ES id 75 tid 75 eid 75 etid 75 c Bpdu n BPDU sm 6 sg 1572866 st 4 am 3 ag 1048578 at 4.01 pe 61
+CL id 76 tid 75 eid 76 etid 75 c omnetpp::cMessage n BPDU m 6 pe -1 cid 75
+CM id 76 tid 76 eid 76 etid 76 c omnetpp::cMessage n BPDU pe -1
+BS id 76 tid 76 eid 76 etid 76 c Bpdu n BPDU m 6 pe 61
+SH sm 6 sg 1572867 pd 0.01
+ES id 76 tid 76 eid 76 etid 76 c Bpdu n BPDU sm 6 sg 1572867 st 4 am 19 ag 1048576 at 4.01 pe 61
+CL id 77 tid 76 eid 77 etid 76 c omnetpp::cMessage n BPDU m 6 pe -1 cid 76
+CM id 77 tid 77 eid 77 etid 77 c omnetpp::cMessage n BPDU pe -1
+BS id 77 tid 77 eid 77 etid 77 c Bpdu n BPDU m 6 pe 61
+SH sm 6 sg 1572868 pd 0.01
+ES id 77 tid 77 eid 77 etid 77 c Bpdu n BPDU sm 6 sg 1572868 st 4 am 21 ag 1048577 at 4.01 pe 61
+CL id 78 tid 77 eid 78 etid 77 c omnetpp::cMessage n BPDU m 6 pe -1 cid 77
+BS id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 4 am 6 at 6 pe 61
+ES id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 4 am 6 at 6 pe 61
+
+E # 62 t 4 m 19 ce 34 msg 15
+CM id 78 tid 78 eid 78 etid 78 c omnetpp::cMessage n BPDU pe -1
+BS id 78 tid 78 eid 78 etid 78 c Bpdu n BPDU m 19 pe 62
+SH sm 19 sg 1572864 pd 0.01
+ES id 78 tid 78 eid 78 etid 78 c Bpdu n BPDU sm 19 sg 1572864 st 4 am 6 ag 1048579 at 4.01 pe 62
+CL id 79 tid 78 eid 79 etid 78 c omnetpp::cMessage n BPDU m 19 pe -1 cid 78
+CM id 79 tid 79 eid 79 etid 79 c omnetpp::cMessage n BPDU pe -1
+BS id 79 tid 79 eid 79 etid 79 c Bpdu n BPDU m 19 pe 62
+SH sm 19 sg 1572865 pd 0.01
+ES id 79 tid 79 eid 79 etid 79 c Bpdu n BPDU sm 19 sg 1572865 st 4 am 20 ag 1048576 at 4.01 pe 62
+CL id 80 tid 79 eid 80 etid 79 c omnetpp::cMessage n BPDU m 19 pe -1 cid 79
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 4 am 19 at 6 pe 62
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 4 am 19 at 6 pe 62
+
+E # 63 t 4 m 20 ce 35 msg 18
+CM id 80 tid 80 eid 80 etid 80 c omnetpp::cMessage n BPDU pe -1
+BS id 80 tid 80 eid 80 etid 80 c Bpdu n BPDU m 20 pe 63
+SH sm 20 sg 1572864 pd 0.01
+ES id 80 tid 80 eid 80 etid 80 c Bpdu n BPDU sm 20 sg 1572864 st 4 am 19 ag 1048577 at 4.01 pe 63
+CL id 81 tid 80 eid 81 etid 80 c omnetpp::cMessage n BPDU m 20 pe -1 cid 80
+CM id 81 tid 81 eid 81 etid 81 c omnetpp::cMessage n BPDU pe -1
+BS id 81 tid 81 eid 81 etid 81 c Bpdu n BPDU m 20 pe 63
+SH sm 20 sg 1572865 pd 0.01
+ES id 81 tid 81 eid 81 etid 81 c Bpdu n BPDU sm 20 sg 1572865 st 4 am 21 ag 1048576 at 4.01 pe 63
+CL id 82 tid 81 eid 82 etid 81 c omnetpp::cMessage n BPDU m 20 pe -1 cid 81
+BS id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 4 am 20 at 6 pe 63
+ES id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 4 am 20 at 6 pe 63
+
+E # 64 t 4 m 21 ce 36 msg 21
+CM id 82 tid 82 eid 82 etid 82 c omnetpp::cMessage n BPDU pe -1
+BS id 82 tid 82 eid 82 etid 82 c Bpdu n BPDU m 21 pe 64
+SH sm 21 sg 1572864 pd 0.01
+ES id 82 tid 82 eid 82 etid 82 c Bpdu n BPDU sm 21 sg 1572864 st 4 am 20 ag 1048577 at 4.01 pe 64
+CL id 83 tid 82 eid 83 etid 82 c omnetpp::cMessage n BPDU m 21 pe -1 cid 82
+CM id 83 tid 83 eid 83 etid 83 c omnetpp::cMessage n BPDU pe -1
+BS id 83 tid 83 eid 83 etid 83 c Bpdu n BPDU m 21 pe 64
+SH sm 21 sg 1572865 pd 0.01
+ES id 83 tid 83 eid 83 etid 83 c Bpdu n BPDU sm 21 sg 1572865 st 4 am 6 ag 1048580 at 4.01 pe 64
+CL id 84 tid 83 eid 84 etid 83 c omnetpp::cMessage n BPDU m 21 pe -1 cid 83
+BS id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 4 am 21 at 6 pe 64
+ES id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 4 am 21 at 6 pe 64
+
+E # 65 t 4.01 m 3 ce 57 msg 64
+- DETAIL: STP_BPDU t=4.01 bridge=b1 port=0 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=0 expires=24
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 48
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 65
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 65
+DM id 64 tid 64 eid 64 etid 64 c omnetpp::cMessage n BPDU m 3 pe 65
+
+E # 66 t 4.01 m 6 ce 57 msg 65
+- DETAIL: STP_BPDU t=4.01 bridge=b4 port=1 root=0 priority=32768 cost=0 sender=0 senderPriority=32768 senderPort=1 expires=24
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 56
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 66
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 66
+DM id 65 tid 65 eid 65 etid 65 c omnetpp::cMessage n BPDU m 6 pe 66
+
+E # 67 t 4.01 m 2 ce 58 msg 66
+- DETAIL: STP_BPDU t=4.01 bridge=b0 port=0 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=0 expires=22
+CE id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 m 2 pe 47
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 4.01 am 2 at 20 pe 67
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 4.01 am 2 at 20 pe 67
+DM id 66 tid 66 eid 66 etid 66 c omnetpp::cMessage n BPDU m 2 pe 67
+
+E # 68 t 4.01 m 4 ce 58 msg 67
+- DETAIL: STP_BPDU t=4.01 bridge=b2 port=0 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=1 expires=22
+CE id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 m 4 pe 44
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 4.01 am 4 at 20 pe 68
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 4.01 am 4 at 20 pe 68
+DM id 67 tid 67 eid 67 etid 67 c omnetpp::cMessage n BPDU m 4 pe 68
+
+E # 69 t 4.01 m 6 ce 58 msg 68
+- DETAIL: STP_BPDU t=4.01 bridge=b4 port=2 root=0 priority=32768 cost=1 sender=1 senderPriority=32768 senderPort=2 expires=22
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 66
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 69
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 69
+DM id 68 tid 68 eid 68 etid 68 c omnetpp::cMessage n BPDU m 6 pe 69
+
+E # 70 t 4.01 m 3 ce 59 msg 69
+- DETAIL: STP_BPDU t=4.01 bridge=b1 port=1 root=0 priority=32768 cost=2 sender=2 senderPriority=32768 senderPort=0 expires=20
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 65
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 70
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 70
+DM id 69 tid 69 eid 69 etid 69 c omnetpp::cMessage n BPDU m 3 pe 70
+
+E # 71 t 4.01 m 5 ce 59 msg 70
+- DETAIL: STP_BPDU t=4.01 bridge=b3 port=0 root=0 priority=32768 cost=2 sender=2 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=4.01 bridge=b3 root=0 priority=32768 cost=2 rootPort=1 port=0:b2:alternate:blocking port=1:b4:root:forwarding
+CE id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 m 5 pe 46
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 4.01 am 5 at 20 pe 71
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 4.01 am 5 at 20 pe 71
+DM id 70 tid 70 eid 70 etid 70 c omnetpp::cMessage n BPDU m 5 pe 71
+
+E # 72 t 4.01 m 4 ce 60 msg 71
+- DETAIL: STP_BPDU t=4.01 bridge=b2 port=1 root=0 priority=32768 cost=2 sender=3 senderPriority=32768 senderPort=0 expires=20
+CE id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 m 4 pe 68
+BS id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 4.01 am 4 at 20 pe 72
+ES id 7 tid 7 eid 7 etid 7 c omnetpp::cMessage n portChange p -1 sm 4 st 4.01 am 4 at 20 pe 72
+DM id 71 tid 71 eid 71 etid 71 c omnetpp::cMessage n BPDU m 4 pe 72
+
+E # 73 t 4.01 m 6 ce 60 msg 72
+- DETAIL: STP_BPDU t=4.01 bridge=b4 port=0 root=0 priority=32768 cost=2 sender=3 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 69
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 73
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 73
+DM id 72 tid 72 eid 72 etid 72 c omnetpp::cMessage n BPDU m 6 pe 73
+
+E # 74 t 4.01 m 5 ce 61 msg 73
+- DETAIL: STP_BPDU t=4.01 bridge=b3 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=0 expires=22
+CE id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 m 5 pe 71
+BS id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 4.01 am 5 at 20 pe 74
+ES id 10 tid 10 eid 10 etid 10 c omnetpp::cMessage n portChange p -1 sm 5 st 4.01 am 5 at 20 pe 74
+DM id 73 tid 73 eid 73 etid 73 c omnetpp::cMessage n BPDU m 5 pe 74
+
+E # 75 t 4.01 m 2 ce 61 msg 74
+- DETAIL: STP_BPDU t=4.01 bridge=b0 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=1 expires=22
+CE id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 m 2 pe 67
+BS id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 4.01 am 2 at 22 pe 75
+ES id 1 tid 1 eid 1 etid 1 c omnetpp::cMessage n portChange p -1 sm 2 st 4.01 am 2 at 22 pe 75
+DM id 74 tid 74 eid 74 etid 74 c omnetpp::cMessage n BPDU m 2 pe 75
+
+E # 76 t 4.01 m 3 ce 61 msg 75
+- DETAIL: STP_BPDU t=4.01 bridge=b1 port=2 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=2 expires=22
+CE id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 m 3 pe 70
+BS id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 76
+ES id 4 tid 4 eid 4 etid 4 c omnetpp::cMessage n portChange p -1 sm 3 st 4.01 am 3 at 20 pe 76
+DM id 75 tid 75 eid 75 etid 75 c omnetpp::cMessage n BPDU m 3 pe 76
+
+E # 77 t 4.01 m 19 ce 61 msg 76
+- DETAIL: STP_BPDU t=4.01 bridge=b5 port=0 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=3 expires=22
+CE id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 m 19 pe 53
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 4.01 am 19 at 20 pe 77
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 4.01 am 19 at 20 pe 77
+DM id 76 tid 76 eid 76 etid 76 c omnetpp::cMessage n BPDU m 19 pe 77
+
+E # 78 t 4.01 m 21 ce 61 msg 77
+- DETAIL: STP_BPDU t=4.01 bridge=b7 port=1 root=0 priority=32768 cost=1 sender=4 senderPriority=32768 senderPort=4 expires=22
+CE id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 m 21 pe 54
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 4.01 am 21 at 20 pe 78
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 4.01 am 21 at 20 pe 78
+DM id 77 tid 77 eid 77 etid 77 c omnetpp::cMessage n BPDU m 21 pe 78
+
+E # 79 t 4.01 m 6 ce 62 msg 78
+- DETAIL: STP_BPDU t=4.01 bridge=b4 port=3 root=0 priority=32768 cost=2 sender=5 senderPriority=32768 senderPort=0 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 73
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 79
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 79
+DM id 78 tid 78 eid 78 etid 78 c omnetpp::cMessage n BPDU m 6 pe 79
+
+E # 80 t 4.01 m 20 ce 62 msg 79
+- DETAIL: STP_BPDU t=4.01 bridge=b6 port=0 root=0 priority=32768 cost=2 sender=5 senderPriority=32768 senderPort=1 expires=20
+- INFO: STP_STATE t=4.01 bridge=b6 root=0 priority=32768 cost=3 rootPort=0 port=0:b5:root:forwarding port=1:b7:designated:forwarding
+CE id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 m 20 pe 55
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 4.01 am 20 at 20 pe 80
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 4.01 am 20 at 20 pe 80
+DM id 79 tid 79 eid 79 etid 79 c omnetpp::cMessage n BPDU m 20 pe 80
+
+E # 81 t 4.01 m 19 ce 63 msg 80
+- DETAIL: STP_BPDU t=4.01 bridge=b5 port=1 root=4 priority=32768 cost=2 sender=6 senderPriority=32768 senderPort=0 expires=20
+CE id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 m 19 pe 77
+BS id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 4.01 am 19 at 20 pe 81
+ES id 16 tid 16 eid 16 etid 16 c omnetpp::cMessage n portChange p -1 sm 19 st 4.01 am 19 at 20 pe 81
+DM id 80 tid 80 eid 80 etid 80 c omnetpp::cMessage n BPDU m 19 pe 81
+
+E # 82 t 4.01 m 21 ce 63 msg 81
+- DETAIL: STP_BPDU t=4.01 bridge=b7 port=0 root=4 priority=32768 cost=2 sender=6 senderPriority=32768 senderPort=1 expires=20
+CE id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 m 21 pe 78
+BS id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 4.01 am 21 at 20 pe 82
+ES id 22 tid 22 eid 22 etid 22 c omnetpp::cMessage n portChange p -1 sm 21 st 4.01 am 21 at 20 pe 82
+DM id 81 tid 81 eid 81 etid 81 c omnetpp::cMessage n BPDU m 21 pe 82
+
+E # 83 t 4.01 m 20 ce 64 msg 82
+- DETAIL: STP_BPDU t=4.01 bridge=b6 port=1 root=0 priority=32768 cost=2 sender=7 senderPriority=32768 senderPort=0 expires=20
+- INFO: STP_STATE t=4.01 bridge=b6 root=0 priority=32768 cost=3 rootPort=0 port=0:b5:root:forwarding port=1:b7:alternate:blocking
+CE id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 m 20 pe 80
+BS id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 4.01 am 20 at 20 pe 83
+ES id 19 tid 19 eid 19 etid 19 c omnetpp::cMessage n portChange p -1 sm 20 st 4.01 am 20 at 20 pe 83
+DM id 82 tid 82 eid 82 etid 82 c omnetpp::cMessage n BPDU m 20 pe 83
+
+E # 84 t 4.01 m 6 ce 64 msg 83
+- DETAIL: STP_BPDU t=4.01 bridge=b4 port=4 root=0 priority=32768 cost=2 sender=7 senderPriority=32768 senderPort=1 expires=20
+CE id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 m 6 pe 79
+BS id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 84
+ES id 13 tid 13 eid 13 etid 13 c omnetpp::cMessage n portChange p -1 sm 6 st 4.01 am 6 at 20 pe 84
+DM id 83 tid 83 eid 83 etid 83 c omnetpp::cMessage n BPDU m 6 pe 84
+
+E # 85 t 6 m 2 ce 57 msg 0
+CM id 84 tid 84 eid 84 etid 84 c omnetpp::cMessage n BPDU pe -1
+BS id 84 tid 84 eid 84 etid 84 c Bpdu n BPDU m 2 pe 85
+SH sm 2 sg 1572864 pd 0.01
+ES id 84 tid 84 eid 84 etid 84 c Bpdu n BPDU sm 2 sg 1572864 st 6 am 3 ag 1048576 at 6.01 pe 85
+CL id 85 tid 84 eid 85 etid 84 c omnetpp::cMessage n BPDU m 2 pe -1 cid 84
+CM id 85 tid 85 eid 85 etid 85 c omnetpp::cMessage n BPDU pe -1
+BS id 85 tid 85 eid 85 etid 85 c Bpdu n BPDU m 2 pe 85
+SH sm 2 sg 1572865 pd 0.01
+ES id 85 tid 85 eid 85 etid 85 c Bpdu n BPDU sm 2 sg 1572865 st 6 am 6 ag 1048577 at 6.01 pe 85
+CL id 86 tid 85 eid 86 etid 85 c omnetpp::cMessage n BPDU m 2 pe -1 cid 85
+BS id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 6 am 2 at 8 pe 85
+ES id 0 tid 0 eid 0 etid 0 c omnetpp::cMessage n hello sm 2 st 6 am 2 at 8 pe 85
+
+E # 86 t 6 m 3 ce 58 msg 3
+CM id 86 tid 86 eid 86 etid 86 c omnetpp::cMessage n BPDU pe -1
+BS id 86 tid 86 eid 86 etid 86 c Bpdu n BPDU m 3 pe 86
+SH sm 3 sg 1572864 pd 0.01
+ES id 86 tid 86 eid 86 etid 86 c Bpdu n BPDU sm 3 sg 1572864 st 6 am 2 ag 1048576 at 6.01 pe 86
+CL id 87 tid 86 eid 87 etid 86 c omnetpp::cMessage n BPDU m 3 pe -1 cid 86
+CM id 87 tid 87 eid 87 etid 87 c omnetpp::cMessage n BPDU pe -1
+BS id 87 tid 87 eid 87 etid 87 c Bpdu n BPDU m 3 pe 86
+SH sm 3 sg 1572865 pd 0.01
+ES id 87 tid 87 eid 87 etid 87 c Bpdu n BPDU sm 3 sg 1572865 st 6 am 4 ag 1048576 at 6.01 pe 86
+CL id 88 tid 87 eid 88 etid 87 c omnetpp::cMessage n BPDU m 3 pe -1 cid 87
+CM id 88 tid 88 eid 88 etid 88 c omnetpp::cMessage n BPDU pe -1
+BS id 88 tid 88 eid 88 etid 88 c Bpdu n BPDU m 3 pe 86
+SH sm 3 sg 1572866 pd 0.01
+ES id 88 tid 88 eid 88 etid 88 c Bpdu n BPDU sm 3 sg 1572866 st 6 am 6 ag 1048578 at 6.01 pe 86
+CL id 89 tid 88 eid 89 etid 88 c omnetpp::cMessage n BPDU m 3 pe -1 cid 88
+BS id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 6 am 3 at 8 pe 86
+ES id 3 tid 3 eid 3 etid 3 c omnetpp::cMessage n hello sm 3 st 6 am 3 at 8 pe 86
+
+E # 87 t 6 m 4 ce 59 msg 6
+CM id 89 tid 89 eid 89 etid 89 c omnetpp::cMessage n BPDU pe -1
+BS id 89 tid 89 eid 89 etid 89 c Bpdu n BPDU m 4 pe 87
+SH sm 4 sg 1572864 pd 0.01
+ES id 89 tid 89 eid 89 etid 89 c Bpdu n BPDU sm 4 sg 1572864 st 6 am 3 ag 1048577 at 6.01 pe 87
+CL id 90 tid 89 eid 90 etid 89 c omnetpp::cMessage n BPDU m 4 pe -1 cid 89
+CM id 90 tid 90 eid 90 etid 90 c omnetpp::cMessage n BPDU pe -1
+BS id 90 tid 90 eid 90 etid 90 c Bpdu n BPDU m 4 pe 87
+SH sm 4 sg 1572865 pd 0.01
+ES id 90 tid 90 eid 90 etid 90 c Bpdu n BPDU sm 4 sg 1572865 st 6 am 5 ag 1048576 at 6.01 pe 87
+CL id 91 tid 90 eid 91 etid 90 c omnetpp::cMessage n BPDU m 4 pe -1 cid 90
+BS id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 6 am 4 at 8 pe 87
+ES id 6 tid 6 eid 6 etid 6 c omnetpp::cMessage n hello sm 4 st 6 am 4 at 8 pe 87
+
+E # 88 t 6 m 5 ce 60 msg 9
+CM id 91 tid 91 eid 91 etid 91 c omnetpp::cMessage n BPDU pe -1
+BS id 91 tid 91 eid 91 etid 91 c Bpdu n BPDU m 5 pe 88
+SH sm 5 sg 1572864 pd 0.01
+ES id 91 tid 91 eid 91 etid 91 c Bpdu n BPDU sm 5 sg 1572864 st 6 am 4 ag 1048577 at 6.01 pe 88
+CL id 92 tid 91 eid 92 etid 91 c omnetpp::cMessage n BPDU m 5 pe -1 cid 91
+CM id 92 tid 92 eid 92 etid 92 c omnetpp::cMessage n BPDU pe -1
+BS id 92 tid 92 eid 92 etid 92 c Bpdu n BPDU m 5 pe 88
+SH sm 5 sg 1572865 pd 0.01
+ES id 92 tid 92 eid 92 etid 92 c Bpdu n BPDU sm 5 sg 1572865 st 6 am 6 ag 1048576 at 6.01 pe 88
+CL id 93 tid 92 eid 93 etid 92 c omnetpp::cMessage n BPDU m 5 pe -1 cid 92
+BS id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 6 am 5 at 8 pe 88
+ES id 9 tid 9 eid 9 etid 9 c omnetpp::cMessage n hello sm 5 st 6 am 5 at 8 pe 88
+
+E # 89 t 6 m 6 ce 61 msg 12
+CM id 93 tid 93 eid 93 etid 93 c omnetpp::cMessage n BPDU pe -1
+BS id 93 tid 93 eid 93 etid 93 c Bpdu n BPDU m 6 pe 89
+SH sm 6 sg 1572864 pd 0.01
+ES id 93 tid 93 eid 93 etid 93 c Bpdu n BPDU sm 6 sg 1572864 st 6 am 5 ag 1048577 at 6.01 pe 89
+CL id 94 tid 93 eid 94 etid 93 c omnetpp::cMessage n BPDU m 6 pe -1 cid 93
+CM id 94 tid 94 eid 94 etid 94 c omnetpp::cMessage n BPDU pe -1
+BS id 94 tid 94 eid 94 etid 94 c Bpdu n BPDU m 6 pe 89
+SH sm 6 sg 1572865 pd 0.01
+ES id 94 tid 94 eid 94 etid 94 c Bpdu n BPDU sm 6 sg 1572865 st 6 am 2 ag 1048577 at 6.01 pe 89
+CL id 95 tid 94 eid 95 etid 94 c omnetpp::cMessage n BPDU m 6 pe -1 cid 94
+CM id 95 tid 95 eid 95 etid 95 c omnetpp::cMessage n BPDU pe -1
+BS id 95 tid 95 eid 95 etid 95 c Bpdu n BPDU m 6 pe 89
+SH sm 6 sg 1572866 pd 0.01
+ES id 95 tid 95 eid 95 etid 95 c Bpdu n BPDU sm 6 sg 1572866 st 6 am 3 ag 1048578 at 6.01 pe 89
+CL id 96 tid 95 eid 96 etid 95 c omnetpp::cMessage n BPDU m 6 pe -1 cid 95
+CM id 96 tid 96 eid 96 etid 96 c omnetpp::cMessage n BPDU pe -1
+BS id 96 tid 96 eid 96 etid 96 c Bpdu n BPDU m 6 pe 89
+SH sm 6 sg 1572867 pd 0.01
+ES id 96 tid 96 eid 96 etid 96 c Bpdu n BPDU sm 6 sg 1572867 st 6 am 19 ag 1048576 at 6.01 pe 89
+CL id 97 tid 96 eid 97 etid 96 c omnetpp::cMessage n BPDU m 6 pe -1 cid 96
+CM id 97 tid 97 eid 97 etid 97 c omnetpp::cMessage n BPDU pe -1
+BS id 97 tid 97 eid 97 etid 97 c Bpdu n BPDU m 6 pe 89
+SH sm 6 sg 1572868 pd 0.01
+ES id 97 tid 97 eid 97 etid 97 c Bpdu n BPDU sm 6 sg 1572868 st 6 am 21 ag 1048577 at 6.01 pe 89
+CL id 98 tid 97 eid 98 etid 97 c omnetpp::cMessage n BPDU m 6 pe -1 cid 97
+BS id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 6 am 6 at 8 pe 89
+ES id 12 tid 12 eid 12 etid 12 c omnetpp::cMessage n hello sm 6 st 6 am 6 at 8 pe 89
+
+E # 90 t 6 m 19 ce 62 msg 15
+CM id 98 tid 98 eid 98 etid 98 c omnetpp::cMessage n BPDU pe -1
+BS id 98 tid 98 eid 98 etid 98 c Bpdu n BPDU m 19 pe 90
+SH sm 19 sg 1572864 pd 0.01
+ES id 98 tid 98 eid 98 etid 98 c Bpdu n BPDU sm 19 sg 1572864 st 6 am 6 ag 1048579 at 6.01 pe 90
+CL id 99 tid 98 eid 99 etid 98 c omnetpp::cMessage n BPDU m 19 pe -1 cid 98
+CM id 99 tid 99 eid 99 etid 99 c omnetpp::cMessage n BPDU pe -1
+BS id 99 tid 99 eid 99 etid 99 c Bpdu n BPDU m 19 pe 90
+SH sm 19 sg 1572865 pd 0.01
+ES id 99 tid 99 eid 99 etid 99 c Bpdu n BPDU sm 19 sg 1572865 st 6 am 20 ag 1048576 at 6.01 pe 90
+CL id 100 tid 99 eid 100 etid 99 c omnetpp::cMessage n BPDU m 19 pe -1 cid 99
+BS id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 6 am 19 at 8 pe 90
+ES id 15 tid 15 eid 15 etid 15 c omnetpp::cMessage n hello sm 19 st 6 am 19 at 8 pe 90
+
+E # 91 t 6 m 20 ce 63 msg 18
+CM id 100 tid 100 eid 100 etid 100 c omnetpp::cMessage n BPDU pe -1
+BS id 100 tid 100 eid 100 etid 100 c Bpdu n BPDU m 20 pe 91
+SH sm 20 sg 1572864 pd 0.01
+ES id 100 tid 100 eid 100 etid 100 c Bpdu n BPDU sm 20 sg 1572864 st 6 am 19 ag 1048577 at 6.01 pe 91
+CL id 101 tid 100 eid 101 etid 100 c omnetpp::cMessage n BPDU m 20 pe -1 cid 100
+CM id 101 tid 101 eid 101 etid 101 c omnetpp::cMessage n BPDU pe -1
+BS id 101 tid 101 eid 101 etid 101 c Bpdu n BPDU m 20 pe 91
+SH sm 20 sg 1572865 pd 0.01
+ES id 101 tid 101 eid 101 etid 101 c Bpdu n BPDU sm 20 sg 1572865 st 6 am 21 ag 1048576 at 6.01 pe 91
+CL id 102 tid 101 eid 102 etid 101 c omnetpp::cMessage n BPDU m 20 pe -1 cid 101
+BS id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 6 am 20 at 8 pe 91
+ES id 18 tid 18 eid 18 etid 18 c omnetpp::cMessage n hello sm 20 st 6 am 20 at 8 pe 91
+
+E # 92 t 6 m 21 ce 64 msg 21
+CM id 102 tid 102 eid 102 etid 102 c omnetpp::cMessage n BPDU pe -1
+BS id 102 tid 102 eid 102 etid 102 c Bpdu n BPDU m 21 pe 92
+SH sm 21 sg 1572864 pd 0.01
+ES id 102 tid 102 eid 102 etid 102 c Bpdu n BPDU sm 21 sg 1572864 st 6 am 20 ag 1048577 at 6.01 pe 92
+CL id 103 tid 102 eid 103 etid 102 c omnetpp::cMessage n BPDU m 21 pe -1 cid 102
+CM id 103 tid 103 eid 103 etid 103 c omnetpp::cMessage n BPDU pe -1
+BS id 103 tid 103 eid 103 etid 103 c Bpdu n BPDU m 21 pe 92
+SH sm 21 sg 1572865 pd 0.01
+ES id 103 tid 103 eid 103 etid 103 c Bpdu n BPDU sm 21 sg 1572865 st 6 am 6 ag 1048580 at 6.01 pe 92
+CL id 104 tid 103 eid 104 etid 103 c omnetpp::cMessage n BPDU m 21 pe -1 cid 103
+BS id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 6 am 21 at 8 pe 92
+ES id 21 tid 21 eid 21 etid 21 c omnetpp::cMessage n hello sm 21 st 6 am 21 at 8 pe 92
+CDC sm 3 sg 1572866 d ls=#b45309,4,solid
+CDC sm 3 sg 1572866 d ls=#b45309,2,solid
+CDC sm 3 sg 1572866 d ls=#b45309,2,dashed
+MDC id 3 d "t=Root b0 | cost 1;p=480,150;i=device/switch"
+CDC sm 4 sg 1572865 d ls=#b45309,4,solid
+CDC sm 4 sg 1572865 d ls=#b45309,2,solid
+CDC sm 4 sg 1572865 d ls=#b45309,2,dashed
+MDC id 4 d "t=Root b0 | cost 2;p=430,270;i=device/switch"
+CDC sm 5 sg 1572864 d ls=#b45309,4,solid
+CDC sm 5 sg 1572864 d ls=#b45309,2,solid
+CDC sm 5 sg 1572864 d ls=#b45309,2,dashed
+MDC id 5 d "t=Root b0 | cost 2\nBLOCKING p0 -> b2;p=270,270;i=device/switch"
+CDC sm 6 sg 1572866 d ls=#b45309,4,solid
+CDC sm 6 sg 1572866 d ls=#b45309,2,solid
+CDC sm 6 sg 1572866 d ls=#b45309,2,dashed
+MDC id 6 d "t=Root b0 | cost 1\nBLOCKING p2 -> b1;p=220,150;i=device/switch"
+MDC id 19 d "t=Root b0 | cost 2;p=120,65;i=device/switch"
+CDC sm 20 sg 1572865 d ls=#b45309,4,solid
+CDC sm 20 sg 1572865 d ls=#b45309,2,solid
+CDC sm 20 sg 1572865 d ls=#b45309,2,dashed
+MDC id 20 d "t=Root b0 | cost 3\nBLOCKING p1 -> b7;p=55,150;i=device/switch"
+CDC sm 21 sg 1572864 d ls=#b45309,4,solid
+CDC sm 21 sg 1572864 d ls=#b45309,2,solid
+CDC sm 21 sg 1572864 d ls=#b45309,2,dashed
+MDC id 21 d "t=Root b0 | cost 2;p=120,235;i=device/switch"
+
+SE e 0 c -1 m ""
