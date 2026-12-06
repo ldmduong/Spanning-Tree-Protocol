@@ -1,0 +1,11 @@
+scenario,protocol,num_switches,forwarding_ports,blocking_ports,convergence_time_s,total_bpdu_sent
+in-flight,STP,5,9,1,2,142
+K1,STP,5,10,2,2.01,156
+K2,STP,5,10,2,2.01,156
+K3,STP,5,9,1,1.51,142
+K4,STP,5,10,2,4.01,156
+K5,STP,5,9,1,2.01,130
+K6,STP,8,17,3,4.01,260
+K7_RSTP,RSTP,5,10,2,0.02,166
+K7_STP,STP,5,10,2,2.01,144
+restore-in-flight,STP,5,10,2,4.006,156
