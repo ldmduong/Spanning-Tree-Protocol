@@ -1,1 +1,12 @@
 .venv/
+
+out/scale-conn/
+*.log
+
+out/clang-release/
+out/gcc-debug/
+*.exe
+*.o
+__pycache__/
+
+out/clang-debug/

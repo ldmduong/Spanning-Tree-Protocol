@@ -1,8 +1,8 @@
 version 3
-run K7_RSTP-0-20261114-08:53:18-17532
+run K7_RSTP-0-20261207-21:59:30-3916
 attr configname K7_RSTP
-attr datetime 20261114-08:53:18
-attr datetimef 20261114-085318
+attr datetime 20261207-21:59:30
+attr datetimef 20261207-215930
 attr experiment K7_RSTP
 attr inifile omnetpp.ini
 attr iterationvars ""
@@ -10,7 +10,7 @@ attr iterationvarsd ""
 attr iterationvarsf ""
 attr measurement ""
 attr network stp.StpFive
-attr processid 17532
+attr processid 3916
 attr repetition 0
 attr replication #0
 attr resultdir results
@@ -18,10 +18,13 @@ attr runnumber 0
 attr seedset 0
 config extends K7_STP
 config **.rapid true
+config extends K1
 config **.link04.restoreAt 12s
 config network stp.StpFive
 config sim-time-limit 25s
 config **.probeInterval 0.1s
+config network stp.StpNet
+config sim-time-limit 10s
 
 par StpFive.b0.ethg$o[0].link01 typename "\"stp.StpLink\""
 par StpFive.b0.ethg$o[0].link01 disabled false
@@ -112,7 +115,7 @@ attr unit s
 par StpFive.b4.ethg$o[0].channel restoreAt -1s
 attr unit s
 par StpFive.b4.ethg$o[1].link04 typename "\"stp.StpLink\""
-par StpFive.b4.ethg$o[1].link04 disabled false
+par StpFive.b4.ethg$o[1].link04 disabled true
 attr mutable ""
 par StpFive.b4.ethg$o[1].link04 delay 0.01s
 attr mutable ""
@@ -123,7 +126,7 @@ attr unit s
 par StpFive.b4.ethg$o[1].link04 restoreAt 12s
 attr unit s
 par StpFive.b0.ethg$o[1].link04 typename "\"stp.StpLink\""
-par StpFive.b0.ethg$o[1].link04 disabled false
+par StpFive.b0.ethg$o[1].link04 disabled true
 attr mutable ""
 par StpFive.b0.ethg$o[1].link04 delay 0.01s
 attr mutable ""
@@ -169,6 +172,14 @@ par StpFive.b0 probeStart 8s
 attr unit s
 par StpFive.b0 probeEnd 23s
 attr unit s
+scalar StpFive.b0 bpduSent 6
+scalar StpFive.b0 bpduReceived 7
+scalar StpFive.b0 probesSent 88
+scalar StpFive.b0 probesReceived 84
+scalar StpFive.b0 probeDropBlocked 0
+scalar StpFive.b0 probeDropDuplicate 0
+scalar StpFive.b0 probeDropHopLimit 0
+scalar StpFive.b0 pdr 0.95454545454545
 par StpFive.b1 typename "\"stp.StpBridge\""
 par StpFive.b1 bridgeId 1
 par StpFive.b1 priority 32768
@@ -183,6 +194,14 @@ par StpFive.b1 probeStart 8s
 attr unit s
 par StpFive.b1 probeEnd 23s
 attr unit s
+scalar StpFive.b1 bpduSent 21
+scalar StpFive.b1 bpduReceived 22
+scalar StpFive.b1 probesSent 88
+scalar StpFive.b1 probesReceived 85
+scalar StpFive.b1 probeDropBlocked 0
+scalar StpFive.b1 probeDropDuplicate 0
+scalar StpFive.b1 probeDropHopLimit 0
+scalar StpFive.b1 pdr 0.96590909090909
 par StpFive.b2 typename "\"stp.StpBridge\""
 par StpFive.b2 bridgeId 2
 par StpFive.b2 priority 32768
@@ -197,6 +216,14 @@ par StpFive.b2 probeStart 8s
 attr unit s
 par StpFive.b2 probeEnd 23s
 attr unit s
+scalar StpFive.b2 bpduSent 16
+scalar StpFive.b2 bpduReceived 16
+scalar StpFive.b2 probesSent 88
+scalar StpFive.b2 probesReceived 84
+scalar StpFive.b2 probeDropBlocked 0
+scalar StpFive.b2 probeDropDuplicate 0
+scalar StpFive.b2 probeDropHopLimit 0
+scalar StpFive.b2 pdr 0.95454545454545
 par StpFive.b3 typename "\"stp.StpBridge\""
 par StpFive.b3 bridgeId 3
 par StpFive.b3 priority 32768
@@ -211,6 +238,14 @@ par StpFive.b3 probeStart 8s
 attr unit s
 par StpFive.b3 probeEnd 23s
 attr unit s
+scalar StpFive.b3 bpduSent 18
+scalar StpFive.b3 bpduReceived 16
+scalar StpFive.b3 probesSent 88
+scalar StpFive.b3 probesReceived 84
+scalar StpFive.b3 probeDropBlocked 252
+scalar StpFive.b3 probeDropDuplicate 0
+scalar StpFive.b3 probeDropHopLimit 0
+scalar StpFive.b3 pdr 0.95454545454545
 par StpFive.b4 typename "\"stp.StpBridge\""
 par StpFive.b4 bridgeId 4
 par StpFive.b4 priority 32768
@@ -225,6 +260,14 @@ par StpFive.b4 probeStart 8s
 attr unit s
 par StpFive.b4 probeEnd 23s
 attr unit s
+scalar StpFive.b4 bpduSent 16
+scalar StpFive.b4 bpduReceived 16
+scalar StpFive.b4 probesSent 88
+scalar StpFive.b4 probesReceived 84
+scalar StpFive.b4 probeDropBlocked 0
+scalar StpFive.b4 probeDropDuplicate 0
+scalar StpFive.b4 probeDropHopLimit 0
+scalar StpFive.b4 pdr 0.95454545454545
 par StpFive typename "\"stp.StpFive\""
 par StpFive diagonal true
 

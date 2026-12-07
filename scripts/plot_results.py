@@ -31,6 +31,59 @@ def label_bars(axis, containers, format_value="{:g}"):
         axis.bar_label(container, fmt=format_value, padding=3)
 
 
+def connectivity_phases():
+    log = ROOT / "out" / "scale-conn" / "K8_CONN_TRANSITION" / "cmdenv.log"
+    windows = (("Trước hội tụ", 0, 2), ("Đứt link", 10.5, 12.5), ("Ổn định", 13, 24))
+    sent, received = {}, set()
+    with log.open("rb") as stream:
+        encoding = "utf-16" if stream.read(2) in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
+    for line in log.open(encoding=encoding):
+        if "PROBE_SEND " in line or "PROBE_RECV " in line:
+            event, payload = line.split(" ", 1)
+            fields = dict(item.split("=", 1) for item in payload.split() if "=" in item)
+            key = (fields["src"], fields["seq"])
+            if event.endswith("SEND"):
+                sent[key] = float(fields["t"])
+            else:
+                received.add(key)
+    values = [100 * sum(start <= sent[key] < end for key in received if key in sent) /
+              sum(start <= time < end for time in sent.values()) for _, start, end in windows]
+    fig, axis = plt.subplots(figsize=(8, 5))
+    bars = axis.bar([name for name, _, _ in windows], values, label="PDR", color="#4472C4")
+    axis.set(title="PDR theo giai đoạn kết nối K8", xlabel="Giai đoạn", ylabel="Tỷ lệ gói đến đích (%)", ylim=(0, 110))
+    axis.legend()
+    label_bars(axis, [bars], "{:.1f}%")
+    fig.tight_layout()
+    fig.savefig(OUTPUT_DIR / "connectivity_phases.png", dpi=300)
+    plt.close(fig)
+
+
+def scalability(rows):
+    fig, (time_axis, bpdu_axis) = plt.subplots(2, 1, figsize=(9, 8))
+    width = 0.36
+    for offset, protocol, color in ((-width / 2, "STP", "#4472C4"),
+                                    (width / 2, "RSTP", "#ED7D31")):
+        data = sorted((r for r in rows if r["scenario"] == f"K9_SCALE_{protocol}"),
+                      key=lambda r: int(r["num_switches"]))
+        x = list(range(len(data)))
+        time_bars = time_axis.bar([n + offset for n in x], [float(r["convergence_time_s"]) for r in data],
+                                  width, label=protocol, color=color)
+        bpdu_bars = bpdu_axis.bar([n + offset for n in x], [int(r["total_bpdu_sent"]) for r in data],
+                                  width, label=protocol, color=color)
+        label_bars(time_axis, [time_bars])
+        label_bars(bpdu_axis, [bpdu_bars])
+    ticks = list(range(5))
+    labels = ["4", "8", "12", "16", "20"]
+    time_axis.set(title="Thời gian hội tụ theo quy mô mạng", ylabel="Thời gian (giây)", xticks=ticks, xticklabels=labels)
+    bpdu_axis.set(title="BPDU theo quy mô mạng", xlabel="Số switch (N)", ylabel="Số bản tin BPDU", xticks=ticks, xticklabels=labels)
+    time_axis.legend()
+    bpdu_axis.legend()
+    fig.suptitle("Khả năng mở rộng STP và RSTP")
+    fig.tight_layout()
+    fig.savefig(OUTPUT_DIR / "scalability_stp_vs_rstp.png", dpi=300)
+    plt.close(fig)
+
+
 def main():
     rows = read_results()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -86,6 +139,8 @@ def main():
     fig.tight_layout()
     fig.savefig(OUTPUT_DIR / "bpdu_by_scenario.png", dpi=300)
     plt.close(fig)
+    connectivity_phases()
+    scalability(rows)
 
 
 if __name__ == "__main__":

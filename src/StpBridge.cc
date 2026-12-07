@@ -7,6 +7,7 @@
 
 #include <omnetpp.h>
 #include <algorithm>
+#include <cstdint>
 #include <limits>
 #include <optional>
 #include <set>
@@ -53,6 +54,13 @@ class StpBridge : public cSimpleModule {
     cMessage *helloTimer = nullptr;
     cMessage *portTimer = nullptr;
     std::vector<Port> ports;
+    std::uint64_t bpduSent = 0;
+    std::uint64_t bpduReceived = 0;
+    std::uint64_t probesSent = 0;
+    std::uint64_t probesReceived = 0;
+    std::uint64_t probeDropBlocked = 0;
+    std::uint64_t probeDropDuplicate = 0;
+    std::uint64_t probeDropHopLimit = 0;
 
     void recompute();
     void sendConfig();
@@ -64,6 +72,7 @@ class StpBridge : public cSimpleModule {
     void initialize() override;
     void handleMessage(cMessage *msg) override;
     void refreshDisplay() const override;
+    void finish() override;
 
   public:
     ~StpBridge() override;
@@ -244,6 +253,19 @@ void StpBridge::refreshDisplay() const {
     getDisplayString().setTagArg("t", 0, label.c_str());
 }
 
+void StpBridge::finish() {
+    cSimpleModule::finish();
+    recordScalar("bpduSent", static_cast<double>(bpduSent));
+    recordScalar("bpduReceived", static_cast<double>(bpduReceived));
+    recordScalar("probesSent", static_cast<double>(probesSent));
+    recordScalar("probesReceived", static_cast<double>(probesReceived));
+    recordScalar("probeDropBlocked", static_cast<double>(probeDropBlocked));
+    recordScalar("probeDropDuplicate", static_cast<double>(probeDropDuplicate));
+    recordScalar("probeDropHopLimit", static_cast<double>(probeDropHopLimit));
+    double pdr = probesSent > 0 ? static_cast<double>(probesReceived) / probesSent : 0;
+    recordScalar("pdr", pdr);
+}
+
 void StpBridge::logState() const {
     EV_INFO << "STP_STATE t=" << simTime() << " bridge=" << getName()
             << " root=" << root.second << " priority=" << root.first
@@ -275,6 +297,7 @@ void StpBridge::sendConfig() {
         bpdu->setBridgePriority(self.first);
         bpdu->setPortId(i);
         bpdu->setValidUntil(validUntil);
+        ++bpduSent;
         send(bpdu, "ethg$o", i);
     }
 }
@@ -302,6 +325,7 @@ void StpBridge::handleMessage(cMessage *msg) {
     }
 
     auto *bpdu = check_and_cast<Bpdu *>(msg);
+    ++bpduReceived;
     int i = bpdu->getArrivalGate()->getIndex();
     auto& port = ports[i];
     BridgeId advertisedRoot{bpdu->getRootPriority(), bpdu->getRootId()};
@@ -343,6 +367,7 @@ void StpBridge::originateProbes() {
         probe->setDestination(destination);
         probe->setSequence(probeSequence++);
         probe->setHopsLeft(destinations.size());
+        ++probesSent;
         EV_INFO << "PROBE_SEND t=" << simTime() << " src=" << self.second
                 << " dst=" << destination << " seq=" << probe->getSequence() << "\n";
         forwardProbe(probe, -1);
@@ -354,15 +379,23 @@ void StpBridge::forwardProbe(StpProbe *probe, int ingress) {
     const auto sequence = probe->getSequence();
     const char *dropReason = nullptr;
     // shortcut: retain IDs for the bounded probe run, expire IDs before using sustained traffic.
-    if (ingress >= 0 && !ports[ingress].forwarding())
+    if (ingress >= 0 && !ports[ingress].forwarding()) {
         dropReason = "blocked";
-    else if (!seenProbes.emplace(source, sequence).second)
+        ++probeDropBlocked;
+    }
+    else if (!seenProbes.emplace(source, sequence).second) {
         dropReason = "duplicate";
-    else if (probe->getDestination() == self.second)
+        ++probeDropDuplicate;
+    }
+    else if (probe->getDestination() == self.second) {
+        ++probesReceived;
         EV_INFO << "PROBE_RECV t=" << simTime() << " src=" << source
                 << " dst=" << self.second << " seq=" << sequence << "\n";
-    else if (probe->getHopsLeft() == 0)
+    }
+    else if (probe->getHopsLeft() == 0) {
         dropReason = "hop-limit";
+        ++probeDropHopLimit;
+    }
     else {
         probe->setHopsLeft(probe->getHopsLeft() - 1);
         for (int i = 0; i < gateSize("ethg"); ++i)

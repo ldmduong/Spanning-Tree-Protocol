@@ -117,3 +117,25 @@ network StpEight extends StpFive
         b6.ethg++ <--> StpLink <--> b7.ethg++;
         b7.ethg++ <--> StpLink <--> b4.ethg++;
 }
+
+network StpScale
+{
+    parameters:
+        int numBridges = default(8);
+        int chordStep = default(3);
+        @display("bgb=600,400,#f6f8fc");
+    submodules:
+        b[numBridges]: StpBridge {
+            parameters:
+                bridgeId = index;
+        }
+    connections:
+        for i=0..numBridges-1 {
+            b[i].ethg++ <--> StpLink <--> b[(i+1)%numBridges].ethg++;
+        }
+        for i=0..numBridges-1 {
+            b[i].ethg++ <--> StpLink <--> b[(i+chordStep)%numBridges].ethg++ if
+                (chordStep > 1 && chordStep < numBridges - 1 &&
+                 ((2*chordStep)%numBridges != 0 || i < (i+chordStep)%numBridges));
+        }
+}

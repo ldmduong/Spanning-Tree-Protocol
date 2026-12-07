@@ -1,5 +1,5 @@
 //
-// Generated file, do not edit! Created by opp_msgtool 6.5 from Bpdu.msg.
+// Generated file, do not edit! Created by opp_msgtool 6.0 from Bpdu.msg.
 //
 
 // Disable warnings about unused variables, empty switch stmts, etc:
@@ -53,31 +53,6 @@ void doParsimUnpacking(omnetpp::cCommBuffer *buffer, std::vector<T,A>& v)
     v.resize(n);
     for (int i = 0; i < n; i++)
         doParsimUnpacking(buffer, v[i]);
-}
-
-// std::vector<bool> elements are proxy objects (also for const access in libc++), so pack/unpack via a temporary
-template<typename A>
-void doParsimPacking(omnetpp::cCommBuffer *buffer, const std::vector<bool,A>& v)
-{
-    int n = v.size();
-    doParsimPacking(buffer, n);
-    for (int i = 0; i < n; i++) {
-        bool x = v[i];
-        doParsimPacking(buffer, x);
-    }
-}
-
-template<typename A>
-void doParsimUnpacking(omnetpp::cCommBuffer *buffer, std::vector<bool,A>& v)
-{
-    int n;
-    doParsimUnpacking(buffer, n);
-    v.resize(n);
-    for (int i = 0; i < n; i++) {
-        bool x;
-        doParsimUnpacking(buffer, x);
-        v[i] = x;
-    }
 }
 
 // Packing/unpacking an std::list
@@ -174,29 +149,6 @@ void doParsimUnpacking(omnetpp::cCommBuffer *, T& t)
 }
 
 }  // namespace omnetpp
-
-
-// Returns the string form of t produced by operator<<, or the given fallback string if there is no operator<<.
-// (The fallback should be "" for compound types, whose fields can be displayed, and "(unprintable)" otherwise.)
-template<typename T>
-std::string toStringIfPrintable(const T& t, const char *fallback) {
-    if constexpr (omnetpp::internal::is_printable<T>::value) {
-        std::ostringstream os;
-        os << t;
-        return os.str();
-    }
-    return fallback;
-}
-
-template<typename T>
-bool fromStringIfExtractable(T& t, const char *s) {
-    if constexpr (omnetpp::internal::is_extractable<T>::value) {
-        std::istringstream is(s);
-        is >> t;
-        return true;
-    }
-    return false;
-}
 
 Register_Class(Bpdu)
 
@@ -346,8 +298,6 @@ class BpduDescriptor : public omnetpp::cClassDescriptor
     virtual bool doesSupport(omnetpp::cObject *obj) const override;
     virtual const char **getPropertyNames() const override;
     virtual const char *getProperty(const char *propertyName) const override;
-    virtual std::string getValueAsString(omnetpp::any_ptr object) const override;
-    virtual void setValueAsString(omnetpp::any_ptr object, const char *value) const override;
     virtual int getFieldCount() const override;
     virtual const char *getFieldName(int field) const override;
     virtual int findField(const char *fieldName) const override;
@@ -401,19 +351,6 @@ const char *BpduDescriptor::getProperty(const char *propertyName) const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     return base ? base->getProperty(propertyName) : nullptr;
-}
-
-std::string BpduDescriptor::getValueAsString(omnetpp::any_ptr object) const
-{
-    Bpdu *pp = omnetpp::fromAnyPtr<Bpdu>(object); (void)pp;
-    return ((cObject*)pp)->str();
-}
-
-void BpduDescriptor::setValueAsString(omnetpp::any_ptr object, const char *value) const
-{
-    Bpdu *pp = omnetpp::fromAnyPtr<Bpdu>(object); (void)pp;
-    if (!fromStringIfExtractable(*pp, value))
-        cClassDescriptor::setValueAsString(object, value);
 }
 
 int BpduDescriptor::getFieldCount() const
@@ -803,8 +740,6 @@ class StpProbeDescriptor : public omnetpp::cClassDescriptor
     virtual bool doesSupport(omnetpp::cObject *obj) const override;
     virtual const char **getPropertyNames() const override;
     virtual const char *getProperty(const char *propertyName) const override;
-    virtual std::string getValueAsString(omnetpp::any_ptr object) const override;
-    virtual void setValueAsString(omnetpp::any_ptr object, const char *value) const override;
     virtual int getFieldCount() const override;
     virtual const char *getFieldName(int field) const override;
     virtual int findField(const char *fieldName) const override;
@@ -858,19 +793,6 @@ const char *StpProbeDescriptor::getProperty(const char *propertyName) const
 {
     omnetpp::cClassDescriptor *base = getBaseClassDescriptor();
     return base ? base->getProperty(propertyName) : nullptr;
-}
-
-std::string StpProbeDescriptor::getValueAsString(omnetpp::any_ptr object) const
-{
-    StpProbe *pp = omnetpp::fromAnyPtr<StpProbe>(object); (void)pp;
-    return ((cObject*)pp)->str();
-}
-
-void StpProbeDescriptor::setValueAsString(omnetpp::any_ptr object, const char *value) const
-{
-    StpProbe *pp = omnetpp::fromAnyPtr<StpProbe>(object); (void)pp;
-    if (!fromStringIfExtractable(*pp, value))
-        cClassDescriptor::setValueAsString(object, value);
 }
 
 int StpProbeDescriptor::getFieldCount() const
