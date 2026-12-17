@@ -10,7 +10,7 @@ Mở Bash trên Ubuntu hoặc Ubuntu WSL2 và vào thư mục dự án vừa gi�
 bash setup.sh
 ```
 
-[setup.sh](setup.sh) dùng lại `opp_env` và OMNeT++ 6.5.0 nếu đã cài. Nếu chưa có, script tạo môi trường cần thiết trong `~/.local/share/et4230-stp/`. Script build bản debug, chạy tám lượt Cmdenv của K1–K7 và kiểm tra log. Kết quả nằm trong `out/check-stp/summary.txt`.
+[setup.sh](setup.sh) dùng lại `opp_env` và OMNeT++ 6.5.0 nếu đã cài. Nếu chưa có, script tạo môi trường cần thiết trong `~/.local/share/et4230-stp/`. Script build bản debug, chạy bộ 22 lượt K1–K10 và scale, kiểm tra K1–K7, rồi dựng CSV, biểu đồ và PDF. Log thô nằm dưới `out/runs/`.
 
 Để mở trực quan, chạy `bash setup.sh K1` hoặc thay `K1` bằng `K2`, `K3`, `K4`, `K5`, `K6`, `K7_STP` hay `K7_RSTP`. Qtenv cần phiên đồ họa Linux hoặc WSLg.
 
@@ -116,11 +116,11 @@ opp_env run omnetpp-6.5.0 -c 'cd simulations && ../src/stp_dbg -u Cmdenv -n .:..
 opp_env run omnetpp-6.5.0 -c 'cd simulations && ../src/stp_dbg -u Cmdenv -n .:../src -c K7_RSTP --cmdenv-express-mode=false'
 ```
 
-Dùng `bash setup.sh` để chạy đủ tám lượt và kiểm tra kết quả. K1–K7 phát probe cho mọi cặp switch có hướng mỗi 0,1 s từ 8 s đến trước 23 s. [Script kiểm tra kết quả](simulations/check_stp.py)
+Dùng `bash setup.sh` để chạy toàn bộ bộ thí nghiệm. K1–K7 phát probe cho mọi cặp switch có hướng mỗi 0,1 s từ 8 s đến trước 23 s. K8–K10 phát một luồng tải từ b0 đến b1. [Script kiểm tra kết quả](simulations/check_stp.py)
 
 ## Kết quả đã kiểm tra
 
-Cả tám lượt Cmdenv đạt tiêu chí cây chuyển tiếp, hội tụ và kết nối trong các cửa sổ ổn định. Root port ghi theo switch ở đầu bên kia. Ba số đếm lần lượt là forwarding, blocking và down. Tỷ lệ probe được tính theo số gói đến đích trên số gói phát trong cửa sổ ổn định tương ứng. Lệnh chạy toàn bộ tạo `out/check-stp/summary.txt` và log của từng lượt.
+Cả tám lượt K1–K7 đạt tiêu chí cây chuyển tiếp, hội tụ và kết nối trong các cửa sổ ổn định. Root port ghi theo switch ở đầu bên kia. Ba số đếm lần lượt là forwarding, blocking và down. Tỷ lệ probe được tính theo số gói đến đích trên số gói phát trong cửa sổ tương ứng.
 
 | Kịch bản | Root | Root port theo thứ tự b0 trở đi | Số cổng | Hội tụ (s) | Ổn định đã quan sát (s) | Probe nhận/phát |
 | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -176,3 +176,11 @@ mkdir -p "$log_dir"
 Trong `out/check-stp/restore-in-flight/cmdenv.log`, hai đầu nhận BPDU hợp lệ trước ngắt. Cây khớp K1 và nhận 400/400 probe, không có bản sao trùng. Hai BPDU phát ở 10 s đến tại 10,01 s và bị loại với `reason=before-restore`. Hai đầu chuyển tiếp lại ở 12,01 s, khi nhận BPDU mới.
 
 Lượt thử K3 với `--**.link01.failAt=10.01s` xác nhận cả hai đầu loại BPDU đến đúng mốc ngắt. Lượt thử K1 với `--**.maxAge=0.5s` xác nhận bridge tính lại khi BPDU hết hạn rồi học lại khi BPDU mới đến.
+
+## K8–K10, CSV, biểu đồ và PDF
+
+`K8_LIGHT`, `K9_MEDIUM` và `K10_HIGH` dùng cùng topology K3, cùng sự cố ngắt `b0–b1` tại 10,5 s, cùng link 10 Mb/s mỗi chiều và hàng đợi 32 gói đang chờ. Một nguồn b0 phát probe 1.000 byte đến b1 trong khoảng `[8, 23)` s. Tải lần lượt là 250, 750 và 1.500 gói/s, tương ứng 2, 6 và 12 Mb/s.
+
+Trong lần chạy đã kiểm tra, ba kịch bản phát đúng 3.750, 11.250 và 22.500 probe. PDR toàn lượt lần lượt là 89,95%, 89,93% và 75,08%. PDR sau hội tụ là 100%, 100% và 83,33%. Tải cao vượt năng lực link và ghi nhận 4.312 lần loại do hàng đợi đầy. PDR phân pha được phân nhóm theo thời điểm phát: trước lỗi, từ lúc link down đến lần đổi trạng thái cuối, và sau khi cây ổn định.
+
+Chạy `bash setup.sh` để tạo một thư mục log mới dưới `out/runs/`, cập nhật `results/summary.csv`, dựng 7 hình trong `plots/` và xuất [PDF giải thích kết quả](report/Giai_thich_ket_qua_ET4230_De05.pdf). PDF giải thích công thức PDR/hội tụ, cách đọc cổng forwarding/blocking, các lượt K1–K10, phép so sánh theo quy mô, ý nghĩa cột CSV và giới hạn mô hình. Có thể dựng riêng CSV, hình và PDF từ một thư mục chạy bằng các script trong `scripts/` và `report/`.

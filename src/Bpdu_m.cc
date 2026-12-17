@@ -152,11 +152,11 @@ void doParsimUnpacking(omnetpp::cCommBuffer *, T& t)
 
 Register_Class(Bpdu)
 
-Bpdu::Bpdu(const char *name, short kind) : ::omnetpp::cMessage(name, kind)
+Bpdu::Bpdu(const char *name, short kind) : ::omnetpp::cPacket(name, kind)
 {
 }
 
-Bpdu::Bpdu(const Bpdu& other) : ::omnetpp::cMessage(other)
+Bpdu::Bpdu(const Bpdu& other) : ::omnetpp::cPacket(other)
 {
     copy(other);
 }
@@ -168,7 +168,7 @@ Bpdu::~Bpdu()
 Bpdu& Bpdu::operator=(const Bpdu& other)
 {
     if (this == &other) return *this;
-    ::omnetpp::cMessage::operator=(other);
+    ::omnetpp::cPacket::operator=(other);
     copy(other);
     return *this;
 }
@@ -186,7 +186,7 @@ void Bpdu::copy(const Bpdu& other)
 
 void Bpdu::parsimPack(omnetpp::cCommBuffer *b) const
 {
-    ::omnetpp::cMessage::parsimPack(b);
+    ::omnetpp::cPacket::parsimPack(b);
     doParsimPacking(b,this->rootId);
     doParsimPacking(b,this->rootPriority);
     doParsimPacking(b,this->rootPathCost);
@@ -198,7 +198,7 @@ void Bpdu::parsimPack(omnetpp::cCommBuffer *b) const
 
 void Bpdu::parsimUnpack(omnetpp::cCommBuffer *b)
 {
-    ::omnetpp::cMessage::parsimUnpack(b);
+    ::omnetpp::cPacket::parsimUnpack(b);
     doParsimUnpacking(b,this->rootId);
     doParsimUnpacking(b,this->rootPriority);
     doParsimUnpacking(b,this->rootPathCost);
@@ -321,7 +321,7 @@ class BpduDescriptor : public omnetpp::cClassDescriptor
 
 Register_ClassDescriptor(BpduDescriptor)
 
-BpduDescriptor::BpduDescriptor() : omnetpp::cClassDescriptor(omnetpp::opp_typename(typeid(Bpdu)), "omnetpp::cMessage")
+BpduDescriptor::BpduDescriptor() : omnetpp::cClassDescriptor(omnetpp::opp_typename(typeid(Bpdu)), "omnetpp::cPacket")
 {
     propertyNames = nullptr;
 }
@@ -636,11 +636,11 @@ void BpduDescriptor::setFieldStructValuePointer(omnetpp::any_ptr object, int fie
 
 Register_Class(StpProbe)
 
-StpProbe::StpProbe(const char *name, short kind) : ::omnetpp::cMessage(name, kind)
+StpProbe::StpProbe(const char *name, short kind) : ::omnetpp::cPacket(name, kind)
 {
 }
 
-StpProbe::StpProbe(const StpProbe& other) : ::omnetpp::cMessage(other)
+StpProbe::StpProbe(const StpProbe& other) : ::omnetpp::cPacket(other)
 {
     copy(other);
 }
@@ -652,7 +652,7 @@ StpProbe::~StpProbe()
 StpProbe& StpProbe::operator=(const StpProbe& other)
 {
     if (this == &other) return *this;
-    ::omnetpp::cMessage::operator=(other);
+    ::omnetpp::cPacket::operator=(other);
     copy(other);
     return *this;
 }
@@ -667,7 +667,7 @@ void StpProbe::copy(const StpProbe& other)
 
 void StpProbe::parsimPack(omnetpp::cCommBuffer *b) const
 {
-    ::omnetpp::cMessage::parsimPack(b);
+    ::omnetpp::cPacket::parsimPack(b);
     doParsimPacking(b,this->source);
     doParsimPacking(b,this->destination);
     doParsimPacking(b,this->sequence);
@@ -676,7 +676,7 @@ void StpProbe::parsimPack(omnetpp::cCommBuffer *b) const
 
 void StpProbe::parsimUnpack(omnetpp::cCommBuffer *b)
 {
-    ::omnetpp::cMessage::parsimUnpack(b);
+    ::omnetpp::cPacket::parsimUnpack(b);
     doParsimUnpacking(b,this->source);
     doParsimUnpacking(b,this->destination);
     doParsimUnpacking(b,this->sequence);
@@ -763,7 +763,7 @@ class StpProbeDescriptor : public omnetpp::cClassDescriptor
 
 Register_ClassDescriptor(StpProbeDescriptor)
 
-StpProbeDescriptor::StpProbeDescriptor() : omnetpp::cClassDescriptor(omnetpp::opp_typename(typeid(StpProbe)), "omnetpp::cMessage")
+StpProbeDescriptor::StpProbeDescriptor() : omnetpp::cClassDescriptor(omnetpp::opp_typename(typeid(StpProbe)), "omnetpp::cPacket")
 {
     propertyNames = nullptr;
 }

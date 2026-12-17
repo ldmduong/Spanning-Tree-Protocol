@@ -1,0 +1,331 @@
+version 3
+run K10_HIGH-0-20261217-16:13:57-14352
+attr configname K10_HIGH
+attr datetime 20261217-16:13:57
+attr datetimef 20261217-161357
+attr experiment K10_HIGH
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network stp.StpFive
+attr processid 14352
+attr repetition 0
+attr replication #0
+attr resultdir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K10_HIGH
+attr runnumber 0
+attr seedset 0
+config cmdenv-express-mode false
+config result-dir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K10_HIGH
+config extends K3
+config **.loadMode true
+config **.loadPacketsPerSecond 1500Hz
+config extends K1
+config **.link01.failAt 10.5s
+config network stp.StpFive
+config sim-time-limit 25s
+config **.probeInterval 0.1s
+config network stp.StpNet
+config sim-time-limit 10s
+
+par StpFive.b0.ethg$o[0].link01 typename "\"stp.StpLink\""
+par StpFive.b0.ethg$o[0].link01 disabled true
+attr mutable ""
+par StpFive.b0.ethg$o[0].link01 delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b0.ethg$o[0].link01 pathCost 1
+par StpFive.b0.ethg$o[0].link01 failAt 10.5s
+attr unit s
+par StpFive.b0.ethg$o[0].link01 restoreAt -1s
+attr unit s
+par StpFive.b1.ethg$o[0].link01 typename "\"stp.StpLink\""
+par StpFive.b1.ethg$o[0].link01 disabled true
+attr mutable ""
+par StpFive.b1.ethg$o[0].link01 delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b1.ethg$o[0].link01 pathCost 1
+par StpFive.b1.ethg$o[0].link01 failAt 10.5s
+attr unit s
+par StpFive.b1.ethg$o[0].link01 restoreAt -1s
+attr unit s
+par StpFive.b1.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpFive.b1.ethg$o[1].channel disabled false
+attr mutable ""
+par StpFive.b1.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b1.ethg$o[1].channel pathCost 1
+par StpFive.b1.ethg$o[1].channel failAt -1s
+attr unit s
+par StpFive.b1.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpFive.b2.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpFive.b2.ethg$o[0].channel disabled false
+attr mutable ""
+par StpFive.b2.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b2.ethg$o[0].channel pathCost 1
+par StpFive.b2.ethg$o[0].channel failAt -1s
+attr unit s
+par StpFive.b2.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpFive.b2.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpFive.b2.ethg$o[1].channel disabled false
+attr mutable ""
+par StpFive.b2.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b2.ethg$o[1].channel pathCost 1
+par StpFive.b2.ethg$o[1].channel failAt -1s
+attr unit s
+par StpFive.b2.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpFive.b3.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpFive.b3.ethg$o[0].channel disabled false
+attr mutable ""
+par StpFive.b3.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b3.ethg$o[0].channel pathCost 1
+par StpFive.b3.ethg$o[0].channel failAt -1s
+attr unit s
+par StpFive.b3.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpFive.b3.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpFive.b3.ethg$o[1].channel disabled false
+attr mutable ""
+par StpFive.b3.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b3.ethg$o[1].channel pathCost 1
+par StpFive.b3.ethg$o[1].channel failAt -1s
+attr unit s
+par StpFive.b3.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpFive.b4.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpFive.b4.ethg$o[0].channel disabled false
+attr mutable ""
+par StpFive.b4.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b4.ethg$o[0].channel pathCost 1
+par StpFive.b4.ethg$o[0].channel failAt -1s
+attr unit s
+par StpFive.b4.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpFive.b4.ethg$o[1].link04 typename "\"stp.StpLink\""
+par StpFive.b4.ethg$o[1].link04 disabled false
+attr mutable ""
+par StpFive.b4.ethg$o[1].link04 delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b4.ethg$o[1].link04 pathCost 1
+par StpFive.b4.ethg$o[1].link04 failAt -1s
+attr unit s
+par StpFive.b4.ethg$o[1].link04 restoreAt -1s
+attr unit s
+par StpFive.b0.ethg$o[1].link04 typename "\"stp.StpLink\""
+par StpFive.b0.ethg$o[1].link04 disabled false
+attr mutable ""
+par StpFive.b0.ethg$o[1].link04 delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b0.ethg$o[1].link04 pathCost 1
+par StpFive.b0.ethg$o[1].link04 failAt -1s
+attr unit s
+par StpFive.b0.ethg$o[1].link04 restoreAt -1s
+attr unit s
+par StpFive.b1.ethg$o[2].channel typename "\"stp.StpLink\""
+par StpFive.b1.ethg$o[2].channel disabled false
+attr mutable ""
+par StpFive.b1.ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b1.ethg$o[2].channel pathCost 1
+par StpFive.b1.ethg$o[2].channel failAt -1s
+attr unit s
+par StpFive.b1.ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpFive.b4.ethg$o[2].channel typename "\"stp.StpLink\""
+par StpFive.b4.ethg$o[2].channel disabled false
+attr mutable ""
+par StpFive.b4.ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpFive.b4.ethg$o[2].channel pathCost 1
+par StpFive.b4.ethg$o[2].channel failAt -1s
+attr unit s
+par StpFive.b4.ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpFive.b0 typename "\"stp.StpBridge\""
+par StpFive.b0 bridgeId 0
+par StpFive.b0 priority 32768
+par StpFive.b0 helloTime 2s
+attr unit s
+par StpFive.b0 maxAge 20s
+attr unit s
+par StpFive.b0 rapid false
+par StpFive.b0 probeInterval 0.1s
+attr unit s
+par StpFive.b0 probeStart 8s
+attr unit s
+par StpFive.b0 probeEnd 23s
+attr unit s
+par StpFive.b0 loadMode true
+par StpFive.b0 loadSource 0
+par StpFive.b0 loadDestination 1
+par StpFive.b0 loadPacketsPerSecond 1500Hz
+attr unit Hz
+par StpFive.b0 packetBytes 1000
+par StpFive.b0 queueCapacity 32
+par StpFive.b0 dataRate 1e+07bps
+attr unit bps
+scalar StpFive.b0 bpduSent 19
+scalar StpFive.b0 bpduReceived 19
+scalar StpFive.b0 probesSent 22500
+scalar StpFive.b0 probesReceived 0
+scalar StpFive.b0 probeDropBlocked 0
+scalar StpFive.b0 probeDropDuplicate 0
+scalar StpFive.b0 probeDropHopLimit 0
+scalar StpFive.b0 probeDropQueueFull 4312
+scalar StpFive.b0 probeDropLink 33
+scalar StpFive.b0 pdr 0
+par StpFive.b1 typename "\"stp.StpBridge\""
+par StpFive.b1 bridgeId 1
+par StpFive.b1 priority 32768
+par StpFive.b1 helloTime 2s
+attr unit s
+par StpFive.b1 maxAge 20s
+attr unit s
+par StpFive.b1 rapid false
+par StpFive.b1 probeInterval 0.1s
+attr unit s
+par StpFive.b1 probeStart 8s
+attr unit s
+par StpFive.b1 probeEnd 23s
+attr unit s
+par StpFive.b1 loadMode true
+par StpFive.b1 loadSource 0
+par StpFive.b1 loadDestination 1
+par StpFive.b1 loadPacketsPerSecond 1500Hz
+attr unit Hz
+par StpFive.b1 packetBytes 1000
+par StpFive.b1 queueCapacity 32
+par StpFive.b1 dataRate 1e+07bps
+attr unit bps
+scalar StpFive.b1 bpduSent 32
+scalar StpFive.b1 bpduReceived 32
+scalar StpFive.b1 probesSent 0
+scalar StpFive.b1 probesReceived 16894
+scalar StpFive.b1 probeDropBlocked 12
+scalar StpFive.b1 probeDropDuplicate 0
+scalar StpFive.b1 probeDropHopLimit 0
+scalar StpFive.b1 probeDropQueueFull 0
+scalar StpFive.b1 probeDropLink 0
+scalar StpFive.b1 pdr 0
+par StpFive.b2 typename "\"stp.StpBridge\""
+par StpFive.b2 bridgeId 2
+par StpFive.b2 priority 32768
+par StpFive.b2 helloTime 2s
+attr unit s
+par StpFive.b2 maxAge 20s
+attr unit s
+par StpFive.b2 rapid false
+par StpFive.b2 probeInterval 0.1s
+attr unit s
+par StpFive.b2 probeStart 8s
+attr unit s
+par StpFive.b2 probeEnd 23s
+attr unit s
+par StpFive.b2 loadMode true
+par StpFive.b2 loadSource 0
+par StpFive.b2 loadDestination 1
+par StpFive.b2 loadPacketsPerSecond 1500Hz
+attr unit Hz
+par StpFive.b2 packetBytes 1000
+par StpFive.b2 queueCapacity 32
+par StpFive.b2 dataRate 1e+07bps
+attr unit bps
+scalar StpFive.b2 bpduSent 26
+scalar StpFive.b2 bpduReceived 26
+scalar StpFive.b2 probesSent 0
+scalar StpFive.b2 probesReceived 0
+scalar StpFive.b2 probeDropBlocked 11295
+scalar StpFive.b2 probeDropDuplicate 0
+scalar StpFive.b2 probeDropHopLimit 0
+scalar StpFive.b2 probeDropQueueFull 0
+scalar StpFive.b2 probeDropLink 0
+scalar StpFive.b2 pdr 0
+par StpFive.b3 typename "\"stp.StpBridge\""
+par StpFive.b3 bridgeId 3
+par StpFive.b3 priority 32768
+par StpFive.b3 helloTime 2s
+attr unit s
+par StpFive.b3 maxAge 20s
+attr unit s
+par StpFive.b3 rapid false
+par StpFive.b3 probeInterval 0.1s
+attr unit s
+par StpFive.b3 probeStart 8s
+attr unit s
+par StpFive.b3 probeEnd 23s
+attr unit s
+par StpFive.b3 loadMode true
+par StpFive.b3 loadSource 0
+par StpFive.b3 loadDestination 1
+par StpFive.b3 loadPacketsPerSecond 1500Hz
+attr unit Hz
+par StpFive.b3 packetBytes 1000
+par StpFive.b3 queueCapacity 32
+par StpFive.b3 dataRate 1e+07bps
+attr unit bps
+scalar StpFive.b3 bpduSent 26
+scalar StpFive.b3 bpduReceived 26
+scalar StpFive.b3 probesSent 0
+scalar StpFive.b3 probesReceived 0
+scalar StpFive.b3 probeDropBlocked 0
+scalar StpFive.b3 probeDropDuplicate 0
+scalar StpFive.b3 probeDropHopLimit 0
+scalar StpFive.b3 probeDropQueueFull 0
+scalar StpFive.b3 probeDropLink 0
+scalar StpFive.b3 pdr 0
+par StpFive.b4 typename "\"stp.StpBridge\""
+par StpFive.b4 bridgeId 4
+par StpFive.b4 priority 32768
+par StpFive.b4 helloTime 2s
+attr unit s
+par StpFive.b4 maxAge 20s
+attr unit s
+par StpFive.b4 rapid false
+par StpFive.b4 probeInterval 0.1s
+attr unit s
+par StpFive.b4 probeStart 8s
+attr unit s
+par StpFive.b4 probeEnd 23s
+attr unit s
+par StpFive.b4 loadMode true
+par StpFive.b4 loadSource 0
+par StpFive.b4 loadDestination 1
+par StpFive.b4 loadPacketsPerSecond 1500Hz
+attr unit Hz
+par StpFive.b4 packetBytes 1000
+par StpFive.b4 queueCapacity 32
+par StpFive.b4 dataRate 1e+07bps
+attr unit bps
+scalar StpFive.b4 bpduSent 39
+scalar StpFive.b4 bpduReceived 39
+scalar StpFive.b4 probesSent 0
+scalar StpFive.b4 probesReceived 0
+scalar StpFive.b4 probeDropBlocked 0
+scalar StpFive.b4 probeDropDuplicate 0
+scalar StpFive.b4 probeDropHopLimit 0
+scalar StpFive.b4 probeDropQueueFull 0
+scalar StpFive.b4 probeDropLink 0
+scalar StpFive.b4 pdr 0
+par StpFive typename "\"stp.StpFive\""
+par StpFive diagonal true
+

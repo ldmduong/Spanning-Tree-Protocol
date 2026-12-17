@@ -8,6 +8,7 @@
 #include <omnetpp.h>
 #include <algorithm>
 #include <cstdint>
+#include <deque>
 #include <limits>
 #include <optional>
 #include <set>
@@ -32,6 +33,10 @@ class StpBridge : public cSimpleModule {
         Role role = Role::Unknown;
         std::optional<PriorityVector> received;
         simtime_t expires;
+        cMessage *txTimer = nullptr;
+        cMessage *active = nullptr;
+        std::deque<cMessage *> bpduQueue;
+        std::deque<cMessage *> dataQueue;
 
         bool forwarding() const {
             return !awaitingBpdu && (role == Role::Root || role == Role::Designated);
@@ -47,6 +52,14 @@ class StpBridge : public cSimpleModule {
     bool rapid = false;
     simtime_t probeInterval;
     simtime_t probeEnd;
+    bool loadMode = false;
+    int64_t loadSource = 0;
+    int64_t loadDestination = 1;
+    int packetBytes = 1000;
+    int queueCapacity = 32;
+    int64_t trafficPacketsPlanned = 0;
+    int64_t trafficPacketsSent = 0;
+    double dataRate = 10e6;
     cMessage *probeTimer = nullptr;
     std::vector<int64_t> destinations;
     int64_t probeSequence = 0;
@@ -61,12 +74,17 @@ class StpBridge : public cSimpleModule {
     std::uint64_t probeDropBlocked = 0;
     std::uint64_t probeDropDuplicate = 0;
     std::uint64_t probeDropHopLimit = 0;
+    std::uint64_t probeDropQueueFull = 0;
+    std::uint64_t probeDropLink = 0;
 
     void recompute();
     void sendConfig();
     void logState() const;
     void originateProbes();
     void forwardProbe(StpProbe *probe, int ingress);
+    void enqueue(cMessage *msg, int port);
+    void startTransmission(int port);
+    void completeTransmission(int port);
 
   protected:
     void initialize() override;
@@ -84,6 +102,14 @@ StpBridge::~StpBridge() {
     cancelAndDelete(helloTimer);
     cancelAndDelete(portTimer);
     cancelAndDelete(probeTimer);
+    for (auto& port : ports) {
+        cancelAndDelete(port.txTimer);
+        delete port.active;
+        for (auto *msg : port.bpduQueue)
+            delete msg;
+        for (auto *msg : port.dataQueue)
+            delete msg;
+    }
 }
 
 void StpBridge::initialize() {
@@ -91,8 +117,16 @@ void StpBridge::initialize() {
     helloTime = par("helloTime").doubleValue();
     maxAge = par("maxAge").doubleValue();
     rapid = par("rapid").boolValue();
+    loadMode = par("loadMode").boolValue();
+    loadSource = par("loadSource").intValue();
+    loadDestination = par("loadDestination").intValue();
+    packetBytes = par("packetBytes").intValue();
+    queueCapacity = par("queueCapacity").intValue();
+    dataRate = par("dataRate").doubleValue();
     if (self.first < 0 || self.second < 0 || helloTime <= SIMTIME_ZERO || maxAge <= SIMTIME_ZERO)
         throw cRuntimeError("Bridge identity must be nonnegative and timers must be positive");
+    if (packetBytes <= 0 || queueCapacity <= 0 || dataRate <= 0 || loadSource == loadDestination)
+        throw cRuntimeError("Traffic packet, queue, rate, and endpoint parameters are invalid");
 
     for (int i = 0; i < gateSize("ethg"); ++i) {
         auto *channel = check_and_cast<cDelayChannel *>(gate("ethg$o", i)->getChannel());
@@ -104,6 +138,7 @@ void StpBridge::initialize() {
         if (failAt >= SIMTIME_ZERO && restoreAt >= SIMTIME_ZERO && restoreAt <= failAt)
             throw cRuntimeError("Link restoration must follow failure on port %d", i);
         ports.push_back({channel, cost, failAt, restoreAt});
+        ports.back().txTimer = new cMessage("txComplete");
     }
 
     helloTimer = new cMessage("hello");
@@ -116,18 +151,27 @@ void StpBridge::initialize() {
     WATCH(rootPort);
 
     probeInterval = par("probeInterval").doubleValue();
-    if (probeInterval > SIMTIME_ZERO) {
-        simtime_t start = par("probeStart").doubleValue();
-        probeEnd = par("probeEnd").doubleValue();
-        if (start < SIMTIME_ZERO || start >= probeEnd)
-            throw cRuntimeError("Probe window must satisfy 0 <= probeStart < probeEnd");
+    simtime_t probeStart = par("probeStart").doubleValue();
+    probeEnd = par("probeEnd").doubleValue();
+    if (probeStart < SIMTIME_ZERO || probeStart >= probeEnd)
+        throw cRuntimeError("Probe window must satisfy 0 <= probeStart < probeEnd");
+    if (!loadMode && probeInterval > SIMTIME_ZERO) {
         for (cModule::SubmoduleIterator it(getParentModule()); !it.end(); ++it) {
             auto *bridge = dynamic_cast<StpBridge *>(*it);
             if (bridge && bridge != this)
                 destinations.push_back(bridge->par("bridgeId").intValue());
         }
         probeTimer = new cMessage("probeRound");
-        scheduleAt(start, probeTimer);
+        scheduleAt(probeStart, probeTimer);
+    }
+    else if (loadMode && self.second == loadSource) {
+        double pps = par("loadPacketsPerSecond").doubleValue();
+        if (pps <= 0 || loadDestination < 0)
+            throw cRuntimeError("Traffic load rate and destination must be valid");
+        probeInterval = 1.0 / pps;
+        trafficPacketsPlanned = static_cast<int64_t>((probeEnd - probeStart).dbl() * pps + 1e-9);
+        probeTimer = new cMessage("trafficPacket");
+        scheduleAt(probeStart, probeTimer);
     }
 }
 
@@ -153,6 +197,30 @@ void StpBridge::recompute() {
             wakeAt(port.restoreAt);
         if (down != (port.role == Role::Down)) {
             port.channel->setDisabled(down);
+            if (down) {
+                cancelEvent(port.txTimer);
+                if (auto *probe = dynamic_cast<StpProbe *>(port.active)) {
+                    ++probeDropLink;
+                    EV_INFO << "PROBE_DROP t=" << now << " bridge=" << getName()
+                            << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                            << " seq=" << probe->getSequence() << " reason=link\n";
+                }
+                delete port.active;
+                port.active = nullptr;
+                for (auto *msg : port.dataQueue) {
+                    if (auto *probe = dynamic_cast<StpProbe *>(msg)) {
+                        ++probeDropLink;
+                        EV_INFO << "PROBE_DROP t=" << now << " bridge=" << getName()
+                                << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                                << " seq=" << probe->getSequence() << " reason=link\n";
+                    }
+                    delete msg;
+                }
+                port.dataQueue.clear();
+                for (auto *msg : port.bpduQueue)
+                    delete msg;
+                port.bpduQueue.clear();
+            }
             port.received.reset();
             port.role = down ? Role::Down : Role::Unknown;
             port.awaitingBpdu = !down;
@@ -262,12 +330,15 @@ void StpBridge::finish() {
     recordScalar("probeDropBlocked", static_cast<double>(probeDropBlocked));
     recordScalar("probeDropDuplicate", static_cast<double>(probeDropDuplicate));
     recordScalar("probeDropHopLimit", static_cast<double>(probeDropHopLimit));
+    recordScalar("probeDropQueueFull", static_cast<double>(probeDropQueueFull));
+    recordScalar("probeDropLink", static_cast<double>(probeDropLink));
     double pdr = probesSent > 0 ? static_cast<double>(probesReceived) / probesSent : 0;
     recordScalar("pdr", pdr);
 }
 
 void StpBridge::logState() const {
     EV_INFO << "STP_STATE t=" << simTime() << " bridge=" << getName()
+            << " bridgeId=" << self.second
             << " root=" << root.second << " priority=" << root.first
             << " cost=" << rootCost << " rootPort=" << rootPort;
     for (int i = 0; i < gateSize("ethg"); ++i) {
@@ -298,7 +369,8 @@ void StpBridge::sendConfig() {
         bpdu->setPortId(i);
         bpdu->setValidUntil(validUntil);
         ++bpduSent;
-        send(bpdu, "ethg$o", i);
+        bpdu->setBitLength(56 * 8);
+        enqueue(bpdu, i);
     }
 }
 
@@ -313,9 +385,35 @@ void StpBridge::handleMessage(cMessage *msg) {
         return;
     }
 
+    for (int i = 0; i < static_cast<int>(ports.size()); ++i) {
+        if (msg == ports[i].txTimer) {
+            completeTransmission(i);
+            return;
+        }
+    }
+
     if (msg == probeTimer) {
-        originateProbes();
-        if (simTime() + probeInterval < probeEnd)
+        if (loadMode) {
+            auto *probe = new StpProbe("traffic");
+            probe->setSource(loadSource);
+            probe->setDestination(loadDestination);
+            probe->setSequence(probeSequence++);
+            probe->setHopsLeft(ports.size() + 1);
+            probe->setBitLength(packetBytes * 8);
+            ++probesSent;
+            ++trafficPacketsSent;
+            EV_INFO << "PROBE_SEND t=" << simTime() << " src=" << loadSource
+                    << " dst=" << loadDestination << " seq=" << probe->getSequence()
+                    << " bytes=" << packetBytes << "\n";
+            forwardProbe(probe, -1);
+        }
+        else
+            originateProbes();
+        if (loadMode) {
+            if (trafficPacketsSent < trafficPacketsPlanned)
+                scheduleAt(par("probeStart").doubleValue() + trafficPacketsSent * probeInterval, probeTimer);
+        }
+        else if (simTime() + probeInterval < probeEnd)
             scheduleAt(simTime() + probeInterval, probeTimer);
         return;
     }
@@ -367,6 +465,7 @@ void StpBridge::originateProbes() {
         probe->setDestination(destination);
         probe->setSequence(probeSequence++);
         probe->setHopsLeft(destinations.size());
+        probe->setBitLength(packetBytes * 8);
         ++probesSent;
         EV_INFO << "PROBE_SEND t=" << simTime() << " src=" << self.second
                 << " dst=" << destination << " seq=" << probe->getSequence() << "\n";
@@ -400,11 +499,97 @@ void StpBridge::forwardProbe(StpProbe *probe, int ingress) {
         probe->setHopsLeft(probe->getHopsLeft() - 1);
         for (int i = 0; i < gateSize("ethg"); ++i)
             if (i != ingress && ports[i].forwarding())
-                send(probe->dup(), "ethg$o", i);
+                enqueue(probe->dup(), i);
     }
     if (dropReason)
         EV_DETAIL << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
                   << " src=" << source << " dst=" << probe->getDestination()
                   << " seq=" << sequence << " reason=" << dropReason << "\n";
     delete probe;
+}
+
+void StpBridge::enqueue(cMessage *msg, int portIndex) {
+    auto& port = ports.at(portIndex);
+    if (dynamic_cast<StpProbe *>(msg)) {
+        auto *probe = check_and_cast<StpProbe *>(msg);
+        if (!port.forwarding()) {
+            ++probeDropBlocked;
+            EV_INFO << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
+                    << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                    << " seq=" << probe->getSequence() << " reason=blocked\n";
+            delete msg;
+            return;
+        }
+        if (static_cast<int>(port.dataQueue.size()) >= queueCapacity) {
+            ++probeDropQueueFull;
+            EV_INFO << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
+                    << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                    << " seq=" << probe->getSequence() << " reason=queue-full\n";
+            delete msg;
+            return;
+        }
+        port.dataQueue.push_back(msg);
+    }
+    else
+        port.bpduQueue.push_back(msg);
+    startTransmission(portIndex);
+}
+
+void StpBridge::startTransmission(int portIndex) {
+    auto& port = ports.at(portIndex);
+    if (port.active || port.role == Role::Down || port.channel->isDisabled())
+        return;
+    while (!port.bpduQueue.empty() || !port.dataQueue.empty()) {
+        cMessage *next = nullptr;
+        if (!port.bpduQueue.empty()) {
+            next = port.bpduQueue.front();
+            port.bpduQueue.pop_front();
+        }
+        else {
+            next = port.dataQueue.front();
+            port.dataQueue.pop_front();
+        }
+        if (dynamic_cast<StpProbe *>(next) && !port.forwarding()) {
+            auto *probe = check_and_cast<StpProbe *>(next);
+            ++probeDropBlocked;
+            EV_INFO << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
+                    << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                    << " seq=" << probe->getSequence() << " reason=blocked\n";
+            delete next;
+            continue;
+        }
+        port.active = next;
+        auto *packet = check_and_cast<cPacket *>(next);
+        simtime_t duration = static_cast<double>(std::max<int64_t>(1, packet->getBitLength())) / dataRate;
+        scheduleAt(simTime() + duration, port.txTimer);
+        return;
+    }
+}
+
+void StpBridge::completeTransmission(int portIndex) {
+    auto& port = ports.at(portIndex);
+    auto *msg = port.active;
+    port.active = nullptr;
+    if (msg) {
+        if (port.role == Role::Down || port.channel->isDisabled()) {
+            if (auto *probe = dynamic_cast<StpProbe *>(msg)) {
+                ++probeDropLink;
+                EV_INFO << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
+                        << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                        << " seq=" << probe->getSequence() << " reason=link\n";
+            }
+            delete msg;
+        }
+        else if (dynamic_cast<StpProbe *>(msg) && !port.forwarding()) {
+            auto *probe = check_and_cast<StpProbe *>(msg);
+            ++probeDropBlocked;
+            EV_INFO << "PROBE_DROP t=" << simTime() << " bridge=" << getName()
+                    << " src=" << probe->getSource() << " dst=" << probe->getDestination()
+                    << " seq=" << probe->getSequence() << " reason=blocked\n";
+            delete msg;
+        }
+        else
+            send(msg, "ethg$o", portIndex);
+    }
+    startTransmission(portIndex);
 }

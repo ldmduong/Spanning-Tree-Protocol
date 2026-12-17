@@ -26,6 +26,13 @@ simple StpBridge
         double probeInterval @unit(s) = default(0s);
         double probeStart @unit(s) = default(8s);
         double probeEnd @unit(s) = default(23s);
+        bool loadMode = default(false);
+        int loadSource = default(0);
+        int loadDestination = default(1);
+        double loadPacketsPerSecond @unit(Hz) = default(250Hz);
+        int packetBytes = default(1000);
+        int queueCapacity = default(32);
+        double dataRate @unit(bps) = default(10Mbps);
     gates:
         inout ethg[];
 }

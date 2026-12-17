@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
     echo "Cách dùng"
-    echo "  bash setup.sh          Cài môi trường, build và kiểm thử K1–K7"
+    echo "  bash setup.sh          Cài môi trường, chạy K1–K10, dựng CSV, biểu đồ và PDF"
     echo "  bash setup.sh K3       Build và mở K3 trong Qtenv"
     echo "  Chọn K1, K2, K3, K4, K5, K6, K7_STP hoặc K7_RSTP."
 }
@@ -75,20 +75,16 @@ fi
 
 exec "$opp_env_cmd" run -w "$workspace" "$omnetpp" -c '
 set -eu
-make MODE=debug
-cd simulations
-for config in K1 K2 K3 K4 K5 K6 K7_STP K7_RSTP; do
-    log_dir=../out/check-stp/$config
-    mkdir -p "$log_dir"
-    echo "Đang chạy $config"
-    if ! ../src/stp_dbg -u Cmdenv -n .:../src -c "$config" \
-        --cmdenv-express-mode=false --result-dir="$log_dir" \
-        > "$log_dir/cmdenv.log" 2>&1; then
-        tail -n 20 "$log_dir/cmdenv.log" >&2
-        exit 1
-    fi
-done
-python3 check_stp.py ../out/check-stp > ../out/check-stp/summary.txt
-cat ../out/check-stp/summary.txt
-echo "Kết quả nằm trong out/check-stp/summary.txt."
+python3 -m pip install -r requirements.txt
+bash scripts/run_suite.sh
+run_dir=$(printf "%s\n" out/runs/* | sort | tail -n 1)
+python3 simulations/check_stp.py "$run_dir" > "$run_dir/check-stp.txt"
+python3 scripts/extract_metrics.py "$run_dir"
+python3 scripts/check_results.py "$run_dir"
+python3 scripts/plot_results.py "$run_dir"
+python3 report/build_results_report.py --run-dir "$run_dir"
+cat "$run_dir/check-stp.txt"
+echo "CSV: results/summary.csv"
+echo "Biểu đồ: plots/"
+echo "PDF: report/Giai_thich_ket_qua_ET4230_De05.pdf"
 '

@@ -1,0 +1,1578 @@
+version 3
+run K9_SCALE_STP-4-20261217-16:14:06-2492
+attr configname K9_SCALE_STP
+attr datetime 20261217-16:14:06
+attr datetimef 20261217-161406
+attr experiment K9_SCALE_STP
+attr inifile omnetpp.ini
+attr iterationvars $N=20
+attr iterationvarsd N=20
+attr iterationvarsf N=20-
+attr measurement $N=20
+attr network stp.StpScale
+attr processid 2492
+attr repetition 0
+attr replication #0
+attr resultdir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K9_SCALE_STP_RUN4
+attr runnumber 4
+attr seedset 4
+itervar N 20
+config cmdenv-express-mode false
+config result-dir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K9_SCALE_STP_RUN4
+config extends K1
+config network stp.StpScale
+config sim-time-limit 25s
+config **.numBridges 20
+config **.probeStart 12s
+config **.probeEnd 24s
+config **.rapid false
+config network stp.StpFive
+config sim-time-limit 25s
+config **.probeInterval 0.1s
+config network stp.StpNet
+config sim-time-limit 10s
+
+par StpScale.b[0].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[0].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[0].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[0].ethg$o[0].channel pathCost 1
+par StpScale.b[0].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[1].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[1].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[1].ethg$o[0].channel pathCost 1
+par StpScale.b[1].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[1].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[1].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[1].ethg$o[1].channel pathCost 1
+par StpScale.b[1].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[2].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[2].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[2].ethg$o[0].channel pathCost 1
+par StpScale.b[2].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[2].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[2].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[2].ethg$o[1].channel pathCost 1
+par StpScale.b[2].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[3].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[3].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[3].ethg$o[0].channel pathCost 1
+par StpScale.b[3].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[3].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[3].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[3].ethg$o[1].channel pathCost 1
+par StpScale.b[3].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[4].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[4].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[4].ethg$o[0].channel pathCost 1
+par StpScale.b[4].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[4].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[4].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[4].ethg$o[1].channel pathCost 1
+par StpScale.b[4].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[5].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[5].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[5].ethg$o[0].channel pathCost 1
+par StpScale.b[5].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[5].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[5].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[5].ethg$o[1].channel pathCost 1
+par StpScale.b[5].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[6].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[6].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[6].ethg$o[0].channel pathCost 1
+par StpScale.b[6].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[6].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[6].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[6].ethg$o[1].channel pathCost 1
+par StpScale.b[6].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[7].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[7].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[7].ethg$o[0].channel pathCost 1
+par StpScale.b[7].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[7].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[7].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[7].ethg$o[1].channel pathCost 1
+par StpScale.b[7].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[8].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[8].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[8].ethg$o[0].channel pathCost 1
+par StpScale.b[8].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[8].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[8].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[8].ethg$o[1].channel pathCost 1
+par StpScale.b[8].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[9].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[9].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[9].ethg$o[0].channel pathCost 1
+par StpScale.b[9].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[9].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[9].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[9].ethg$o[1].channel pathCost 1
+par StpScale.b[9].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[10].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[10].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[10].ethg$o[0].channel pathCost 1
+par StpScale.b[10].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[10].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[10].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[10].ethg$o[1].channel pathCost 1
+par StpScale.b[10].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[11].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[11].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[11].ethg$o[0].channel pathCost 1
+par StpScale.b[11].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[11].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[11].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[11].ethg$o[1].channel pathCost 1
+par StpScale.b[11].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[12].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[12].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[12].ethg$o[0].channel pathCost 1
+par StpScale.b[12].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[12].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[12].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[12].ethg$o[1].channel pathCost 1
+par StpScale.b[12].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[13].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[13].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[13].ethg$o[0].channel pathCost 1
+par StpScale.b[13].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[13].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[13].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[13].ethg$o[1].channel pathCost 1
+par StpScale.b[13].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[14].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[14].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[14].ethg$o[0].channel pathCost 1
+par StpScale.b[14].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[14].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[14].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[14].ethg$o[1].channel pathCost 1
+par StpScale.b[14].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[15].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[15].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[15].ethg$o[0].channel pathCost 1
+par StpScale.b[15].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[15].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[15].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[15].ethg$o[1].channel pathCost 1
+par StpScale.b[15].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[16].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[16].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[16].ethg$o[0].channel pathCost 1
+par StpScale.b[16].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[16].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[16].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[16].ethg$o[1].channel pathCost 1
+par StpScale.b[16].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[17].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[17].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[17].ethg$o[0].channel pathCost 1
+par StpScale.b[17].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[17].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[17].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[17].ethg$o[1].channel pathCost 1
+par StpScale.b[17].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[18].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[18].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[18].ethg$o[0].channel pathCost 1
+par StpScale.b[18].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[18].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[18].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[18].ethg$o[1].channel pathCost 1
+par StpScale.b[18].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[0].channel typename "\"stp.StpLink\""
+par StpScale.b[19].ethg$o[0].channel disabled false
+attr mutable ""
+par StpScale.b[19].ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[19].ethg$o[0].channel pathCost 1
+par StpScale.b[19].ethg$o[0].channel failAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[19].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[19].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[19].ethg$o[1].channel pathCost 1
+par StpScale.b[19].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[1].channel typename "\"stp.StpLink\""
+par StpScale.b[0].ethg$o[1].channel disabled false
+attr mutable ""
+par StpScale.b[0].ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[0].ethg$o[1].channel pathCost 1
+par StpScale.b[0].ethg$o[1].channel failAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[0].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[0].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[0].ethg$o[2].channel pathCost 1
+par StpScale.b[0].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[3].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[3].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[3].ethg$o[2].channel pathCost 1
+par StpScale.b[3].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[1].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[1].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[1].ethg$o[2].channel pathCost 1
+par StpScale.b[1].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[4].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[4].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[4].ethg$o[2].channel pathCost 1
+par StpScale.b[4].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[2].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[2].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[2].ethg$o[2].channel pathCost 1
+par StpScale.b[2].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[5].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[5].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[5].ethg$o[2].channel pathCost 1
+par StpScale.b[5].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[3].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[3].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[3].ethg$o[3].channel pathCost 1
+par StpScale.b[3].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[3].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[6].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[6].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[6].ethg$o[2].channel pathCost 1
+par StpScale.b[6].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[4].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[4].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[4].ethg$o[3].channel pathCost 1
+par StpScale.b[4].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[4].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[7].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[7].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[7].ethg$o[2].channel pathCost 1
+par StpScale.b[7].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[5].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[5].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[5].ethg$o[3].channel pathCost 1
+par StpScale.b[5].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[5].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[8].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[8].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[8].ethg$o[2].channel pathCost 1
+par StpScale.b[8].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[6].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[6].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[6].ethg$o[3].channel pathCost 1
+par StpScale.b[6].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[6].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[9].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[9].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[9].ethg$o[2].channel pathCost 1
+par StpScale.b[9].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[7].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[7].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[7].ethg$o[3].channel pathCost 1
+par StpScale.b[7].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[7].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[10].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[10].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[10].ethg$o[2].channel pathCost 1
+par StpScale.b[10].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[8].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[8].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[8].ethg$o[3].channel pathCost 1
+par StpScale.b[8].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[8].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[11].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[11].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[11].ethg$o[2].channel pathCost 1
+par StpScale.b[11].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[9].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[9].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[9].ethg$o[3].channel pathCost 1
+par StpScale.b[9].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[9].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[12].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[12].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[12].ethg$o[2].channel pathCost 1
+par StpScale.b[12].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[10].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[10].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[10].ethg$o[3].channel pathCost 1
+par StpScale.b[10].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[10].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[13].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[13].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[13].ethg$o[2].channel pathCost 1
+par StpScale.b[13].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[11].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[11].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[11].ethg$o[3].channel pathCost 1
+par StpScale.b[11].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[11].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[14].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[14].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[14].ethg$o[2].channel pathCost 1
+par StpScale.b[14].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[12].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[12].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[12].ethg$o[3].channel pathCost 1
+par StpScale.b[12].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[12].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[15].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[15].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[15].ethg$o[2].channel pathCost 1
+par StpScale.b[15].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[13].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[13].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[13].ethg$o[3].channel pathCost 1
+par StpScale.b[13].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[13].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[16].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[16].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[16].ethg$o[2].channel pathCost 1
+par StpScale.b[16].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[14].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[14].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[14].ethg$o[3].channel pathCost 1
+par StpScale.b[14].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[14].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[17].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[17].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[17].ethg$o[2].channel pathCost 1
+par StpScale.b[17].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[15].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[15].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[15].ethg$o[3].channel pathCost 1
+par StpScale.b[15].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[15].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[18].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[18].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[18].ethg$o[2].channel pathCost 1
+par StpScale.b[18].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[16].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[16].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[16].ethg$o[3].channel pathCost 1
+par StpScale.b[16].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[16].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[2].channel typename "\"stp.StpLink\""
+par StpScale.b[19].ethg$o[2].channel disabled false
+attr mutable ""
+par StpScale.b[19].ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[19].ethg$o[2].channel pathCost 1
+par StpScale.b[19].ethg$o[2].channel failAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[17].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[17].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[17].ethg$o[3].channel pathCost 1
+par StpScale.b[17].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[17].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[0].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[0].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[0].ethg$o[3].channel pathCost 1
+par StpScale.b[0].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[0].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[18].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[18].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[18].ethg$o[3].channel pathCost 1
+par StpScale.b[18].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[18].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[1].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[1].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[1].ethg$o[3].channel pathCost 1
+par StpScale.b[1].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[1].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[19].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[19].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[19].ethg$o[3].channel pathCost 1
+par StpScale.b[19].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[19].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[3].channel typename "\"stp.StpLink\""
+par StpScale.b[2].ethg$o[3].channel disabled false
+attr mutable ""
+par StpScale.b[2].ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpScale.b[2].ethg$o[3].channel pathCost 1
+par StpScale.b[2].ethg$o[3].channel failAt -1s
+attr unit s
+par StpScale.b[2].ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpScale.b[0] typename "\"stp.StpBridge\""
+par StpScale.b[0] bridgeId 0
+par StpScale.b[0] priority 32768
+par StpScale.b[0] helloTime 2s
+attr unit s
+par StpScale.b[0] maxAge 20s
+attr unit s
+par StpScale.b[0] rapid false
+par StpScale.b[0] probeInterval 0.1s
+attr unit s
+par StpScale.b[0] probeStart 12s
+attr unit s
+par StpScale.b[0] probeEnd 24s
+attr unit s
+par StpScale.b[0] loadMode false
+par StpScale.b[0] loadSource 0
+par StpScale.b[0] loadDestination 1
+par StpScale.b[0] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[0] packetBytes 1000
+par StpScale.b[0] queueCapacity 32
+par StpScale.b[0] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[0] bpduSent 52
+scalar StpScale.b[0] bpduReceived 52
+scalar StpScale.b[0] probesSent 2280
+scalar StpScale.b[0] probesReceived 2040
+scalar StpScale.b[0] probeDropBlocked 0
+scalar StpScale.b[0] probeDropDuplicate 0
+scalar StpScale.b[0] probeDropHopLimit 0
+scalar StpScale.b[0] probeDropQueueFull 46245
+scalar StpScale.b[0] probeDropLink 0
+scalar StpScale.b[0] pdr 0.89473684210526
+par StpScale.b[1] typename "\"stp.StpBridge\""
+par StpScale.b[1] bridgeId 1
+par StpScale.b[1] priority 32768
+par StpScale.b[1] helloTime 2s
+attr unit s
+par StpScale.b[1] maxAge 20s
+attr unit s
+par StpScale.b[1] rapid false
+par StpScale.b[1] probeInterval 0.1s
+attr unit s
+par StpScale.b[1] probeStart 12s
+attr unit s
+par StpScale.b[1] probeEnd 24s
+attr unit s
+par StpScale.b[1] loadMode false
+par StpScale.b[1] loadSource 0
+par StpScale.b[1] loadDestination 1
+par StpScale.b[1] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[1] packetBytes 1000
+par StpScale.b[1] queueCapacity 32
+par StpScale.b[1] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[1] bpduSent 52
+scalar StpScale.b[1] bpduReceived 52
+scalar StpScale.b[1] probesSent 2280
+scalar StpScale.b[1] probesReceived 1800
+scalar StpScale.b[1] probeDropBlocked 0
+scalar StpScale.b[1] probeDropDuplicate 0
+scalar StpScale.b[1] probeDropHopLimit 0
+scalar StpScale.b[1] probeDropQueueFull 37437
+scalar StpScale.b[1] probeDropLink 0
+scalar StpScale.b[1] pdr 0.78947368421053
+par StpScale.b[2] typename "\"stp.StpBridge\""
+par StpScale.b[2] bridgeId 2
+par StpScale.b[2] priority 32768
+par StpScale.b[2] helloTime 2s
+attr unit s
+par StpScale.b[2] maxAge 20s
+attr unit s
+par StpScale.b[2] rapid false
+par StpScale.b[2] probeInterval 0.1s
+attr unit s
+par StpScale.b[2] probeStart 12s
+attr unit s
+par StpScale.b[2] probeEnd 24s
+attr unit s
+par StpScale.b[2] loadMode false
+par StpScale.b[2] loadSource 0
+par StpScale.b[2] loadDestination 1
+par StpScale.b[2] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[2] packetBytes 1000
+par StpScale.b[2] queueCapacity 32
+par StpScale.b[2] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[2] bpduSent 52
+scalar StpScale.b[2] bpduReceived 52
+scalar StpScale.b[2] probesSent 2280
+scalar StpScale.b[2] probesReceived 1203
+scalar StpScale.b[2] probeDropBlocked 30116
+scalar StpScale.b[2] probeDropDuplicate 0
+scalar StpScale.b[2] probeDropHopLimit 0
+scalar StpScale.b[2] probeDropQueueFull 1286
+scalar StpScale.b[2] probeDropLink 0
+scalar StpScale.b[2] pdr 0.52763157894737
+par StpScale.b[3] typename "\"stp.StpBridge\""
+par StpScale.b[3] bridgeId 3
+par StpScale.b[3] priority 32768
+par StpScale.b[3] helloTime 2s
+attr unit s
+par StpScale.b[3] maxAge 20s
+attr unit s
+par StpScale.b[3] rapid false
+par StpScale.b[3] probeInterval 0.1s
+attr unit s
+par StpScale.b[3] probeStart 12s
+attr unit s
+par StpScale.b[3] probeEnd 24s
+attr unit s
+par StpScale.b[3] loadMode false
+par StpScale.b[3] loadSource 0
+par StpScale.b[3] loadDestination 1
+par StpScale.b[3] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[3] packetBytes 1000
+par StpScale.b[3] queueCapacity 32
+par StpScale.b[3] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[3] bpduSent 52
+scalar StpScale.b[3] bpduReceived 52
+scalar StpScale.b[3] probesSent 2280
+scalar StpScale.b[3] probesReceived 1560
+scalar StpScale.b[3] probeDropBlocked 0
+scalar StpScale.b[3] probeDropDuplicate 0
+scalar StpScale.b[3] probeDropHopLimit 0
+scalar StpScale.b[3] probeDropQueueFull 15372
+scalar StpScale.b[3] probeDropLink 0
+scalar StpScale.b[3] pdr 0.68421052631579
+par StpScale.b[4] typename "\"stp.StpBridge\""
+par StpScale.b[4] bridgeId 4
+par StpScale.b[4] priority 32768
+par StpScale.b[4] helloTime 2s
+attr unit s
+par StpScale.b[4] maxAge 20s
+attr unit s
+par StpScale.b[4] rapid false
+par StpScale.b[4] probeInterval 0.1s
+attr unit s
+par StpScale.b[4] probeStart 12s
+attr unit s
+par StpScale.b[4] probeEnd 24s
+attr unit s
+par StpScale.b[4] loadMode false
+par StpScale.b[4] loadSource 0
+par StpScale.b[4] loadDestination 1
+par StpScale.b[4] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[4] packetBytes 1000
+par StpScale.b[4] queueCapacity 32
+par StpScale.b[4] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[4] bpduSent 52
+scalar StpScale.b[4] bpduReceived 52
+scalar StpScale.b[4] probesSent 2280
+scalar StpScale.b[4] probesReceived 1203
+scalar StpScale.b[4] probeDropBlocked 15058
+scalar StpScale.b[4] probeDropDuplicate 0
+scalar StpScale.b[4] probeDropHopLimit 0
+scalar StpScale.b[4] probeDropQueueFull 6765
+scalar StpScale.b[4] probeDropLink 0
+scalar StpScale.b[4] pdr 0.52763157894737
+par StpScale.b[5] typename "\"stp.StpBridge\""
+par StpScale.b[5] bridgeId 5
+par StpScale.b[5] priority 32768
+par StpScale.b[5] helloTime 2s
+attr unit s
+par StpScale.b[5] maxAge 20s
+attr unit s
+par StpScale.b[5] rapid false
+par StpScale.b[5] probeInterval 0.1s
+attr unit s
+par StpScale.b[5] probeStart 12s
+attr unit s
+par StpScale.b[5] probeEnd 24s
+attr unit s
+par StpScale.b[5] loadMode false
+par StpScale.b[5] loadSource 0
+par StpScale.b[5] loadDestination 1
+par StpScale.b[5] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[5] packetBytes 1000
+par StpScale.b[5] queueCapacity 32
+par StpScale.b[5] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[5] bpduSent 52
+scalar StpScale.b[5] bpduReceived 52
+scalar StpScale.b[5] probesSent 2280
+scalar StpScale.b[5] probesReceived 1324
+scalar StpScale.b[5] probeDropBlocked 30185
+scalar StpScale.b[5] probeDropDuplicate 0
+scalar StpScale.b[5] probeDropHopLimit 0
+scalar StpScale.b[5] probeDropQueueFull 1050
+scalar StpScale.b[5] probeDropLink 0
+scalar StpScale.b[5] pdr 0.58070175438596
+par StpScale.b[6] typename "\"stp.StpBridge\""
+par StpScale.b[6] bridgeId 6
+par StpScale.b[6] priority 32768
+par StpScale.b[6] helloTime 2s
+attr unit s
+par StpScale.b[6] maxAge 20s
+attr unit s
+par StpScale.b[6] rapid false
+par StpScale.b[6] probeInterval 0.1s
+attr unit s
+par StpScale.b[6] probeStart 12s
+attr unit s
+par StpScale.b[6] probeEnd 24s
+attr unit s
+par StpScale.b[6] loadMode false
+par StpScale.b[6] loadSource 0
+par StpScale.b[6] loadDestination 1
+par StpScale.b[6] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[6] packetBytes 1000
+par StpScale.b[6] queueCapacity 32
+par StpScale.b[6] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[6] bpduSent 52
+scalar StpScale.b[6] bpduReceived 52
+scalar StpScale.b[6] probesSent 2280
+scalar StpScale.b[6] probesReceived 1440
+scalar StpScale.b[6] probeDropBlocked 0
+scalar StpScale.b[6] probeDropDuplicate 0
+scalar StpScale.b[6] probeDropHopLimit 0
+scalar StpScale.b[6] probeDropQueueFull 11535
+scalar StpScale.b[6] probeDropLink 0
+scalar StpScale.b[6] pdr 0.63157894736842
+par StpScale.b[7] typename "\"stp.StpBridge\""
+par StpScale.b[7] bridgeId 7
+par StpScale.b[7] priority 32768
+par StpScale.b[7] helloTime 2s
+attr unit s
+par StpScale.b[7] maxAge 20s
+attr unit s
+par StpScale.b[7] rapid false
+par StpScale.b[7] probeInterval 0.1s
+attr unit s
+par StpScale.b[7] probeStart 12s
+attr unit s
+par StpScale.b[7] probeEnd 24s
+attr unit s
+par StpScale.b[7] loadMode false
+par StpScale.b[7] loadSource 0
+par StpScale.b[7] loadDestination 1
+par StpScale.b[7] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[7] packetBytes 1000
+par StpScale.b[7] queueCapacity 32
+par StpScale.b[7] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[7] bpduSent 52
+scalar StpScale.b[7] bpduReceived 52
+scalar StpScale.b[7] probesSent 2280
+scalar StpScale.b[7] probesReceived 1207
+scalar StpScale.b[7] probeDropBlocked 15087
+scalar StpScale.b[7] probeDropDuplicate 0
+scalar StpScale.b[7] probeDropHopLimit 0
+scalar StpScale.b[7] probeDropQueueFull 4486
+scalar StpScale.b[7] probeDropLink 0
+scalar StpScale.b[7] pdr 0.52938596491228
+par StpScale.b[8] typename "\"stp.StpBridge\""
+par StpScale.b[8] bridgeId 8
+par StpScale.b[8] priority 32768
+par StpScale.b[8] helloTime 2s
+attr unit s
+par StpScale.b[8] maxAge 20s
+attr unit s
+par StpScale.b[8] rapid false
+par StpScale.b[8] probeInterval 0.1s
+attr unit s
+par StpScale.b[8] probeStart 12s
+attr unit s
+par StpScale.b[8] probeEnd 24s
+attr unit s
+par StpScale.b[8] loadMode false
+par StpScale.b[8] loadSource 0
+par StpScale.b[8] loadDestination 1
+par StpScale.b[8] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[8] packetBytes 1000
+par StpScale.b[8] queueCapacity 32
+par StpScale.b[8] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[8] bpduSent 52
+scalar StpScale.b[8] bpduReceived 52
+scalar StpScale.b[8] probesSent 2280
+scalar StpScale.b[8] probesReceived 1205
+scalar StpScale.b[8] probeDropBlocked 45359
+scalar StpScale.b[8] probeDropDuplicate 0
+scalar StpScale.b[8] probeDropHopLimit 0
+scalar StpScale.b[8] probeDropQueueFull 0
+scalar StpScale.b[8] probeDropLink 0
+scalar StpScale.b[8] pdr 0.52850877192982
+par StpScale.b[9] typename "\"stp.StpBridge\""
+par StpScale.b[9] bridgeId 9
+par StpScale.b[9] priority 32768
+par StpScale.b[9] helloTime 2s
+attr unit s
+par StpScale.b[9] maxAge 20s
+attr unit s
+par StpScale.b[9] rapid false
+par StpScale.b[9] probeInterval 0.1s
+attr unit s
+par StpScale.b[9] probeStart 12s
+attr unit s
+par StpScale.b[9] probeEnd 24s
+attr unit s
+par StpScale.b[9] loadMode false
+par StpScale.b[9] loadSource 0
+par StpScale.b[9] loadDestination 1
+par StpScale.b[9] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[9] packetBytes 1000
+par StpScale.b[9] queueCapacity 32
+par StpScale.b[9] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[9] bpduSent 52
+scalar StpScale.b[9] bpduReceived 52
+scalar StpScale.b[9] probesSent 2280
+scalar StpScale.b[9] probesReceived 1322
+scalar StpScale.b[9] probeDropBlocked 0
+scalar StpScale.b[9] probeDropDuplicate 0
+scalar StpScale.b[9] probeDropHopLimit 0
+scalar StpScale.b[9] probeDropQueueFull 7461
+scalar StpScale.b[9] probeDropLink 0
+scalar StpScale.b[9] pdr 0.57982456140351
+par StpScale.b[10] typename "\"stp.StpBridge\""
+par StpScale.b[10] bridgeId 10
+par StpScale.b[10] priority 32768
+par StpScale.b[10] helloTime 2s
+attr unit s
+par StpScale.b[10] maxAge 20s
+attr unit s
+par StpScale.b[10] rapid false
+par StpScale.b[10] probeInterval 0.1s
+attr unit s
+par StpScale.b[10] probeStart 12s
+attr unit s
+par StpScale.b[10] probeEnd 24s
+attr unit s
+par StpScale.b[10] loadMode false
+par StpScale.b[10] loadSource 0
+par StpScale.b[10] loadDestination 1
+par StpScale.b[10] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[10] packetBytes 1000
+par StpScale.b[10] queueCapacity 32
+par StpScale.b[10] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[10] bpduSent 52
+scalar StpScale.b[10] bpduReceived 52
+scalar StpScale.b[10] probesSent 2280
+scalar StpScale.b[10] probesReceived 854
+scalar StpScale.b[10] probeDropBlocked 45358
+scalar StpScale.b[10] probeDropDuplicate 0
+scalar StpScale.b[10] probeDropHopLimit 0
+scalar StpScale.b[10] probeDropQueueFull 0
+scalar StpScale.b[10] probeDropLink 0
+scalar StpScale.b[10] pdr 0.37456140350877
+par StpScale.b[11] typename "\"stp.StpBridge\""
+par StpScale.b[11] bridgeId 11
+par StpScale.b[11] priority 32768
+par StpScale.b[11] helloTime 2s
+attr unit s
+par StpScale.b[11] maxAge 20s
+attr unit s
+par StpScale.b[11] rapid false
+par StpScale.b[11] probeInterval 0.1s
+attr unit s
+par StpScale.b[11] probeStart 12s
+attr unit s
+par StpScale.b[11] probeEnd 24s
+attr unit s
+par StpScale.b[11] loadMode false
+par StpScale.b[11] loadSource 0
+par StpScale.b[11] loadDestination 1
+par StpScale.b[11] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[11] packetBytes 1000
+par StpScale.b[11] queueCapacity 32
+par StpScale.b[11] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[11] bpduSent 52
+scalar StpScale.b[11] bpduReceived 52
+scalar StpScale.b[11] probesSent 2280
+scalar StpScale.b[11] probesReceived 609
+scalar StpScale.b[11] probeDropBlocked 0
+scalar StpScale.b[11] probeDropDuplicate 0
+scalar StpScale.b[11] probeDropHopLimit 0
+scalar StpScale.b[11] probeDropQueueFull 4917
+scalar StpScale.b[11] probeDropLink 0
+scalar StpScale.b[11] pdr 0.26710526315789
+par StpScale.b[12] typename "\"stp.StpBridge\""
+par StpScale.b[12] bridgeId 12
+par StpScale.b[12] priority 32768
+par StpScale.b[12] helloTime 2s
+attr unit s
+par StpScale.b[12] maxAge 20s
+attr unit s
+par StpScale.b[12] rapid false
+par StpScale.b[12] probeInterval 0.1s
+attr unit s
+par StpScale.b[12] probeStart 12s
+attr unit s
+par StpScale.b[12] probeEnd 24s
+attr unit s
+par StpScale.b[12] loadMode false
+par StpScale.b[12] loadSource 0
+par StpScale.b[12] loadDestination 1
+par StpScale.b[12] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[12] packetBytes 1000
+par StpScale.b[12] queueCapacity 32
+par StpScale.b[12] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[12] bpduSent 52
+scalar StpScale.b[12] bpduReceived 52
+scalar StpScale.b[12] probesSent 2280
+scalar StpScale.b[12] probesReceived 853
+scalar StpScale.b[12] probeDropBlocked 45373
+scalar StpScale.b[12] probeDropDuplicate 0
+scalar StpScale.b[12] probeDropHopLimit 0
+scalar StpScale.b[12] probeDropQueueFull 0
+scalar StpScale.b[12] probeDropLink 0
+scalar StpScale.b[12] pdr 0.37412280701754
+par StpScale.b[13] typename "\"stp.StpBridge\""
+par StpScale.b[13] bridgeId 13
+par StpScale.b[13] priority 32768
+par StpScale.b[13] helloTime 2s
+attr unit s
+par StpScale.b[13] maxAge 20s
+attr unit s
+par StpScale.b[13] rapid false
+par StpScale.b[13] probeInterval 0.1s
+attr unit s
+par StpScale.b[13] probeStart 12s
+attr unit s
+par StpScale.b[13] probeEnd 24s
+attr unit s
+par StpScale.b[13] loadMode false
+par StpScale.b[13] loadSource 0
+par StpScale.b[13] loadDestination 1
+par StpScale.b[13] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[13] packetBytes 1000
+par StpScale.b[13] queueCapacity 32
+par StpScale.b[13] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[13] bpduSent 52
+scalar StpScale.b[13] bpduReceived 52
+scalar StpScale.b[13] probesSent 2280
+scalar StpScale.b[13] probesReceived 845
+scalar StpScale.b[13] probeDropBlocked 15098
+scalar StpScale.b[13] probeDropDuplicate 0
+scalar StpScale.b[13] probeDropHopLimit 0
+scalar StpScale.b[13] probeDropQueueFull 2808
+scalar StpScale.b[13] probeDropLink 0
+scalar StpScale.b[13] pdr 0.37061403508772
+par StpScale.b[14] typename "\"stp.StpBridge\""
+par StpScale.b[14] bridgeId 14
+par StpScale.b[14] priority 32768
+par StpScale.b[14] helloTime 2s
+attr unit s
+par StpScale.b[14] maxAge 20s
+attr unit s
+par StpScale.b[14] rapid false
+par StpScale.b[14] probeInterval 0.1s
+attr unit s
+par StpScale.b[14] probeStart 12s
+attr unit s
+par StpScale.b[14] probeEnd 24s
+attr unit s
+par StpScale.b[14] loadMode false
+par StpScale.b[14] loadSource 0
+par StpScale.b[14] loadDestination 1
+par StpScale.b[14] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[14] packetBytes 1000
+par StpScale.b[14] queueCapacity 32
+par StpScale.b[14] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[14] bpduSent 52
+scalar StpScale.b[14] bpduReceived 52
+scalar StpScale.b[14] probesSent 2280
+scalar StpScale.b[14] probesReceived 1203
+scalar StpScale.b[14] probeDropBlocked 0
+scalar StpScale.b[14] probeDropDuplicate 0
+scalar StpScale.b[14] probeDropHopLimit 0
+scalar StpScale.b[14] probeDropQueueFull 18252
+scalar StpScale.b[14] probeDropLink 0
+scalar StpScale.b[14] pdr 0.52763157894737
+par StpScale.b[15] typename "\"stp.StpBridge\""
+par StpScale.b[15] bridgeId 15
+par StpScale.b[15] priority 32768
+par StpScale.b[15] helloTime 2s
+attr unit s
+par StpScale.b[15] maxAge 20s
+attr unit s
+par StpScale.b[15] rapid false
+par StpScale.b[15] probeInterval 0.1s
+attr unit s
+par StpScale.b[15] probeStart 12s
+attr unit s
+par StpScale.b[15] probeEnd 24s
+attr unit s
+par StpScale.b[15] loadMode false
+par StpScale.b[15] loadSource 0
+par StpScale.b[15] loadDestination 1
+par StpScale.b[15] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[15] packetBytes 1000
+par StpScale.b[15] queueCapacity 32
+par StpScale.b[15] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[15] bpduSent 52
+scalar StpScale.b[15] bpduReceived 52
+scalar StpScale.b[15] probesSent 2280
+scalar StpScale.b[15] probesReceived 723
+scalar StpScale.b[15] probeDropBlocked 30192
+scalar StpScale.b[15] probeDropDuplicate 0
+scalar StpScale.b[15] probeDropHopLimit 0
+scalar StpScale.b[15] probeDropQueueFull 1523
+scalar StpScale.b[15] probeDropLink 0
+scalar StpScale.b[15] pdr 0.31710526315789
+par StpScale.b[16] typename "\"stp.StpBridge\""
+par StpScale.b[16] bridgeId 16
+par StpScale.b[16] priority 32768
+par StpScale.b[16] helloTime 2s
+attr unit s
+par StpScale.b[16] maxAge 20s
+attr unit s
+par StpScale.b[16] rapid false
+par StpScale.b[16] probeInterval 0.1s
+attr unit s
+par StpScale.b[16] probeStart 12s
+attr unit s
+par StpScale.b[16] probeEnd 24s
+attr unit s
+par StpScale.b[16] loadMode false
+par StpScale.b[16] loadSource 0
+par StpScale.b[16] loadDestination 1
+par StpScale.b[16] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[16] packetBytes 1000
+par StpScale.b[16] queueCapacity 32
+par StpScale.b[16] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[16] bpduSent 52
+scalar StpScale.b[16] bpduReceived 52
+scalar StpScale.b[16] probesSent 2280
+scalar StpScale.b[16] probesReceived 483
+scalar StpScale.b[16] probeDropBlocked 15058
+scalar StpScale.b[16] probeDropDuplicate 0
+scalar StpScale.b[16] probeDropHopLimit 0
+scalar StpScale.b[16] probeDropQueueFull 3518
+scalar StpScale.b[16] probeDropLink 0
+scalar StpScale.b[16] pdr 0.21184210526316
+par StpScale.b[17] typename "\"stp.StpBridge\""
+par StpScale.b[17] bridgeId 17
+par StpScale.b[17] priority 32768
+par StpScale.b[17] helloTime 2s
+attr unit s
+par StpScale.b[17] maxAge 20s
+attr unit s
+par StpScale.b[17] rapid false
+par StpScale.b[17] probeInterval 0.1s
+attr unit s
+par StpScale.b[17] probeStart 12s
+attr unit s
+par StpScale.b[17] probeEnd 24s
+attr unit s
+par StpScale.b[17] loadMode false
+par StpScale.b[17] loadSource 0
+par StpScale.b[17] loadDestination 1
+par StpScale.b[17] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[17] packetBytes 1000
+par StpScale.b[17] queueCapacity 32
+par StpScale.b[17] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[17] bpduSent 52
+scalar StpScale.b[17] bpduReceived 52
+scalar StpScale.b[17] probesSent 2280
+scalar StpScale.b[17] probesReceived 841
+scalar StpScale.b[17] probeDropBlocked 0
+scalar StpScale.b[17] probeDropDuplicate 0
+scalar StpScale.b[17] probeDropHopLimit 0
+scalar StpScale.b[17] probeDropQueueFull 24472
+scalar StpScale.b[17] probeDropLink 0
+scalar StpScale.b[17] pdr 0.36885964912281
+par StpScale.b[18] typename "\"stp.StpBridge\""
+par StpScale.b[18] bridgeId 18
+par StpScale.b[18] priority 32768
+par StpScale.b[18] helloTime 2s
+attr unit s
+par StpScale.b[18] maxAge 20s
+attr unit s
+par StpScale.b[18] rapid false
+par StpScale.b[18] probeInterval 0.1s
+attr unit s
+par StpScale.b[18] probeStart 12s
+attr unit s
+par StpScale.b[18] probeEnd 24s
+attr unit s
+par StpScale.b[18] loadMode false
+par StpScale.b[18] loadSource 0
+par StpScale.b[18] loadDestination 1
+par StpScale.b[18] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[18] packetBytes 1000
+par StpScale.b[18] queueCapacity 32
+par StpScale.b[18] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[18] bpduSent 52
+scalar StpScale.b[18] bpduReceived 52
+scalar StpScale.b[18] probesSent 2280
+scalar StpScale.b[18] probesReceived 840
+scalar StpScale.b[18] probeDropBlocked 30118
+scalar StpScale.b[18] probeDropDuplicate 0
+scalar StpScale.b[18] probeDropHopLimit 0
+scalar StpScale.b[18] probeDropQueueFull 1406
+scalar StpScale.b[18] probeDropLink 0
+scalar StpScale.b[18] pdr 0.36842105263158
+par StpScale.b[19] typename "\"stp.StpBridge\""
+par StpScale.b[19] bridgeId 19
+par StpScale.b[19] priority 32768
+par StpScale.b[19] helloTime 2s
+attr unit s
+par StpScale.b[19] maxAge 20s
+attr unit s
+par StpScale.b[19] rapid false
+par StpScale.b[19] probeInterval 0.1s
+attr unit s
+par StpScale.b[19] probeStart 12s
+attr unit s
+par StpScale.b[19] probeEnd 24s
+attr unit s
+par StpScale.b[19] loadMode false
+par StpScale.b[19] loadSource 0
+par StpScale.b[19] loadDestination 1
+par StpScale.b[19] loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpScale.b[19] packetBytes 1000
+par StpScale.b[19] queueCapacity 32
+par StpScale.b[19] dataRate 1e+07bps
+attr unit bps
+scalar StpScale.b[19] bpduSent 52
+scalar StpScale.b[19] bpduReceived 52
+scalar StpScale.b[19] probesSent 2280
+scalar StpScale.b[19] probesReceived 481
+scalar StpScale.b[19] probeDropBlocked 0
+scalar StpScale.b[19] probeDropDuplicate 0
+scalar StpScale.b[19] probeDropHopLimit 0
+scalar StpScale.b[19] probeDropQueueFull 5280
+scalar StpScale.b[19] probeDropLink 0
+scalar StpScale.b[19] pdr 0.2109649122807
+par StpScale typename "\"stp.StpScale\""
+par StpScale numBridges 20
+par StpScale chordStep 3
+

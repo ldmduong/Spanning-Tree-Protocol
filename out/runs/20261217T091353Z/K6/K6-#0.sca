@@ -1,0 +1,515 @@
+version 3
+run K6-0-20261217-16:13:55-22476
+attr configname K6
+attr datetime 20261217-16:13:55
+attr datetimef 20261217-161355
+attr experiment K6
+attr inifile omnetpp.ini
+attr iterationvars ""
+attr iterationvarsd ""
+attr iterationvarsf ""
+attr measurement ""
+attr network stp.StpEight
+attr processid 22476
+attr repetition 0
+attr replication #0
+attr resultdir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K6
+attr runnumber 0
+attr seedset 0
+config cmdenv-express-mode false
+config result-dir D:/HUST/2026.1/MMT/Spanning-Tree-Protocol/out/runs/20261217T091353Z/K6
+config extends K1
+config network stp.StpEight
+config network stp.StpFive
+config sim-time-limit 25s
+config **.probeInterval 0.1s
+config network stp.StpNet
+config sim-time-limit 10s
+
+par StpEight.b0.ethg$o[0].link01 typename "\"stp.StpLink\""
+par StpEight.b0.ethg$o[0].link01 disabled false
+attr mutable ""
+par StpEight.b0.ethg$o[0].link01 delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b0.ethg$o[0].link01 pathCost 1
+par StpEight.b0.ethg$o[0].link01 failAt -1s
+attr unit s
+par StpEight.b0.ethg$o[0].link01 restoreAt -1s
+attr unit s
+par StpEight.b1.ethg$o[0].link01 typename "\"stp.StpLink\""
+par StpEight.b1.ethg$o[0].link01 disabled false
+attr mutable ""
+par StpEight.b1.ethg$o[0].link01 delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b1.ethg$o[0].link01 pathCost 1
+par StpEight.b1.ethg$o[0].link01 failAt -1s
+attr unit s
+par StpEight.b1.ethg$o[0].link01 restoreAt -1s
+attr unit s
+par StpEight.b1.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b1.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b1.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b1.ethg$o[1].channel pathCost 1
+par StpEight.b1.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b1.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b2.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b2.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b2.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b2.ethg$o[0].channel pathCost 1
+par StpEight.b2.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b2.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b2.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b2.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b2.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b2.ethg$o[1].channel pathCost 1
+par StpEight.b2.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b2.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b3.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b3.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b3.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b3.ethg$o[0].channel pathCost 1
+par StpEight.b3.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b3.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b3.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b3.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b3.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b3.ethg$o[1].channel pathCost 1
+par StpEight.b3.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b3.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b4.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b4.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b4.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b4.ethg$o[0].channel pathCost 1
+par StpEight.b4.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b4.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b4.ethg$o[1].link04 typename "\"stp.StpLink\""
+par StpEight.b4.ethg$o[1].link04 disabled false
+attr mutable ""
+par StpEight.b4.ethg$o[1].link04 delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b4.ethg$o[1].link04 pathCost 1
+par StpEight.b4.ethg$o[1].link04 failAt -1s
+attr unit s
+par StpEight.b4.ethg$o[1].link04 restoreAt -1s
+attr unit s
+par StpEight.b0.ethg$o[1].link04 typename "\"stp.StpLink\""
+par StpEight.b0.ethg$o[1].link04 disabled false
+attr mutable ""
+par StpEight.b0.ethg$o[1].link04 delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b0.ethg$o[1].link04 pathCost 1
+par StpEight.b0.ethg$o[1].link04 failAt -1s
+attr unit s
+par StpEight.b0.ethg$o[1].link04 restoreAt -1s
+attr unit s
+par StpEight.b1.ethg$o[2].channel typename "\"stp.StpLink\""
+par StpEight.b1.ethg$o[2].channel disabled false
+attr mutable ""
+par StpEight.b1.ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b1.ethg$o[2].channel pathCost 1
+par StpEight.b1.ethg$o[2].channel failAt -1s
+attr unit s
+par StpEight.b1.ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpEight.b4.ethg$o[2].channel typename "\"stp.StpLink\""
+par StpEight.b4.ethg$o[2].channel disabled false
+attr mutable ""
+par StpEight.b4.ethg$o[2].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b4.ethg$o[2].channel pathCost 1
+par StpEight.b4.ethg$o[2].channel failAt -1s
+attr unit s
+par StpEight.b4.ethg$o[2].channel restoreAt -1s
+attr unit s
+par StpEight.b4.ethg$o[3].channel typename "\"stp.StpLink\""
+par StpEight.b4.ethg$o[3].channel disabled false
+attr mutable ""
+par StpEight.b4.ethg$o[3].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b4.ethg$o[3].channel pathCost 1
+par StpEight.b4.ethg$o[3].channel failAt -1s
+attr unit s
+par StpEight.b4.ethg$o[3].channel restoreAt -1s
+attr unit s
+par StpEight.b5.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b5.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b5.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b5.ethg$o[0].channel pathCost 1
+par StpEight.b5.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b5.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b5.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b5.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b5.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b5.ethg$o[1].channel pathCost 1
+par StpEight.b5.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b5.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b6.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b6.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b6.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b6.ethg$o[0].channel pathCost 1
+par StpEight.b6.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b6.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b6.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b6.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b6.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b6.ethg$o[1].channel pathCost 1
+par StpEight.b6.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b6.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b7.ethg$o[0].channel typename "\"stp.StpLink\""
+par StpEight.b7.ethg$o[0].channel disabled false
+attr mutable ""
+par StpEight.b7.ethg$o[0].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b7.ethg$o[0].channel pathCost 1
+par StpEight.b7.ethg$o[0].channel failAt -1s
+attr unit s
+par StpEight.b7.ethg$o[0].channel restoreAt -1s
+attr unit s
+par StpEight.b7.ethg$o[1].channel typename "\"stp.StpLink\""
+par StpEight.b7.ethg$o[1].channel disabled false
+attr mutable ""
+par StpEight.b7.ethg$o[1].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b7.ethg$o[1].channel pathCost 1
+par StpEight.b7.ethg$o[1].channel failAt -1s
+attr unit s
+par StpEight.b7.ethg$o[1].channel restoreAt -1s
+attr unit s
+par StpEight.b4.ethg$o[4].channel typename "\"stp.StpLink\""
+par StpEight.b4.ethg$o[4].channel disabled false
+attr mutable ""
+par StpEight.b4.ethg$o[4].channel delay 0.01s
+attr mutable ""
+attr unit s
+par StpEight.b4.ethg$o[4].channel pathCost 1
+par StpEight.b4.ethg$o[4].channel failAt -1s
+attr unit s
+par StpEight.b4.ethg$o[4].channel restoreAt -1s
+attr unit s
+par StpEight.b0 typename "\"stp.StpBridge\""
+par StpEight.b0 bridgeId 0
+par StpEight.b0 priority 32768
+par StpEight.b0 helloTime 2s
+attr unit s
+par StpEight.b0 maxAge 20s
+attr unit s
+par StpEight.b0 rapid false
+par StpEight.b0 probeInterval 0.1s
+attr unit s
+par StpEight.b0 probeStart 8s
+attr unit s
+par StpEight.b0 probeEnd 23s
+attr unit s
+par StpEight.b0 loadMode false
+par StpEight.b0 loadSource 0
+par StpEight.b0 loadDestination 1
+par StpEight.b0 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b0 packetBytes 1000
+par StpEight.b0 queueCapacity 32
+par StpEight.b0 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b0 bpduSent 26
+scalar StpEight.b0 bpduReceived 26
+scalar StpEight.b0 probesSent 1050
+scalar StpEight.b0 probesReceived 1050
+scalar StpEight.b0 probeDropBlocked 0
+scalar StpEight.b0 probeDropDuplicate 0
+scalar StpEight.b0 probeDropHopLimit 0
+scalar StpEight.b0 probeDropQueueFull 0
+scalar StpEight.b0 probeDropLink 0
+scalar StpEight.b0 pdr 1
+par StpEight.b1 typename "\"stp.StpBridge\""
+par StpEight.b1 bridgeId 1
+par StpEight.b1 priority 32768
+par StpEight.b1 helloTime 2s
+attr unit s
+par StpEight.b1 maxAge 20s
+attr unit s
+par StpEight.b1 rapid false
+par StpEight.b1 probeInterval 0.1s
+attr unit s
+par StpEight.b1 probeStart 8s
+attr unit s
+par StpEight.b1 probeEnd 23s
+attr unit s
+par StpEight.b1 loadMode false
+par StpEight.b1 loadSource 0
+par StpEight.b1 loadDestination 1
+par StpEight.b1 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b1 packetBytes 1000
+par StpEight.b1 queueCapacity 32
+par StpEight.b1 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b1 bpduSent 39
+scalar StpEight.b1 bpduReceived 39
+scalar StpEight.b1 probesSent 1050
+scalar StpEight.b1 probesReceived 1050
+scalar StpEight.b1 probeDropBlocked 0
+scalar StpEight.b1 probeDropDuplicate 0
+scalar StpEight.b1 probeDropHopLimit 0
+scalar StpEight.b1 probeDropQueueFull 0
+scalar StpEight.b1 probeDropLink 0
+scalar StpEight.b1 pdr 1
+par StpEight.b2 typename "\"stp.StpBridge\""
+par StpEight.b2 bridgeId 2
+par StpEight.b2 priority 32768
+par StpEight.b2 helloTime 2s
+attr unit s
+par StpEight.b2 maxAge 20s
+attr unit s
+par StpEight.b2 rapid false
+par StpEight.b2 probeInterval 0.1s
+attr unit s
+par StpEight.b2 probeStart 8s
+attr unit s
+par StpEight.b2 probeEnd 23s
+attr unit s
+par StpEight.b2 loadMode false
+par StpEight.b2 loadSource 0
+par StpEight.b2 loadDestination 1
+par StpEight.b2 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b2 packetBytes 1000
+par StpEight.b2 queueCapacity 32
+par StpEight.b2 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b2 bpduSent 26
+scalar StpEight.b2 bpduReceived 26
+scalar StpEight.b2 probesSent 1050
+scalar StpEight.b2 probesReceived 1050
+scalar StpEight.b2 probeDropBlocked 0
+scalar StpEight.b2 probeDropDuplicate 0
+scalar StpEight.b2 probeDropHopLimit 0
+scalar StpEight.b2 probeDropQueueFull 0
+scalar StpEight.b2 probeDropLink 0
+scalar StpEight.b2 pdr 1
+par StpEight.b3 typename "\"stp.StpBridge\""
+par StpEight.b3 bridgeId 3
+par StpEight.b3 priority 32768
+par StpEight.b3 helloTime 2s
+attr unit s
+par StpEight.b3 maxAge 20s
+attr unit s
+par StpEight.b3 rapid false
+par StpEight.b3 probeInterval 0.1s
+attr unit s
+par StpEight.b3 probeStart 8s
+attr unit s
+par StpEight.b3 probeEnd 23s
+attr unit s
+par StpEight.b3 loadMode false
+par StpEight.b3 loadSource 0
+par StpEight.b3 loadDestination 1
+par StpEight.b3 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b3 packetBytes 1000
+par StpEight.b3 queueCapacity 32
+par StpEight.b3 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b3 bpduSent 26
+scalar StpEight.b3 bpduReceived 26
+scalar StpEight.b3 probesSent 1050
+scalar StpEight.b3 probesReceived 1050
+scalar StpEight.b3 probeDropBlocked 4950
+scalar StpEight.b3 probeDropDuplicate 0
+scalar StpEight.b3 probeDropHopLimit 0
+scalar StpEight.b3 probeDropQueueFull 0
+scalar StpEight.b3 probeDropLink 0
+scalar StpEight.b3 pdr 1
+par StpEight.b4 typename "\"stp.StpBridge\""
+par StpEight.b4 bridgeId 4
+par StpEight.b4 priority 32768
+par StpEight.b4 helloTime 2s
+attr unit s
+par StpEight.b4 maxAge 20s
+attr unit s
+par StpEight.b4 rapid false
+par StpEight.b4 probeInterval 0.1s
+attr unit s
+par StpEight.b4 probeStart 8s
+attr unit s
+par StpEight.b4 probeEnd 23s
+attr unit s
+par StpEight.b4 loadMode false
+par StpEight.b4 loadSource 0
+par StpEight.b4 loadDestination 1
+par StpEight.b4 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b4 packetBytes 1000
+par StpEight.b4 queueCapacity 32
+par StpEight.b4 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b4 bpduSent 65
+scalar StpEight.b4 bpduReceived 65
+scalar StpEight.b4 probesSent 1050
+scalar StpEight.b4 probesReceived 1050
+scalar StpEight.b4 probeDropBlocked 5850
+scalar StpEight.b4 probeDropDuplicate 0
+scalar StpEight.b4 probeDropHopLimit 0
+scalar StpEight.b4 probeDropQueueFull 0
+scalar StpEight.b4 probeDropLink 0
+scalar StpEight.b4 pdr 1
+par StpEight.b5 typename "\"stp.StpBridge\""
+par StpEight.b5 bridgeId 5
+par StpEight.b5 priority 32768
+par StpEight.b5 helloTime 2s
+attr unit s
+par StpEight.b5 maxAge 20s
+attr unit s
+par StpEight.b5 rapid false
+par StpEight.b5 probeInterval 0.1s
+attr unit s
+par StpEight.b5 probeStart 8s
+attr unit s
+par StpEight.b5 probeEnd 23s
+attr unit s
+par StpEight.b5 loadMode false
+par StpEight.b5 loadSource 0
+par StpEight.b5 loadDestination 1
+par StpEight.b5 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b5 packetBytes 1000
+par StpEight.b5 queueCapacity 32
+par StpEight.b5 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b5 bpduSent 26
+scalar StpEight.b5 bpduReceived 26
+scalar StpEight.b5 probesSent 1050
+scalar StpEight.b5 probesReceived 1050
+scalar StpEight.b5 probeDropBlocked 0
+scalar StpEight.b5 probeDropDuplicate 0
+scalar StpEight.b5 probeDropHopLimit 0
+scalar StpEight.b5 probeDropQueueFull 0
+scalar StpEight.b5 probeDropLink 0
+scalar StpEight.b5 pdr 1
+par StpEight.b6 typename "\"stp.StpBridge\""
+par StpEight.b6 bridgeId 6
+par StpEight.b6 priority 32768
+par StpEight.b6 helloTime 2s
+attr unit s
+par StpEight.b6 maxAge 20s
+attr unit s
+par StpEight.b6 rapid false
+par StpEight.b6 probeInterval 0.1s
+attr unit s
+par StpEight.b6 probeStart 8s
+attr unit s
+par StpEight.b6 probeEnd 23s
+attr unit s
+par StpEight.b6 loadMode false
+par StpEight.b6 loadSource 0
+par StpEight.b6 loadDestination 1
+par StpEight.b6 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b6 packetBytes 1000
+par StpEight.b6 queueCapacity 32
+par StpEight.b6 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b6 bpduSent 26
+scalar StpEight.b6 bpduReceived 26
+scalar StpEight.b6 probesSent 1050
+scalar StpEight.b6 probesReceived 1050
+scalar StpEight.b6 probeDropBlocked 5850
+scalar StpEight.b6 probeDropDuplicate 0
+scalar StpEight.b6 probeDropHopLimit 0
+scalar StpEight.b6 probeDropQueueFull 0
+scalar StpEight.b6 probeDropLink 0
+scalar StpEight.b6 pdr 1
+par StpEight.b7 typename "\"stp.StpBridge\""
+par StpEight.b7 bridgeId 7
+par StpEight.b7 priority 32768
+par StpEight.b7 helloTime 2s
+attr unit s
+par StpEight.b7 maxAge 20s
+attr unit s
+par StpEight.b7 rapid false
+par StpEight.b7 probeInterval 0.1s
+attr unit s
+par StpEight.b7 probeStart 8s
+attr unit s
+par StpEight.b7 probeEnd 23s
+attr unit s
+par StpEight.b7 loadMode false
+par StpEight.b7 loadSource 0
+par StpEight.b7 loadDestination 1
+par StpEight.b7 loadPacketsPerSecond 250Hz
+attr unit Hz
+par StpEight.b7 packetBytes 1000
+par StpEight.b7 queueCapacity 32
+par StpEight.b7 dataRate 1e+07bps
+attr unit bps
+scalar StpEight.b7 bpduSent 26
+scalar StpEight.b7 bpduReceived 26
+scalar StpEight.b7 probesSent 1050
+scalar StpEight.b7 probesReceived 1050
+scalar StpEight.b7 probeDropBlocked 0
+scalar StpEight.b7 probeDropDuplicate 0
+scalar StpEight.b7 probeDropHopLimit 0
+scalar StpEight.b7 probeDropQueueFull 0
+scalar StpEight.b7 probeDropLink 0
+scalar StpEight.b7 pdr 1
+par StpEight typename "\"stp.StpEight\""
+par StpEight diagonal true
+

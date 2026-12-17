@@ -35,7 +35,7 @@ class StpProbe;
  * // You should have received a copy of the GNU Lesser General Public License
  * // along with this program.  If not, see http://www.gnu.org/licenses/.
  * //
- * message Bpdu
+ * packet Bpdu
  * {
  *     int64_t rootId;
  *     int64_t rootPriority;
@@ -47,7 +47,7 @@ class StpProbe;
  * }
  * </pre>
  */
-class Bpdu : public ::omnetpp::cMessage
+class Bpdu : public ::omnetpp::cPacket
 {
   protected:
     int64_t rootId = 0;
@@ -101,7 +101,7 @@ inline void doParsimUnpacking(omnetpp::cCommBuffer *b, Bpdu& obj) {obj.parsimUnp
 /**
  * Class generated from <tt>Bpdu.msg:25</tt> by opp_msgtool.
  * <pre>
- * message StpProbe
+ * packet StpProbe
  * {
  *     int64_t source;
  *     int64_t destination;
@@ -110,7 +110,7 @@ inline void doParsimUnpacking(omnetpp::cCommBuffer *b, Bpdu& obj) {obj.parsimUnp
  * }
  * </pre>
  */
-class StpProbe : public ::omnetpp::cMessage
+class StpProbe : public ::omnetpp::cPacket
 {
   protected:
     int64_t source = 0;

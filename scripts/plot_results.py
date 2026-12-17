@@ -1,6 +1,8 @@
+import argparse
 import csv
 import os
 from pathlib import Path
+import re
 import tempfile
 
 os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "stp-matplotlib"))
@@ -9,138 +11,206 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV_PATH = ROOT / "results" / "summary.csv"
 OUTPUT_DIR = ROOT / "plots"
+BLUE, ORANGE, GREEN, RED = "#4472C4", "#ED7D31", "#70AD47", "#C0504D"
 
 
 def read_results():
-    with CSV_PATH.open(newline="", encoding="utf-8") as stream:
+    with CSV_PATH.open(newline="", encoding="utf-8-sig") as stream:
         rows = list(csv.DictReader(stream))
-    required = {"scenario", "protocol", "forwarding_ports", "blocking_ports",
-                "convergence_time_s", "total_bpdu_sent"}
-    if not rows or not required <= rows[0].keys():
+    if not rows or "scenario" not in rows[0] or "convergence_s" not in rows[0]:
         raise ValueError(f"{CSV_PATH} is empty or missing required columns")
     return rows
 
 
-def label_bars(axis, containers, format_value="{:g}"):
-    for container in containers:
-        axis.bar_label(container, fmt=format_value, padding=3)
+def annotate(axis, bars, fmt="{:g}"):
+    for bar in bars:
+        value = bar.get_height()
+        if np.isfinite(value):
+            axis.annotate(fmt.format(value), (bar.get_x() + bar.get_width() / 2, value),
+                          xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
 
 
-def connectivity_phases():
-    log = ROOT / "out" / "scale-conn" / "K8_CONN_TRANSITION" / "cmdenv.log"
-    windows = (("Trước hội tụ", 0, 2), ("Đứt link", 10.5, 12.5), ("Ổn định", 13, 24))
-    sent, received = {}, set()
-    with log.open("rb") as stream:
-        encoding = "utf-16" if stream.read(2) in (b"\xff\xfe", b"\xfe\xff") else "utf-8"
-    for line in log.open(encoding=encoding):
-        if "PROBE_SEND " in line or "PROBE_RECV " in line:
-            event, payload = line.split(" ", 1)
-            fields = dict(item.split("=", 1) for item in payload.split() if "=" in item)
-            key = (fields["src"], fields["seq"])
-            if event.endswith("SEND"):
-                sent[key] = float(fields["t"])
-            else:
-                received.add(key)
-    values = [100 * sum(start <= sent[key] < end for key in received if key in sent) /
-              sum(start <= time < end for time in sent.values()) for _, start, end in windows]
-    fig, axis = plt.subplots(figsize=(8, 5))
-    bars = axis.bar([name for name, _, _ in windows], values, label="PDR", color="#4472C4")
-    axis.set(title="PDR theo giai đoạn kết nối K8", xlabel="Giai đoạn", ylabel="Tỷ lệ gói đến đích (%)", ylim=(0, 110))
-    axis.legend()
-    label_bars(axis, [bars], "{:.1f}%")
+def save(fig, name):
     fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "connectivity_phases.png", dpi=300)
+    fig.savefig(OUTPUT_DIR / name, dpi=220, bbox_inches="tight")
     plt.close(fig)
+
+
+def final_port_states(rows):
+    selected = sorted((r for r in rows if r["scenario"] in {f"K{i}" for i in range(1, 7)}),
+                      key=lambda r: int(r["scenario"][1:]))
+    if len(selected) != 6:
+        raise ValueError("summary.csv must contain K1 through K6")
+    x = np.arange(len(selected))
+    fwd = [int(r["forwarding_ports"]) for r in selected]
+    block = [int(r["blocking_ports"]) for r in selected]
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    a = ax.bar(x, fwd, label="Forwarding", color=GREEN)
+    b = ax.bar(x, block, bottom=fwd, label="Blocking", color=ORANGE)
+    for bar, value in zip(a, fwd):
+        ax.text(bar.get_x() + bar.get_width() / 2, value / 2, str(value), ha="center", va="center", fontsize=8)
+    for bar, base, value in zip(b, fwd, block):
+        ax.text(bar.get_x() + bar.get_width() / 2, base + value / 2, str(value),
+                ha="center", va="center", fontsize=8)
+    ax.set(title="Trạng thái cổng sau hội tụ ở K1-K6", xlabel="Kịch bản", ylabel="Số đầu cổng", xticks=x,
+           xticklabels=[r["scenario"] for r in selected])
+    ax.legend()
+    save(fig, "port_states_k1_k6.png")
+
+
+def bpdu_counts(rows):
+    selected = [r for r in rows if r["scenario"] in
+                {"K1", "K2", "K3", "K4", "K5", "K6", "K7_STP", "K7_RSTP",
+                 "K8_CONN_TRANSITION", "K8_LIGHT", "K9_MEDIUM", "K10_HIGH"}]
+    order = ["K1", "K2", "K3", "K4", "K5", "K6", "K7_STP", "K7_RSTP",
+             "K8_CONN_TRANSITION", "K8_LIGHT", "K9_MEDIUM", "K10_HIGH"]
+    selected.sort(key=lambda r: order.index(r["scenario"]))
+    labels = [r["scenario"] for r in selected]
+    values = [int(r["bpdu_sent"]) for r in selected]
+    fig, ax = plt.subplots(figsize=(10.5, 5.3))
+    bars = ax.bar(np.arange(len(labels)), values, color=BLUE)
+    annotate(ax, bars)
+    ax.set(title="Số BPDU phát theo kịch bản", xlabel="Kịch bản", ylabel="BPDU (bản tin)",
+           xticks=np.arange(len(labels)), xticklabels=labels)
+    ax.tick_params(axis="x", rotation=35)
+    save(fig, "bpdu_by_scenario.png")
+
+
+def k7_convergence(rows):
+    selected = {r["scenario"]: r for r in rows if r["scenario"] in {"K7_STP", "K7_RSTP"}}
+    if set(selected) != {"K7_STP", "K7_RSTP"}:
+        raise ValueError("summary.csv must contain K7_STP and K7_RSTP")
+    names = ["K7_STP", "K7_RSTP"]
+    values = [float(selected[name]["convergence_s"]) for name in names]
+    fig, ax = plt.subplots(figsize=(7, 4.8))
+    bars = ax.bar(names, values, color=[BLUE, ORANGE])
+    annotate(ax, bars, "{:.3f}")
+    ax.set(title="Tái hội tụ sau khi mở lại liên kết K7", xlabel="Mô hình", ylabel="Thời gian hội tụ (s)")
+    save(fig, "k7_convergence.png")
+
+
+def read_probe_events(log_path):
+    sent, received = {}, set()
+    for line in log_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        match = re.search(r"PROBE_(SEND|RECV)\s+(.+)$", line)
+        if not match:
+            continue
+        event, payload = match.groups()
+        fields = dict(re.findall(r"([\w]+)=([^\s]+)", payload))
+        key = (fields["src"], fields["seq"])
+        if event == "SEND":
+            sent[key] = float(fields["t"])
+        else:
+            received.add(key)
+    return sent, received
+
+
+def connectivity_phases(run_dir):
+    log = run_dir / "K8_CONN_TRANSITION" / "cmdenv.log"
+    sent, received = read_probe_events(log)
+    row = next(r for r in read_results() if r["scenario"] == "K8_CONN_TRANSITION")
+    recovery = 10.5 + float(row["convergence_s"])
+    windows = (("Trước lỗi", 0, 10.5), ("Lỗi và tái hội tụ", 10.5, recovery), ("Sau hội tụ", recovery, 24))
+    values = []
+    for _, start, end in windows:
+        keys = {key for key, time in sent.items() if start <= time < end}
+        values.append(100 * len(keys & received) / len(keys) if keys else 0)
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    bars = ax.bar([row[0] for row in windows], values, color=[ORANGE, RED, GREEN])
+    annotate(ax, bars, "{:.1f}%")
+    ax.set(title="PDR theo giai đoạn hỏng liên kết K3", xlabel="Giai đoạn", ylabel="PDR (%)", ylim=(0, 110))
+    save(fig, "connectivity_phases.png")
 
 
 def scalability(rows):
-    fig, (time_axis, bpdu_axis) = plt.subplots(2, 1, figsize=(9, 8))
+    fig, (time_ax, bpdu_ax) = plt.subplots(2, 1, figsize=(9, 7.6))
     width = 0.36
-    for offset, protocol, color in ((-width / 2, "STP", "#4472C4"),
-                                    (width / 2, "RSTP", "#ED7D31")):
-        data = sorted((r for r in rows if r["scenario"] == f"K9_SCALE_{protocol}"),
-                      key=lambda r: int(r["num_switches"]))
-        x = list(range(len(data)))
-        time_bars = time_axis.bar([n + offset for n in x], [float(r["convergence_time_s"]) for r in data],
-                                  width, label=protocol, color=color)
-        bpdu_bars = bpdu_axis.bar([n + offset for n in x], [int(r["total_bpdu_sent"]) for r in data],
-                                  width, label=protocol, color=color)
-        label_bars(time_axis, [time_bars])
-        label_bars(bpdu_axis, [bpdu_bars])
-    ticks = list(range(5))
-    labels = ["4", "8", "12", "16", "20"]
-    time_axis.set(title="Thời gian hội tụ theo quy mô mạng", ylabel="Thời gian (giây)", xticks=ticks, xticklabels=labels)
-    bpdu_axis.set(title="BPDU theo quy mô mạng", xlabel="Số switch (N)", ylabel="Số bản tin BPDU", xticks=ticks, xticklabels=labels)
-    time_axis.legend()
-    bpdu_axis.legend()
-    fig.suptitle("Khả năng mở rộng STP và RSTP")
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "scalability_stp_vs_rstp.png", dpi=300)
-    plt.close(fig)
+    x = np.arange(5)
+    labels = [4, 8, 12, 16, 20]
+    for offset, protocol, color in ((-width / 2, "STP", BLUE), (width / 2, "RSTP", ORANGE)):
+        data = {int(r["num_switches"]): r for r in rows
+                if r["scenario"].startswith(f"K9_SCALE_{protocol}_N")}
+        if set(data) != set(labels):
+            raise ValueError(f"Missing {protocol} scale measurements")
+        times = [float(data[n]["convergence_s"]) for n in labels]
+        counts = [int(data[n]["bpdu_sent"]) for n in labels]
+        t = time_ax.bar(x + offset, times, width, label=protocol, color=color)
+        b = bpdu_ax.bar(x + offset, counts, width, label=protocol, color=color)
+        annotate(time_ax, t, "{:.2f}")
+        annotate(bpdu_ax, b)
+    time_ax.set(title="Hội tụ theo số switch", ylabel="Thời gian (s)", xticks=x, xticklabels=labels)
+    bpdu_ax.set(title="Lượng BPDU theo số switch", xlabel="Số switch", ylabel="BPDU (bản tin)",
+                xticks=x, xticklabels=labels)
+    time_ax.legend()
+    bpdu_ax.legend()
+    save(fig, "scalability_stp_vs_rstp.png")
+
+
+def traffic_load(rows):
+    selected = sorted((r for r in rows if r["scenario"] in {"K8_LIGHT", "K9_MEDIUM", "K10_HIGH"}),
+                      key=lambda r: int(r["load_packets_per_s"]))
+    if len(selected) != 3:
+        raise ValueError("summary.csv must contain K8_LIGHT, K9_MEDIUM and K10_HIGH")
+    labels = [r["load_level"] for r in selected]
+    x = np.arange(3)
+    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.5))
+    offered = [float(r["offered_load_mbps"]) for r in selected]
+    a = axes[0].bar(x, offered, color=[GREEN, BLUE, RED])
+    annotate(axes[0], a, "{:.0f}")
+    axes[0].axhline(10, color="black", linestyle="--", linewidth=1, label="Năng lực 10 Mb/s")
+    axes[0].set(title="Tải đưa vào", ylabel="Tốc độ (Mb/s)", xticks=x, xticklabels=labels)
+    axes[0].legend(fontsize=8)
+    pdr = [float(r["pdr_percent"]) for r in selected]
+    b = axes[1].bar(x, pdr, color=[GREEN, BLUE, RED])
+    annotate(axes[1], b, "{:.1f}%")
+    axes[1].set(title="PDR toàn lượt", ylabel="Gói đến đích (%)", ylim=(0, 110), xticks=x, xticklabels=labels)
+    drops = [int(r["queue_full_drops"]) for r in selected]
+    c = axes[2].bar(x, drops, color=[GREEN, BLUE, RED])
+    annotate(axes[2], c)
+    axes[2].set(title="Gói bị loại do đầy hàng đợi", ylabel="Số gói", xticks=x, xticklabels=labels)
+    save(fig, "traffic_load.png")
+
+
+def traffic_phases(rows):
+    selected = sorted((r for r in rows if r["scenario"] in {"K8_LIGHT", "K9_MEDIUM", "K10_HIGH"}),
+                      key=lambda r: int(r["load_packets_per_s"]))
+    x = np.arange(3)
+    width = 0.24
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for i, (column, label, color) in enumerate((
+        ("pdr_before_failure_percent", "Trước lỗi", GREEN),
+        ("pdr_reconvergence_percent", "Đang hội tụ", ORANGE),
+        ("pdr_recovered_percent", "Sau hội tụ", BLUE),
+    )):
+        bars = ax.bar(x + (i - 1) * width, [float(r[column]) for r in selected], width,
+                      label=label, color=color)
+        annotate(ax, bars, "{:.1f}%")
+    ax.set(title="PDR theo mức tải và giai đoạn sự cố", xlabel="Mức tải", ylabel="PDR theo thời điểm phát (%)",
+           ylim=(0, 110), xticks=x, xticklabels=[r["load_level"] for r in selected])
+    ax.legend()
+    save(fig, "traffic_phases.png")
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Create figures from results/summary.csv")
+    parser.add_argument("run_dir", type=Path, help="Fresh simulation suite output directory")
+    args = parser.parse_args()
     rows = read_results()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    k7 = {row["scenario"]: row for row in rows if row["scenario"] in {"K7_STP", "K7_RSTP"}}
-    if set(k7) != {"K7_STP", "K7_RSTP"}:
-        raise ValueError("summary.csv must contain K7_STP and K7_RSTP")
-    fig, axis = plt.subplots(figsize=(7, 5))
-    x = [0]
-    width = 0.36
-    stp = axis.bar([value - width / 2 for value in x],
-                   [float(k7["K7_STP"]["convergence_time_s"])], width,
-                   color="#4472C4", label="K7_STP")
-    rstp = axis.bar([value + width / 2 for value in x],
-                    [float(k7["K7_RSTP"]["convergence_time_s"])], width,
-                    color="#ED7D31", label="K7_RSTP")
-    axis.set(title="So sánh thời gian hội tụ K7_STP và K7_RSTP",
-             xlabel="Kịch bản", ylabel="Thời gian hội tụ (giây)", xticks=x, xticklabels=["K7"])
-    axis.legend()
-    label_bars(axis, [stp, rstp])
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "k7_convergence.png", dpi=300)
-    plt.close(fig)
-
-    k1_k6 = sorted((row for row in rows if row["scenario"] in {f"K{i}" for i in range(1, 7)}),
-                   key=lambda row: int(row["scenario"][1:]))
-    if len(k1_k6) != 6:
-        raise ValueError("summary.csv must contain K1 through K6")
-    scenarios = [row["scenario"] for row in k1_k6]
-    forwarding = [int(row["forwarding_ports"]) for row in k1_k6]
-    blocking = [int(row["blocking_ports"]) for row in k1_k6]
-    fig, axis = plt.subplots(figsize=(8, 5))
-    forward_bars = axis.bar(scenarios, forwarding, label="Forwarding", color="#70AD47")
-    block_bars = axis.bar(scenarios, blocking, bottom=forwarding,
-                          label="Blocking", color="#ED7D31")
-    axis.set(title="Số cổng Forwarding và Blocking theo kịch bản K1–K6",
-             xlabel="Kịch bản", ylabel="Số cổng (cổng)")
-    axis.legend()
-    label_bars(axis, [forward_bars, block_bars], "{:g}")
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "port_states_k1_k6.png", dpi=300)
-    plt.close(fig)
-
-    fig, axis = plt.subplots(figsize=(10, 5))
-    scenarios = [row["scenario"] for row in rows]
-    bpdu = [int(row["total_bpdu_sent"]) for row in rows]
-    bars = axis.bar(scenarios, bpdu, label="BPDU trao đổi", color="#5B9BD5")
-    axis.set(title="Tổng số bản tin BPDU trao đổi theo kịch bản",
-             xlabel="Kịch bản", ylabel="Số bản tin (BPDU)")
-    axis.legend()
-    axis.tick_params(axis="x", labelrotation=35)
-    label_bars(axis, [bars])
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "bpdu_by_scenario.png", dpi=300)
-    plt.close(fig)
-    connectivity_phases()
+    final_port_states(rows)
+    bpdu_counts(rows)
+    k7_convergence(rows)
+    connectivity_phases(args.run_dir)
     scalability(rows)
+    traffic_load(rows)
+    traffic_phases(rows)
+    print(f"Updated plots in {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with this program.  If not, see http://www.gnu.org/licenses/.
 //
-message Bpdu {
+packet Bpdu {
     int64_t rootId;
     int64_t rootPriority;
     int64_t rootPathCost;
@@ -22,7 +22,7 @@ message Bpdu {
     simtime_t validUntil;
 }
 
-message StpProbe {
+packet StpProbe {
     int64_t source;
     int64_t destination;
     int64_t sequence;
